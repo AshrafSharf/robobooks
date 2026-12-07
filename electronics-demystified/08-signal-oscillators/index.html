@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Oscillators — Electronics Demystified</title>
+<meta name="description" content="Electronics Demystified · Chapter 8: Signal Oscillators">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/book.css">
+<link rel="stylesheet" href="../../assets/arduino.css">
+<link rel="stylesheet" href="../../assets/electronics.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../index.html">Library</a> · <a href="../index.html">Electronics Demystified</a></span><span class="c2">Signal Oscillators</span></div>
+  <a class="tb-btn" data-nav="prev" href="../07-signal-amplifiers/index.html" title="Signal Amplifiers">←</a><details class="drawer"><summary class="tb-btn" title="All chapters">☰</summary><div class="drawer-panel"><div class="dh">Electronics Demystified</div><a href="../00-preface/index.html">Preface</a><a href="../01-direct-current/index.html">Chapter 1 · Direct Current</a><a href="../02-alternating-current/index.html">Chapter 2 · Alternating Current</a><a href="../03-impedance/index.html">Chapter 3 · Impedance</a><a href="../04-power-supplies/index.html">Chapter 4 · Power Supplies</a><a href="../test-part-one/index.html">Test: Part One</a><a href="../05-semiconductor-diodes/index.html">Chapter 5 · Semiconductor Diodes</a><a href="../06-transistors-and-integrated-circuits/index.html">Chapter 6 · Transistors and Integrated Circuits</a><a href="../07-signal-amplifiers/index.html">Chapter 7 · Signal Amplifiers</a><a href="../08-signal-oscillators/index.html" aria-current=page>Chapter 8 · Signal Oscillators</a><a href="../test-part-two/index.html">Test: Part Two</a><a href="../09-radio-frequency-transmitters/index.html">Chapter 9 · Radio-Frequency Transmitters</a><a href="../10-radio-frequency-receivers/index.html">Chapter 10 · Radio-Frequency Receivers</a><a href="../11-telecommunications/index.html">Chapter 11 · Telecommunications</a><a href="../12-antennas/index.html">Chapter 12 · Antennas</a><a href="../test-part-three/index.html">Test: Part Three</a><a href="../final-exam/index.html">Final Exam</a><a href="../app-1-answers-to-quiz-test-and-exam-questions/index.html">Appendix 1 · Answers to Quiz, Test, and Exam Questions</a><a href="../app-2-symbols-used-in-schematic-diagrams/index.html">Appendix 2 · Symbols Used in Schematic Diagrams</a><a href="../zz-suggested-additional-references/index.html">Suggested Additional References</a><a href="../zz-about-the-author/index.html">About the Author</a></div></details><a class="tb-btn" data-nav="next" href="../test-part-two/index.html" title="Test: Part Two">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:47.6%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 8</a></p>
+  <h1>Signal Oscillators</h1>
+  <p class="sec-meta">RF Oscillators · Oscillator Stability · Crystal-Controlled Oscillators · AF Oscillators</p>
+</div>
+<nav class="sec-toc"><a href="#rf-oscillators">RF Oscillators</a><a href="#oscillator-stability">Oscillator Stability</a><a href="#crystal-controlled-oscillators">Crystal-Controlled Oscillators</a><a href="#af-oscillators">AF Oscillators</a><a href="#quiz">Quiz</a></nav>
+<article class="prose">
+<p>An <em>oscillator</em> is essentially an amplifier with positive feedback that causes it to generate a signal of its own. Some oscillators work at AF, and others are intended to produce RF signals. Most oscillators generate sine waves. Some emit square waves, sawtooth waves, or other waveshapes.</p>
+<h2 id="rf-oscillators">RF Oscillators</h2>
+<p>In order for an amplifying circuit to oscillate, the gain must be high, the feedback must be positive, and the coupling from output to input must be good. Common-emitter and common-source circuits work well for oscillator design. Common-base and common-gate circuits can be made to oscillate, but they are more often used as power amplifiers.</p>
+<h3>FEEDBACK</h3>
+<p>The frequency of an RF oscillator can be controlled by means of a tuned, or resonant, circuit in the <em>feedback loop</em> (Fig. 8-1). This resonant circuit is usually an inductance-capacitance (LC) or resistance-capacitance (RC) combination. The LC scheme is common at RF; the RC method is often used in audio oscillators.</p>
+<figure class="fig"><a href="img/fig-01.webp" target="_blank" rel="noopener"><img src="img/fig-01.webp" width="559" height="235" style="width:291px" loading="lazy" alt="Fig. 8-1. The basic concept of an oscillator."></a><figcaption><span class="fn">Fig. 8-1.</span> The basic concept of an oscillator.</figcaption></figure>
+<p>The tuned circuit in an oscillator has low loss at a single frequency, but high loss at other frequencies. The result is that the oscillation takes place at a predictable and stable frequency, determined by the inductance and capacitance, or by the resistance and capacitance.</p>
+<h3>ARMSTRONG CIRCUIT</h3>
+<p>A common-emitter or common-source amplifier can be made to oscillate by feeding the output back to the input through a transformer. The signal at the collector or drain is out of phase with the signal at the base or gate, so it’s necessary to invert the fed-back signal phase to produce positive feedback. This can be done by connecting the transformer secondary to the base or gate “backwards.” The schematic diagram of Fig. 8-2A shows a common-emitter NPN bipolar-transistor amplifier whose collector circuit is coupled to the emitter circuit through a transformer. At B, the equivalent N-channel JFET circuit is shown. These circuits are called <em>Armstrong oscillators</em>.</p>
+<p>The oscillation frequency is determined by a capacitor across either the primary or the secondary winding of the transformer. The inductance of the winding, along with the capacitance connected in parallel with it, forms a resonant circuit. The fundamental frequency of oscillation is determined according to the formula</p>
+<p class="eq"><em>f</em>= 1/[2π(<em>LC</em>)<sup>1/2</sup>]</p>
+<p>where <em>f</em> is the frequency in megahertz, <em>L</em> is the inductance of the transformer winding in microhenrys, and <em>C</em> is the value of the parallel capacitor in microfarads. Alternatively, for low-frequency applications, <em>f</em> can be expressed in hertz, <em>L</em> in henrys, and <em>C</em> in farads.</p>
+<h3>HARTLEY CIRCUIT</h3>
+<p>A method of obtaining controlled feedback at RF is shown in Fig. 8-3. At A, an NPN bipolar transistor is used; at B, an N-channel JFET is employed.</p>
+<figure class="fig"><a href="img/fig-02.webp" target="_blank" rel="noopener"><img src="img/fig-02.webp" width="799" height="1140" style="width:417px" loading="lazy" alt="Fig. 8-2. Armstrong oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used."></a><figcaption><span class="fn">Fig. 8-2.</span> Armstrong oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used.</figcaption></figure>
+<p>These circuits use a single coil with a tap on the windings to provide the feedback. A variable capacitor in parallel with the coil determines the oscillating frequency, and allows for frequency adjustment. These are examples of <em>Hartley oscillators</em>.</p>
+<p>The Hartley circuit employs about 25% of its amplified power to produce feedback. The rest of the power is available as signal output. Oscillators rarely produce more than a fraction of a watt of output power. If more power is needed, the signal amplitude must be boosted by amplifier circuits following the oscillator.</p>
+<figure class="fig"><a href="img/fig-03.webp" target="_blank" rel="noopener"><img src="img/fig-03.webp" width="681" height="1102" style="width:355px" loading="lazy" alt="Fig. 8-3. Hartley oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used."></a><figcaption><span class="fn">Fig. 8-3.</span> Hartley oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used.</figcaption></figure>
+<p>In a Hartley oscillator, it is important to use only the minimum amount of feedback necessary to obtain oscillation. The amount of feedback is controlled by the position of the coil tap, and occurs between the emitter or source circuit and the base or gate circuit.</p>
+<h3>COLPITTS CIRCUIT</h3>
+<p>Another way to provide RF feedback is to tap the capacitance instead of the inductance in a tuned circuit. In Fig. 8-4, NPN bipolar (at A) and N-channel JFET (at B) <em>Colpitts oscillator</em> circuits are diagrammed.</p>
+<figure class="fig"><a href="img/fig-04.webp" target="_blank" rel="noopener"><img src="img/fig-04.webp" width="683" height="1130" style="width:356px" loading="lazy" alt="Fig. 8-4. Colpitts oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used."></a><figcaption><span class="fn">Fig. 8-4.</span> Colpitts oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used.</figcaption></figure>
+<p>The amount of feedback is controlled by the ratio of capacitances. The oscillation frequency depends on the net series capacitance <em>C</em>, and also on the inductance <em>L</em> of the variable coil. The general formula for resonant frequency applies (see above). If the values of the two series capacitors, connected across the variable inductor, are <em>C</em><sub>1</sub> and <em>C</em><sub>2</sub>, then the net capacitance <em>C</em> is</p>
+<p class="eq"><em>C</em> = <em>C</em><sub>1</sub><em>C</em><sub>2</sub>/(<em>C</em><sub>1</sub> + <em>C</em><sub>2</sub>)</p>
+<p>All capacitances must be in the same units for this formula to work.</p>
+<p>The inductance in the Colpitts circuit can be varied to obtain frequency adjustment. This is usually done by sliding a powdered-iron <em>slug</em> in and out of a coil wound on a hollow cylindrical form. A Colpitts circuit offers exceptional stability and reliability when properly designed. As with the Hartley circuit, the feedback should be kept to the minimum necessary to sustain oscillation.</p>
+<h3>CLAPP CIRCUIT</h3>
+<p>A variation of the Colpitts oscillator employs a series-resonant tuned circuit. A schematic diagram of an NPN bipolar-transistor <em>Clapp oscillator</em> is shown in Fig. 8-5A; the equivalent N-channel JFET circuit is shown at B.</p>
+<p>The Clapp oscillator offers excellent stability at RF. Its frequency does not fluctuate appreciably when high-quality components are used. The Clapp is a reliable circuit, and it is easy to make it oscillate. This circuit allows the use of a variable capacitor for frequency control.</p>
+<p>In the Hartley, Colpitts, and Clapp configurations, the output is usually taken from the emitter or source to optimize stability. To prevent the output signal from being short-circuited to ground, an RF choke is connected in series with the emitter or source in the Colpitts and Clapp circuits. Typical inductance values for RF chokes are 100 μH at high frequencies such as 15 MHz, and 10 mH at low frequencies such as 150 kHz.</p>
+<h3>DIODE OSCILLATOR</h3>
+<p>At ultra-high and microwave frequencies, certain diodes can be used as oscillators. Examples include Gunn, IMPATT, and tunnel diodes. We learned about these types of diodes in Chapter 5.</p>
+<h2 id="oscillator-stability">Oscillator Stability</h2>
+<p>With respect to oscillators, the term <em>stability</em> has two meanings: (1) constancy of frequency, and (2) reliability of performance.</p>
+<h3>FREQUENCY STABILITY</h3>
+<figure class="fig"><a href="img/fig-05.webp" target="_blank" rel="noopener"><img src="img/fig-05.webp" width="679" height="1108" style="width:354px" loading="lazy" alt="Fig. 8-5. Clapp oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used."></a><figcaption><span class="fn">Fig. 8-5.</span> Clapp oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used.</figcaption></figure>
+<p>Hartley, Colpitts, and Clapp oscillators allow for frequency adjustment using variable capacitors or variable inductors. Electronic component values are commonly affected by changes in the temperature. In any oscillator, it is crucial that the components maintain constant values, as much as possible, under all anticipated conditions.</p>
+<p>Some types of capacitors maintain their values better than others as the temperature rises or falls. <em>Polystyrene capacitors</em> are excellent in this respect. <em>Silver-mica capacitors</em> work well when polystyrene units cannot be found. <em>Air-variable capacitors</em> are excellent in this respect (assuming they are left at the same capacitance settings, of course!).</p>
+<p>Inductors are most temperature-stable when they have air cores. Air-core coils should be wound, when possible. from stiff wire with strips of plastic to keep the windings in place. Some air-core coils are wound on hollow cylindrical forms made of ceramic or phenolic material. Ferromagnetic core materials such as powdered iron work all right for many applications, but the <em>core permeability</em> is affected by temperature. This changes the inductance, in turn affecting the oscillator frequency.</p>
+<p>Problems with oscillator frequency stability have been largely overcome in recent years by the evolution of <em>frequency synthesizers</em>. These are described later in this chapter.</p>
+<h3>RELIABILITY</h3>
+<p>An oscillator should begin functioning as soon as the power supply is switched on. It should keep oscillating under all normal conditions, not quitting if the load changes or the temperature suddenly rises or falls. The failure of an oscillator can cause an entire communications station to go down.</p>
+<p>The oscillator circuits described in this chapter are those that engineers have found, through decades of trial and error, to work well. Even so, when an oscillator is built and put to use, <em>debugging</em> is often necessary. If two oscillators are built according to the same schematic diagram, with the same component types and values, and in the same physical arrangement, one circuit might be stable while the other is not. The usual reason is a difference in the quality or tolerance of one or more components. (Some frustrated engineers have been known to blame <em>gremlins</em>, which are tiny, imaginary monsters. According to the lore, the sole reason for these creatures’ existence is to do mischief to electronic, computer, and mechanical systems of all kinds, especially when no one is looking.)</p>
+<p>Most oscillators are designed to operate with high load impedances. If the load impedance is low, the load will “try” to draw power from the oscillator. Under these conditions, even a well-designed oscillator can become unstable. Signal power should be delivered by an amplifier circuit following an oscillator, not by the oscillator itself.</p>
+<div class="ps problem"><p class="lbl">Problem 8-1</p><p>In the Clapp oscillator circuit of Fig. 8-5A, how is the oscillation frequency related to the capacitance of the variable capacitor?</p></div>
+<div class="ps solution"><p class="lbl">Solution 8-1</p><p>As the capacitance of the variable capacitor increases, the capacitance of the set of capacitors (there are four of them in series) across the coil also increases. Remember the formula for the resonant frequency of a tuned circuit. The frequency varies inversely in proportion to the square root of the capacitance. Thus, as the capacitance of the variable capacitor increases, the oscillation frequency goes down. As the capacitance of the variable capacitor decreases, the oscillation frequency goes up.</p></div>
+<div class="ps problem"><p class="lbl">Problem 8-2</p><p>In the Colpitts oscillator circuit of Fig. 8-4B, what is the purpose of the fixed capacitor between the tuned circuit and the gate of the FET?</p></div>
+<div class="ps solution"><p class="lbl">Solution 8-2</p><p>This capacitor allows the DC bias at the gate to be controlled by a resistor between the gate and ground. If the fixed capacitor were not there, the gate would be shorted to ground for DC through the coil in the tuned circuit.</p></div>
+<h2 id="crystal-controlled-oscillators">Crystal-Controlled Oscillators</h2>
+<p><em>Quartz crystals</em>, also called <em>piezoelectric crystals</em>, can be used in place of tuned LC circuits in RF oscillators, if it is not necessary to change the frequency often. <em>Crystal-controlled oscillators</em> offer frequency stability superior to that of LC-tuned oscillators. There are several ways that crystals can be connected in bipolar-transistor or FET circuits to obtain oscillation.</p>
+<h3>PIERCE CIRCUIT</h3>
+<p>The <em>Pierce oscillator</em> is a common crystal-controlled oscillator (Fig. 8-6). At A, an NPN bipolar transistor is used. At B, an N-channel JFET is employed.</p>
+<p>The frequency of a Pierce oscillator can be varied by about plus-or-minus one-tenth of one percent (±0.1%) by means of an inductor in series with the crystal, or by means of a capacitor in parallel with the crystal. The frequency is determined mainly by the thickness of the crystal, and by the angle at which it is cut from the original quartz rock.</p>
+<p>Crystals change in frequency as the temperature changes. They are more stable than LC circuits, most of the time. Some crystal oscillators are housed in temperature-controlled chambers called <em>crystal ovens</em>. They maintain their frequency so precisely that they are used as standards against which other oscillators are calibrated. The accuracy can be within a few hertz at working frequencies of several megahertz.</p>
+<figure class="fig"><a href="img/fig-06.webp" target="_blank" rel="noopener"><img src="img/fig-06.webp" width="829" height="1144" style="width:433px" loading="lazy" alt="Fig. 8-6. Pierce oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used."></a><figcaption><span class="fn">Fig. 8-6.</span> Pierce oscillators. At A, an NPN bipolar transistor is used. At B, an N-channel JFET is used.</figcaption></figure>
+<h3>REINARTZ CIRCUIT</h3>
+<p>A <em>Reinartz crystal oscillator</em> is characterized by high efficiency and minimal output at harmonic frequencies. The Reinartz configuration can be used with FETs or bipolar transistors.</p>
+<figure class="fig"><a href="img/fig-07.webp" target="_blank" rel="noopener"><img src="img/fig-07.webp" width="818" height="480" style="width:427px" loading="lazy" alt="Fig. 8-7. A Reinartz crystal oscillator using an N-channel JFET."></a><figcaption><span class="fn">Fig. 8-7.</span> A Reinartz crystal oscillator using an N-channel JFET.</figcaption></figure>
+<p>Figure 8-7 is a schematic diagram of a Reinartz oscillator that employs an N-channel JFET. A resonant LC circuit is inserted in the source line. This resonant circuit is tuned to approximately half the crystal frequency. This allows the circuit to oscillate at a low level of crystal current. The LC circuit in the drain line is tuned to a frequency slightly above that of the crystal.</p>
+<h3>VARIABLE-FREQUENCY CRYSTAL OSCILLATOR (VXO)</h3>
+<p>The frequency of a <em>variable-frequency crystal oscillator</em> (VXO) can be varied slightly with the addition of a reactance in series or parallel with the crystal. This is called <em>frequency trimming</em>. VXOs are sometimes used in transmitters or transceivers to obtain operation over a small range of frequencies.</p>
+<p>Examples of bipolar-transistor VXO circuits are shown in Fig. 8-8. At A, a variable inductor is connected in series with the crystal. At B, a variable capacitor is connected in parallel with the crystal.</p>
+<p>The main advantage of the VXO over an oscillator whose frequency is determined by inductors and capacitors is excellent frequency stability. The main disadvantage of the VXO is limited frequency coverage. In most practical cases, the frequency cannot be varied by more than ±0.1% of the operating frequency without loss of stability. At 10 MHz, for example, that is a range of only ±10 kHz.</p>
+<div class="ps problem"><p class="lbl">Problem 8-3</p><p>In the crystal-controlled oscillator circuit shown in Fig. 8-8B, what would happen if the capacitor between the base and emitter were to short out?</p></div>
+<div class="ps solution"><p class="lbl">Solution 8-3</p><figure class="fig"><a href="img/fig-08.webp" target="_blank" rel="noopener"><img src="img/fig-08.webp" width="659" height="1055" style="width:344px" loading="lazy" alt="Figure 8-8. Bipolar-transistor VXO circuits. At A, inductive frequency trimming; at B, capacitive frequency trimming."></a><figcaption><span class="fn">Figure 8-8.</span> Bipolar-transistor VXO circuits. At A, inductive frequency trimming; at B, capacitive frequency trimming.</figcaption></figure><p>This would place the base and emitter at the same voltage, and would also short out any input signal to the transistor. The transistor acts as an amplifying device. If it is deprived of an input signal, it is also prevented from producing any output. Thus, shorting of this capacitor would cause failure of the oscillator.</p></div>
+<h3>VOLTAGE-CONTROLLED OSCILLATOR (VCO)</h3>
+<p>The frequency of a VFO can be adjusted by means of a <em>varactor diode</em> in the tuned LC circuit. Hartley and Clapp oscillator circuits are easily adapted to varactor frequency control. The varactor is isolated for DC by <em>blocking</em> <em>capacitors</em>. The frequency is adjusted by applying a variable DC voltage to the varactor.</p>
+<figure class="fig"><a href="img/fig-09.webp" target="_blank" rel="noopener"><img src="img/fig-09.webp" width="942" height="554" style="width:491px" loading="lazy" alt="Fig. 8-9. A Hartley voltage-controlled oscillator (VCO) using an N-channel JFET."></a><figcaption><span class="fn">Fig. 8-9.</span> A Hartley voltage-controlled oscillator (VCO) using an N-channel JFET.</figcaption></figure>
+<p>The schematic diagram of Fig. 8-9 shows a JFET Hartley <em>voltage-controlled oscillator</em> (VCO) in which a varactor is used in place of the variable capacitor. Note the capacitors on either side of the varactor. These keep the DC varactor control voltage from being shorted to ground, either directly or through the coil.</p>
+<div class="ps problem"><p class="lbl">Problem 8-4</p><p>In the oscillator circuit shown in Fig. 8-9, what would happen if the capacitor between the source and the output terminal were to open?</p></div>
+<div class="ps solution"><p class="lbl">Solution 8-4</p><p>This would not stop the circuit from oscillating, but it would prevent the signal from reaching the output terminal. The net effect on circuits following the oscillator would be the same as if the oscillator had failed.</p></div>
+<h3>PLL FREQUENCY SYNTHESIZER</h3>
+<p>An oscillator that combines the flexibility of a VFO with the stability of a crystal oscillator is known as a <em>phase-locked-loop (PLL) frequency synthesizer</em>. This scheme is extensively used in radio transmitters and receivers.</p>
+<figure class="fig"><a href="img/fig-10.webp" target="_blank" rel="noopener"><img src="img/fig-10.webp" width="714" height="422" style="width:372px" loading="lazy" alt="Fig. 8-10. Block diagram of a phase-locked-loop (PLL) frequency synthesizer."></a><figcaption><span class="fn">Fig. 8-10.</span> Block diagram of a phase-locked-loop (PLL) frequency synthesizer.</figcaption></figure>
+<p>In a frequency synthesizer, the output of a VCO is passed through a <em>programmable divider</em>, which is a digital circuit that can divide the VCO frequency by almost any whole-number factor. The output frequency of the programmable divider is locked, by means of a <em>phase comparator</em>, to the signal from a crystal-controlled <em>reference oscillator</em>. As long as the output from the programmable divider is exactly on the reference-oscillator frequency, the two signals are in phase, and the output of the comparator is zero volts DC. If the VCO frequency “tries” to drift, the output frequency of the programmable divider also tries" to drift (at a different rate). Even a tiny frequency change causes the phase comparator to produce a <em>DC error</em> <em>voltage</em>. This voltage is either positive or negative, depending on whether the VCO has drifted higher or lower in frequency. The DC error voltage is applied to a varactor in the VCO, causing the VCO frequency to change in a direction opposite to that of the drift. This forms a <em>DC feedback loop</em> that maintains the VCO frequency at a precise multiple of the reference-oscillator frequency, that multiple having been chosen by the programmable divider. Think of the process as similar to what takes place in your mind and body when you steer a car along a straight highway.</p>
+<p>The key to the stability of the PLL frequency synthesizer lies in the fact that the reference oscillator is crystal-controlled. Figure 8-10 is a block diagram of a PLL frequency synthesizer. The frequency stability can be enhanced by using, as the reference oscillator, an amplified signal from the National Institute of Standards and Technology (NIST). These signals are transmitted on the shortwave bands by radio stations WWV or WWVH at 5, 10, or 15 MHz.</p>
+<h2 id="af-oscillators">AF Oscillators</h2>
+<p><em>Audio-frequency (AF) oscillators</em> are used in doorbells, ambulance sirens, electronic games, personal computers, and toys that play musical tunes. All AF oscillators consist of AF amplifiers with positive feedback. Most AF oscillators use RC circuits to determine the frequency. Once in a while, you’ll see an AF oscillator that uses an LC circuit.</p>
+<h3>WAVEFORMS</h3>
+<p>At RF, oscillators are usually designed to produce a nearly perfect sine-wave output, representing energy at one well-defined frequency. But audio oscillators do not necessarily concentrate all their energy at a single frequency. There are applications, particularly in electronic music, where a sine-wave output signal is not desired.</p>
+<p>Various musical instruments sound different, even when they play notes at the same pitch. This is because each instrument has its own unique waveform. An instrument’s sound qualities can be reproduced using an AF oscillator whose waveform output matches that of the instrument. A computer can have a <em>musical-instrument digital interface</em> (<em>MIDI</em> ) <em>player</em> that employs audio oscillators capable of duplicating the sounds of a large band or orchestra. This allows people to produce sophisticated electronic music using modest personal computers.</p>
+<h3>TWIN-T OSCILLATOR</h3>
+<p>A form of AF oscillator that is popular for general-purpose use is the <em>twin-T</em> <em>oscillator</em> (Fig. 8-11). The transistor on the right produces amplification, and also causes a 180° phase shift for the signal. The RC circuit (the combination of two resistors R and two capacitors C) produces a 180° phase shift. The transistor on the left acts as an emitter follower, stabilizing the operation of the oscillator. The signal “chases its own tail” through both transistors, and also through the RC circuit, producing oscillation.</p>
+<p>The frequency is determined by the values of the resistors R and capacitors C'. The output is "picked off'" of the RC circuit. The circuit in this example uses NPN bipolar transistors. A similar circuit can be built using N-channel JFETs.</p>
+<div class="ps problem"><p class="lbl">Problem 8-5</p><p>In the circuit of Fig. 8-11, what would happen if the capacitor C on the left-hand side were to short out?</p></div>
+<div class="ps solution"><p class="lbl">Solution 8-5</p><p>This would upset the resonant circuitry and deprive the left-hand transistor of its input, interrupting the feedback loop and causing failure of the oscillator.</p><figure class="fig"><a href="img/fig-11.webp" target="_blank" rel="noopener"><img src="img/fig-11.webp" width="787" height="1010" style="width:410px" loading="lazy" alt="Fig. 8-11. A twin-T audio oscillator."></a><figcaption><span class="fn">Fig. 8-11.</span> A twin-T audio oscillator.</figcaption></figure></div>
+<div class="ps problem"><p class="lbl">Problem 8-6</p><p>In the circuit of Fig. 8-11, what would happen if the connection between the right-hand transistor and ground were to open up?</p></div>
+<div class="ps solution"><p class="lbl">Solution 8-6</p><p>This would prevent the right-hand transistor from amplifying. This would cause failure of the oscillator because there would no longer be any amplification in the feedback loop.</p></div>
+<h3>MULTIVIBRATOR</h3>
+<p>A <em>multivibrator</em> uses two amplifier circuits, interconnected so the signal loops between them. N-channel JFETs can be connected as shown in Fig. 8-12.</p>
+<figure class="fig"><a href="img/fig-12.webp" target="_blank" rel="noopener"><img src="img/fig-12.webp" width="982" height="797" style="width:512px" loading="lazy" alt="Fig. 8-12. A multivibrator type audio oscillator."></a><figcaption><span class="fn">Fig. 8-12.</span> A multivibrator type audio oscillator.</figcaption></figure>
+<p>Each JFET amplifies the signal in class-A, and reverses the phase by 180°. The frequency in this particular circuit is set by means of an LC resonant circuit.</p>
+<p>The inductor in this example has a powdered-iron core shaped like a donut, called a <em>toroidal core</em>. This core shape allows for a much higher inductance, for a given number of coil turns, than a cylindrical core (also known as a <em>solenoidal core</em>). The value of the inductor is on the order of 0.5 H. The capacitance is chosen to obtain an audio tone at the frequency desired.</p>
+<h2 id="quiz">Quiz</h2>
+<p>Refer to the text in this chapter if necessary. Answers are in the back of the book.</p>
+<p class="qn">1. When an oscillator is said to be unstable, this could mean that</p>
+<p class="opt">(a) the frequency is absolutely constant.</p>
+<p class="opt">(b) the output is a sine wave.</p>
+<p class="opt">(c) the circuit does not oscillate reliably.</p>
+<p class="opt">(d) the circuit has positive feedback.</p>
+<p class="qn">2. A PLL frequency synthesizer</p>
+<p class="opt">(a) always produces a square wave.</p>
+<p class="opt">(b) has a stable signal frequency.</p>
+<p class="opt">(c) requires a Hartley circuit in order to work.</p>
+<p class="opt">(d) requires a Pierce circuit in order to work.</p>
+<p class="qn">3. In an Armstrong oscillator</p>
+<p class="opt">(a) the signal is fed from the output to the input through a transformer.</p>
+<p class="opt">(b) the signal is fed from the input to the output through a capacitor.</p>
+<p class="opt">(c) the signal output is taken from the base of a JFET.</p>
+<p class="opt">(d) a quartz crystal is used to determine the frequency.</p>
+<p class="qn">4. An oscillator that uses a tapped coil to obtain the feedback is called</p>
+<p class="opt">(a) a Hartley circuit.</p>
+<p class="opt">(b) a Pierce circuit.</p>
+<p class="opt">(c) a multivibrator.</p>
+<p class="opt">(d) a negative-feedback circuit.</p>
+<p class="qn">5. Suppose an oscillator uses an LC circuit in the feedback loop. If the inductance in this circuit is increased by a factor of 4 while the capacitance remains constant, what happens to the frequency of oscillation?</p>
+<p class="opt">(a) It goes down to 1/4 the previous frequency.</p>
+<p class="opt">(b) It goes down to 1/2 the previous frequency.</p>
+<p class="opt">(c) It doubles.</p>
+<p class="opt">(d) It goes up by a factor of 4.</p>
+<p class="qn">6. Examine Fig. 8-2B. Suppose that the tuned circuit marked “phase reversal” were to suddenly stop reversing the phase of the signals circulating through it. What would happen?</p>
+<p class="opt">(a) The oscillator output would increase, because the positive feedback would increase.</p>
+<p class="opt">(b) The circuit would stop oscillating, because the feedback would become negative instead of positive.</p>
+<p class="opt">(c) The frequency of oscillation would change because the effective inductance would change.</p>
+<p class="opt">(d) Nothing; the circuit would keep operating normally.</p>
+<p class="qn">7. Which type of the following oscillator types uses a quartz crystal to determine the frequency?</p>
+<p class="opt">(a) The Hartley circuit.</p>
+<p class="opt">(b) The Clapp circuit.</p>
+<p class="opt">(c) The twin-T circuit.</p>
+<p class="opt">(d) The Pierce circuit.</p>
+<p class="qn">8. Examine Fig. 8-3A. Suppose the variable capacitor is set to the center of its range, and then is readjusted so its capacitance reaches its maximum value. What happens to the output of the oscillator?</p>
+<p class="opt">(a) The frequency decreases.</p>
+<p class="opt">(b) The frequency increases.</p>
+<p class="opt">(c) The signal becomes a square wave.</p>
+<p class="opt">(d) The signal becomes a sawtooth wave.</p>
+<p class="qn">9. In order to function properly, an oscillator must</p>
+<p class="opt">(a) use either JFETs or bipolar transistors.</p>
+<p class="opt">(b) must have a capacitor in the input circuit.</p>
+<p class="opt">(c) have a sufficient amount of feedback, but not too much.</p>
+<p class="opt">(d) produce a sine-wave output.</p>
+<p class="qn">10. Examine Fig. 8-9. What does the “control voltage” control?</p>
+<p class="opt">(a) The signal frequency.</p>
+<p class="opt">(b) The signal strength.</p>
+<p class="opt">(c) The signal waveform.</p>
+<p class="opt">(d) The inductance in the LC circuit.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../07-signal-amplifiers/index.html"><span class="dir">← Previous</span><span class="t">Signal Amplifiers</span><span class="ch">Chapter 7</span></a><a class="nx" data-nav="next" href="../test-part-two/index.html"><span class="dir">Next →</span><span class="t">Test: Part Two</span><span class="ch">Test</span></a></nav>
+</main><footer class="site">Electronics Demystified · Stan Gibilisco · © 2005 The McGraw-Hill Companies. HTML edition generated from the PDF for study use.</footer><script src="../../assets/book.js"></script>
+</body>
+</html>

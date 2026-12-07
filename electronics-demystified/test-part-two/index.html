@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test: Part Two — Electronics Demystified</title>
+<meta name="description" content="Electronics Demystified · Test: Test: Part Two">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../../assets/book.css">
+<link rel="stylesheet" href="../../assets/arduino.css">
+<link rel="stylesheet" href="../../assets/electronics.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../index.html">Library</a> · <a href="../index.html">Electronics Demystified</a></span><span class="c2">Test: Part Two</span></div>
+  <a class="tb-btn" data-nav="prev" href="../08-signal-oscillators/index.html" title="Signal Oscillators">←</a><details class="drawer"><summary class="tb-btn" title="All chapters">☰</summary><div class="drawer-panel"><div class="dh">Electronics Demystified</div><a href="../00-preface/index.html">Preface</a><a href="../01-direct-current/index.html">Chapter 1 · Direct Current</a><a href="../02-alternating-current/index.html">Chapter 2 · Alternating Current</a><a href="../03-impedance/index.html">Chapter 3 · Impedance</a><a href="../04-power-supplies/index.html">Chapter 4 · Power Supplies</a><a href="../test-part-one/index.html">Test: Part One</a><a href="../05-semiconductor-diodes/index.html">Chapter 5 · Semiconductor Diodes</a><a href="../06-transistors-and-integrated-circuits/index.html">Chapter 6 · Transistors and Integrated Circuits</a><a href="../07-signal-amplifiers/index.html">Chapter 7 · Signal Amplifiers</a><a href="../08-signal-oscillators/index.html">Chapter 8 · Signal Oscillators</a><a href="../test-part-two/index.html" aria-current=page>Test: Part Two</a><a href="../09-radio-frequency-transmitters/index.html">Chapter 9 · Radio-Frequency Transmitters</a><a href="../10-radio-frequency-receivers/index.html">Chapter 10 · Radio-Frequency Receivers</a><a href="../11-telecommunications/index.html">Chapter 11 · Telecommunications</a><a href="../12-antennas/index.html">Chapter 12 · Antennas</a><a href="../test-part-three/index.html">Test: Part Three</a><a href="../final-exam/index.html">Final Exam</a><a href="../app-1-answers-to-quiz-test-and-exam-questions/index.html">Appendix 1 · Answers to Quiz, Test, and Exam Questions</a><a href="../app-2-symbols-used-in-schematic-diagrams/index.html">Appendix 2 · Symbols Used in Schematic Diagrams</a><a href="../zz-suggested-additional-references/index.html">Suggested Additional References</a><a href="../zz-about-the-author/index.html">About the Author</a></div></details><a class="tb-btn" data-nav="next" href="../09-radio-frequency-transmitters/index.html" title="Radio-Frequency Transmitters">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:52.4%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Test</a></p>
+  <h1>Test: Part Two</h1>
+  
+</div>
+
+<article class="prose">
+<p>Do not refer to the text when taking this test. You may draw diagrams or use a calculator if necessary. A good score is at least 30 correct. Answers are in the back of the book. It’s best to have a friend check your score the first time, so you won’t memorize the answers if you want to take the test again.</p>
+<p class="qn">1. A semiconductor diode can be used as any of the following except</p>
+<p class="opt">(a) a rectifier.</p>
+<p class="opt">(b) a signal envelope detector.</p>
+<p class="opt">(c) a high-voltage AC source.</p>
+<p class="opt">(d) a signal generator.</p>
+<p class="opt">(e) a high-speed switch.</p>
+<p class="qn">2. What does Fig. Test2-1 most likely represent?</p>
+<p class="opt">(a) A characteristic curve for a diode.</p>
+<p class="opt">(b) A characteristic curve for a capacitor.</p>
+<p class="opt">(c) A characteristic curve for a resistor.</p>
+<p class="opt">(d) A characteristic curve for a JFET.</p>
+<p class="opt">(e) A characteristic curve for a bipolar transistor.</p>
+<figure class="fig"><a href="img/fig-01.webp" target="_blank" rel="noopener"><img src="img/fig-01.webp" width="500" height="515" style="width:261px" loading="lazy" alt="Fig. Test2-1. Illustration for Part Two Test Questions 2 through 5."></a><figcaption><span class="fn">Fig. Test2-1.</span> Illustration for Part Two Test Questions 2 through 5.</figcaption></figure>
+<p class="qn">3. In Fig. Test2-1, which point, if any, is ideal for weak-signal amplification?</p>
+<p class="opt">(a) <em>A</em></p>
+<p class="opt">(b) <em>B</em></p>
+<p class="opt">(c) <em>C</em></p>
+<p class="opt">(d) <em>D</em></p>
+<p class="opt">(e) None of them.</p>
+<p class="qn">4. Which, if any, of the points in Fig. Test2-1 is exactly at pinchoff?</p>
+<p class="opt">(a) <em>A</em></p>
+<p class="opt">(b) <em>B</em></p>
+<p class="opt">(c) <em>C</em></p>
+<p class="opt">(d) <em>D</em></p>
+<p class="opt">(e) None of them.</p>
+<p class="qn">5. In Fig. Test2-1, which point, if any, represents improper bias for any common application?</p>
+<p class="opt">(a) <em>A</em></p>
+<p class="opt">(b) <em>B</em></p>
+<p class="opt">(c) <em>C</em></p>
+<p class="opt">(d) <em>D</em></p>
+<p class="opt">(e) All of the points represent proper bias.</p>
+<p>When a bipolar transistor is biased exactly at cutoff (the point where the no-signal base current becomes zero), or when an FET is biased at pinchoff (the point where the no-signal gate current becomes zero), an amplifier is said to be working in</p>
+<p class="opt">(a) class A.</p>
+<p class="opt">(b) class B.</p>
+<p class="opt">(c) class C.</p>
+<p class="opt">(d) class D.</p>
+<p class="opt">(e) class E.</p>
+<p class="qn">7. A common-emitter amplifier circuit always contains</p>
+<p class="opt">(a) a diode.</p>
+<p class="opt">(b) a JFET.</p>
+<p class="opt">(c) a bipolar transistor.</p>
+<p class="opt">(d) a transformer.</p>
+<p class="opt">(e) an RF choke.</p>
+<p class="qn">8. A P-N junction will always conduct when</p>
+<p class="opt">(a) the forward voltage exceeds the forward breakover threshold.</p>
+<p class="opt">(b) the reverse voltage is zero.</p>
+<p class="opt">(c) the P-type electrode is connected to an antenna.</p>
+<p class="opt">(d) the N-type electrode is connected to ground.</p>
+<p class="opt">(e) any of the above situations exists.</p>
+<p class="qn">9. For a circuit to oscillate, the gain must be high, the feedback must be positive, and</p>
+<p class="opt">(a) the input must be a sine wave.</p>
+<p class="opt">(b) the power supply voltage must be positive.</p>
+<p class="opt">(c) the device must use a bipolar JFET.</p>
+<p class="opt">(d) the inductive reactance must be low.</p>
+<p class="opt">(e) the coupling from output to input must be good.</p>
+<p class="qn">10. An amplitude change of 1 dB is roughly equal to</p>
+<p class="opt">(a) a doubling of the signal power.</p>
+<p class="opt">(b) the largest change a listener or observer can detect if the change is expected.</p>
+<p class="opt">(c) the smallest change a listener or observer can detect if the change is expected.</p>
+<p class="opt">(d) the largest change a listener or observer can detect if the change is not expected.</p>
+<p class="opt">(e) A 10-fold increase in the signal voltage.</p>
+<p class="qn">11. What function do the diodes perform in a power supply that produces DC output when plugged into a utility wall outlet?</p>
+<p class="opt">(a) Oscillation.</p>
+<p class="opt">(b) Detection.</p>
+<p class="opt">(c) Switching.</p>
+<p class="opt">(d) Current generation.</p>
+<p class="opt">(e) Rectification.</p>
+<p class="qn">12. Various musical instruments sound different, even when they play notes of the same frequency, because each instrument has its own unique</p>
+<p class="opt">(a) wavelength.</p>
+<p class="opt">(b) waveform.</p>
+<p class="opt">(c) inductive reactance.</p>
+<p class="opt">(d) capacitive reactance.</p>
+<p class="opt">(e) resistance.</p>
+<p class="qn">13. What is a disadvantage of a tuned RF power amplifier, compared with a broadband RF power amplifier?</p>
+<p class="opt">(a) The tuned amplifier requires time-consuming adjustment when the frequency is changed significantly.</p>
+<p class="opt">(b) The tuned amplifier cannot be adjusted to compensate for significant changes in frequency.</p>
+<p class="opt">(c) The tuned amplifier allows more harmonic energy to pass through.</p>
+<p class="opt">(d) The tuned amplifier is less efficient.</p>
+<p class="opt">(e) The tuned amplifier always introduces some distortion into the signal.</p>
+<p class="qn">14. What type of circuit is shown in Fig. Test2-2? Assume the values of the resistors and capacitors are such that the circuit performs its intended function properly.</p>
+<p class="opt">(a) A signal amplifier.</p>
+<figure class="fig"><a href="img/fig-02.webp" target="_blank" rel="noopener"><img src="img/fig-02.webp" width="626" height="502" style="width:326px" loading="lazy" alt="Fig. Test2-2. Illustration for Part Two Test Questions 14 through 18."></a><figcaption><span class="fn">Fig. Test2-2.</span> Illustration for Part Two Test Questions 14 through 18.</figcaption></figure>
+<p class="opt">(b) A signal oscillator.</p>
+<p class="opt">(c) A power supply.</p>
+<p class="opt">(d) A wireless receiver.</p>
+<p class="opt">(e) A waveform changer.</p>
+<p class="qn">15. In the circuit of Fig. Test2-2, what should be connected to the terminal at the extreme upper right?</p>
+<p class="opt">(a) A source of positive DC voltage.</p>
+<p class="opt">(b) A source of AC voltage.</p>
+<p class="opt">(c) The signal input.</p>
+<p class="opt">(d) An oscillator.</p>
+<p class="opt">(e) A rectifier.</p>
+<p class="qn">16. In the circuit of Fig. Test2-2, what might be connected to the pair of terminals at the extreme lower right in a practical application?</p>
+<p class="opt">(a) A power supply.</p>
+<p class="opt">(b) A rectifier.</p>
+<p class="opt">(c) A filter.</p>
+<p class="opt">(d) A signal amplifier.</p>
+<p class="opt">(e) Nothing. These terminals serve no purpose and might as well not be there.</p>
+<p class="qn">17. In the circuit of Fig. Test2-2, what type of component is represented by the circle with the lines and arrow inside?</p>
+<p class="opt">(a) An N-channel JFET.</p>
+<p class="opt">(b) A P-channel JFET.</p>
+<p class="opt">(c) An NPN bipolar transistor.</p>
+<p class="opt">(d) A PNP bipolar transistor.</p>
+<p class="opt">(e) A MOSFET.</p>
+<p class="qn">18. If the variable capacitor in the circuit of Fig. Test2-2 is adjusted to increase its capacitance, what will happen?</p>
+<p class="opt">(a) The waveform will become more like a sine wave.</p>
+<p class="opt">(b) The circuit will amplify more.</p>
+<p class="opt">(c) The circuit will produce more nearly pure DC.</p>
+<p class="opt">(d) The frequency will decrease.</p>
+<p class="opt">(e) Nothing. The variable capacitor serves no purpose and might as well not be there.</p>
+<p class="qn">19. What form of memory can be accessed, but not overwritten, in the course of normal operation?</p>
+<p class="opt">(a) Diode memory.</p>
+<p class="opt">(b) JFET memory.</p>
+<p class="opt">(c) Bipolar memory.</p>
+<p class="opt">(d) Random-access memory.</p>
+<p class="opt">(e) Read-only memory.</p>
+<p class="qn">20. Generally, PNP and NPN circuits are similar except for</p>
+<p class="opt">(a) the signal frequencies and waveforms.</p>
+<p class="opt">(b) the type of battery and transformer required.</p>
+<p class="opt">(c) the method of coupling and the amplification factor.</p>
+<p class="opt">(d) the intensity of the oscillation and the stability of the frequency.</p>
+<p class="opt">(e) the polarities of the DC power-supply voltages and the directions of the resulting currents.</p>
+<p class="qn">21. A Gunn diode would most likely be used in</p>
+<p class="opt">(a) a rectifier circuit.</p>
+<p class="opt">(b) a power-supply filter circuit.</p>
+<p class="opt">(c) an amplitude-limiting circuit.</p>
+<p class="opt">(d) a high-speed switch.</p>
+<p class="opt">(e) an oscillator circuit.</p>
+<p class="qn">22. A quartz crystal would most likely be found in</p>
+<p class="opt">(a) a power supply.</p>
+<p class="opt">(b) an amplifier.</p>
+<p class="opt">(c) a rectifier.</p>
+<p class="opt">(d) a transformer.</p>
+<p class="opt">(e) an oscillator.</p>
+<p class="qn">23. A PLL frequency synthesizer is known for its</p>
+<p class="opt">(a) high amplification factor.</p>
+<p class="opt">(b) pure DC output.</p>
+<p class="opt">(c) excellent voltage regulation.</p>
+<p class="opt">(d) sensitivity.</p>
+<p class="opt">(e) stability.</p>
+<p class="qn">24. The middle electrode in a bipolar transistor is called</p>
+<p class="opt">(a) the base.</p>
+<p class="opt">(b) the gate.</p>
+<p class="opt">(c) the anode.</p>
+<p class="opt">(d) the cathode.</p>
+<p class="opt">(e) the tap.</p>
+<p class="qn">25. What does Fig. Test2-3 most likely represent?</p>
+<p class="opt">(a) A characteristic curve for a resistor.</p>
+<p class="opt">(b) A characteristic curve for a diode.</p>
+<p class="opt">(c) A characteristic curve for a capacitor.</p>
+<figure class="fig"><a href="img/fig-03.webp" target="_blank" rel="noopener"><img src="img/fig-03.webp" width="786" height="569" style="width:410px" loading="lazy" alt="Fig. Test2-3. Illustration for Part Two Test Questions 25 through 29."></a><figcaption><span class="fn">Fig. Test2-3.</span> Illustration for Part Two Test Questions 25 through 29.</figcaption></figure>
+<p class="opt">(d) A DC waveform.</p>
+<p class="opt">(e) An AC waveform.</p>
+<p class="qn">26. Which of the points in Fig. Test2-3 represents the forward breakover point?</p>
+<p class="opt">(a) <em>A</em></p>
+<p class="opt">(b) <em>B</em></p>
+<p class="opt">(c) <em>C</em></p>
+<p class="opt">(d) <em>D</em></p>
+<p class="opt">(e) <em>E</em></p>
+<p class="qn">27. Which of the points in Fig. Test2-3 show a condition of reverse bias?</p>
+<p class="opt">(a) <em>A</em></p>
+<p class="opt">(b) <em>B</em></p>
+<p class="opt">(c) <em>C</em></p>
+<p class="opt">(d) All three points <em>A</em>, <em>B</em>, and <em>C.</em></p>
+<p class="opt">(e) None of the three points <em>A</em>, <em>B</em>, or <em>C.</em></p>
+<p class="qn">28. In the situation of Fig. Test2-3, at which point(s) does the device fail to conduct?</p>
+<p class="opt">(a) <em>A</em></p>
+<p class="opt">(b) <em>C</em></p>
+<p class="opt">(c) <em>E</em></p>
+<p class="opt">(d) The device does not conduct at any of the above three points.</p>
+<p class="opt">(e) The device conducts at all of the above three points.</p>
+<p class="qn">29. Which of the points in Fig. Test2-3 represents conduction as a result of avalanche effect?</p>
+<p class="opt">(a) <em>A</em></p>
+<p class="opt">(b) <em>B</em></p>
+<p class="opt">(c) <em>C</em></p>
+<p class="opt">(d) <em>D</em></p>
+<p class="opt">(e) <em>E</em></p>
+<p class="qn">30. The DC power input, in watts, to a bipolar-transistor amplifier circuit is equal to</p>
+<p class="opt">(a) the base current in amperes times the base voltage in volts.</p>
+<p class="opt">(b) the base current in amperes times the emitter voltage in volts.</p>
+<p class="opt">(c) the collector current in amperes times the collector voltage in volts.</p>
+<p class="opt">(d) the emitter current in amperes times the base voltage in volts.</p>
+<p class="opt">(e) Any of the above.</p>
+<p class="qn">31. The electrodes in a JFET are called</p>
+<p class="opt">(a) the emitter, base, and collector.</p>
+<p class="opt">(b) the ground, tap, and anode.</p>
+<p class="opt">(c) the cathode, ground, and anode.</p>
+<p class="opt">(d) the positive, neutral, and negative terminals.</p>
+<p class="opt">(e) the source, gate, and drain.</p>
+<p class="qn">32. A twin-T oscillator is commonly used to</p>
+<p class="opt">(a) produce high voltages.</p>
+<p class="opt">(b) generate audio signals.</p>
+<p class="opt">(c) adjust the gain of an amplifier.</p>
+<p class="opt">(d) receive weak signals.</p>
+<p class="opt">(e) convert AC to DC.</p>
+<p class="qn">33. What type of circuit is shown in Fig. Test2-4? Assume the values of the resistors and capacitors are such that the circuit performs its intended function properly.</p>
+<p class="opt">(a) A signal amplifier.</p>
+<p class="opt">(b) A power supply.</p>
+<p class="opt">(c) A DC-to-AC converter.</p>
+<p class="opt">(d) A rectifier.</p>
+<p class="opt">(e) A filter.</p>
+<p class="qn">34. What will happen if the polarities of the voltages shown in Fig. Test2-4 are reversed, that is, changed to −6 V instead of +6 V? Assume no other changes are made.</p>
+<figure class="fig"><a href="img/fig-04.webp" target="_blank" rel="noopener"><img src="img/fig-04.webp" width="772" height="495" style="width:402px" loading="lazy" alt="Fig. Test2-4. Illustration for Part Two Test Questions 33 through 37."></a><figcaption><span class="fn">Fig. Test2-4.</span> Illustration for Part Two Test Questions 33 through 37.</figcaption></figure>
+<p class="opt">(a) Nothing will happen; the circuit will continue working normally.</p>
+<p class="opt">(b) The circuit will still work, but not as well.</p>
+<p class="opt">(c) The circuit will stop working altogether.</p>
+<p class="opt">(d) The circuit might work and it might not; it is anybody’s guess.</p>
+<p class="opt">(e) More information is needed to answer this question.</p>
+<p class="qn">35. In Fig. Test2-4, what type of component is represented by the circle with the lines and arrow inside?</p>
+<p class="opt">(a) An N-channel JFET.</p>
+<p class="opt">(b) A P-channel JFET.</p>
+<p class="opt">(c) An NPN bipolar transistor.</p>
+<p class="opt">(d) A PNP bipolar transistor.</p>
+<p class="opt">(e) A MOSFET.</p>
+<p class="qn">36. What appears at, or should be connected to, the set of terminals on the right-hand side of the circuit shown in Fig. Test2-4?</p>
+<p class="opt">(a) The input signal.</p>
+<p class="opt">(b) The output signal.</p>
+<p class="opt">(c) A high DC voltage.</p>
+<p class="opt">(d) A low DC voltage.</p>
+<p class="opt">(e) Nothing.</p>
+<p class="qn">37. What does the capacitor on the left-hand side of the diagram in Fig. Test2-4 do?</p>
+<p class="opt">(a) It blocks DC, but lets AC signals pass.</p>
+<p class="opt">(b) It keeps the circuit from generating harmonics.</p>
+<p class="opt">(c) It keeps the circuit from overheating.</p>
+<p class="opt">(d) It ensures that the circuit will oscillate.</p>
+<p class="opt">(e) Nothing. It might as well not be there.</p>
+<p class="qn">38. Fill in the following sentence to make it true: “A ______ diode takes advantage of the avalanche effect to obtain power-supply voltage regulation.”</p>
+<p class="opt">(a) rectifier</p>
+<p class="opt">(b) PNP</p>
+<p class="opt">(c) Zener</p>
+<p class="opt">(d) switching</p>
+<p class="opt">(e) varactor</p>
+<p class="qn">39. Amplification factor is commonly expressed in</p>
+<p class="opt">(a) volts.</p>
+<p class="opt">(b) amperes.</p>
+<p class="opt">(c) watts.</p>
+<p class="opt">(d) hertz.</p>
+<p class="opt">(e) decibels.</p>
+<p class="qn">40. One of the most serious shortcomings of MOSFETs is the fact that</p>
+<p class="opt">(a) they are slow.</p>
+<p class="opt">(b) they require extremely high current.</p>
+<p class="opt">(c) they are easily destroyed by electrostatic discharge.</p>
+<p class="opt">(d) they are inefficient.</p>
+<p class="opt">(e) All of the above.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../08-signal-oscillators/index.html"><span class="dir">← Previous</span><span class="t">Signal Oscillators</span><span class="ch">Chapter 8</span></a><a class="nx" data-nav="next" href="../09-radio-frequency-transmitters/index.html"><span class="dir">Next →</span><span class="t">Radio-Frequency Transmitters</span><span class="ch">Chapter 9</span></a></nav>
+</main><footer class="site">Electronics Demystified · Stan Gibilisco · © 2005 The McGraw-Hill Companies. HTML edition generated from the PDF for study use.</footer><script src="../../assets/book.js"></script>
+</body>
+</html>
