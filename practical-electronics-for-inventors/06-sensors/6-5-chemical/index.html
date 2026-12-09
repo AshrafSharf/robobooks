@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.5 Chemical — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 6 · Sensors · 6.5 Chemical">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 6 · 6.5</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../06-sensors/6-4-movement-force-and-pressure/index.html" title="6.4 Movement, Force, and Pressure">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 6 · Sensors</div><a href="../intro/index.html">Introduction</a><a href="../6-1-general-principals/index.html">6.1 General Principals</a><a href="../6-2-temperature/index.html">6.2 Temperature</a><a href="../6-3-proximity-and-touch/index.html">6.3 Proximity and Touch</a><a href="../6-4-movement-force-and-pressure/index.html">6.4 Movement, Force, and Pressure</a><a href="../6-5-chemical/index.html" aria-current=page>6.5 Chemical</a><a href="../6-6-light-radiation-magnetism-and-sound/index.html">6.6 Light, Radiation, Magnetism, and Sound</a><a href="../6-7-gps/index.html">6.7 GPS</a></div></details><a class="tb-btn" data-nav="next" href="../../06-sensors/6-6-light-radiation-magnetism-and-sound/index.html" title="6.6 Light, Radiation, Magnetism, and Sound">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:35.6%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 6 · Sensors</a></p>
+  <h1><span class="hn">6.5</span> Chemical</h1>
+  <p class="sec-meta">Book pages 546–547</p>
+</div>
+<article class="prose">
+<p>There are many sensors available for detecting chemicals of various kinds—far too many to list here. The selection shown in Fig. 6.24 illustrates a range of the sensors available, and we’ll look at their principals of operation in the following sections.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="990" height="332" style="width:516px" loading="lazy" alt="Figure 6.24"></a><figcaption><b>Figure 6.24</b> Chemical sensors. </figcaption></figure>
+<h3><span class="hn">6.5.1</span> Smoke</h3>
+<p>Domestic smoke detectors are (or should be) a feature of every home. The most common devices are actually quite sophisticated in their sensing (see Fig. 6.25).</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="588" height="290" style="width:306px" loading="lazy" alt="Figure 6.25"></a><figcaption><b>Figure 6.25</b> An ionizing smoke detector. </figcaption></figure>
+<p>They use a radioisotope (Americium) that generates a stream of ionized particles in a chamber that is open to the air. This allows a small current to flow between the metal casing of the radiation source and a detecting plate at the far side of the chamber.</p>
+<p>If smoke particles enter the chamber—even microscopic particles—they attach themselves to the ions, neutralizing them and reducing the current flowing. This is detected by the control electronics.</p>
+<p>The other common type of smoke detector (optical) uses a focused infrared LED with a photodiode, off-axis from the infrared LED. When smoke enters the sensor, the smoke particles scatter light, which can be detected by the photodiode.</p>
+<h3><span class="hn">6.5.2</span> Gas</h3>
+<p>Gas detectors, such as the MQ-4 from Hanwei Electronics (SparkFun SKU: SEN-09404) shown in Fig. 6.24, contain a small heating element and a catalytic detector to detect concentrations of methane as low as 200 parts per million. Other types of sensors use different catalysts to make them sensitive to other gases.</p>
+<p>Using such a device involves supplying a voltage (often 5 V) to the heating element (which typically draws a few tens of milliamps) and putting the sensor pins in a voltage divider arrangement with a fixed resistor to create a measurable output voltage.</p>
+<h3><span class="hn">6.5.3</span> Humidity</h3>
+<p>Although highly accurate techniques are available for measuring humidity, in many applications, an accuracy of 1 or 2 percent is acceptable and can be achieved with a low-cost capacitative sensor. These sensors are often combined with a temperature sensor, control electronics, and a serial interface for use by a microcontroller.</p>
+<p>Capacitative sensing relies on humidity changing the dielectric constant of a polymer separating the two plates. These devices achieve better accuracy by laser calibration; that is, they are calibrated during manufacture by using a laser to write into digital memory on the device, setting a calibration parameter.</p>
+<p>Unless extreme accuracy is required in a very specialized application, there is little reason to use anything other than an IC humidity sensor.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../06-sensors/6-4-movement-force-and-pressure/index.html"><span class="dir">← Previous</span><span class="t">6.4 Movement, Force, and Pressure</span><span class="ch">Chapter 6 · Sensors</span></a><a class="nx" data-nav="next" href="../../06-sensors/6-6-light-radiation-magnetism-and-sound/index.html"><span class="dir">Next →</span><span class="t">6.6 Light, Radiation, Magnetism, and Sound</span><span class="ch">Chapter 6 · Sensors</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

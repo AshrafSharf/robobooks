@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.4 Oscilloscopes — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 7 · Hands-on Electronics · 7.4 Oscilloscopes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 7 · 7.4</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../07-hands-on-electronics/7-3-multimeters/index.html" title="7.3 Multimeters">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 7 · Hands-on Electronics</div><a href="../7-1-safety/index.html">7.1 Safety</a><a href="../7-2-constructing-circuits/index.html">7.2 Constructing Circuits</a><a href="../7-3-multimeters/index.html">7.3 Multimeters</a><a href="../7-4-oscilloscopes/index.html" aria-current=page>7.4 Oscilloscopes</a><a href="../7-5-the-electronics-laboratory/index.html">7.5 The Electronics Laboratory</a></div></details><a class="tb-btn" data-nav="next" href="../../07-hands-on-electronics/7-5-the-electronics-laboratory/index.html" title="7.5 The Electronics Laboratory">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:38.6%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 7 · Hands-on Electronics</a></p>
+  <h1><span class="hn">7.4</span> Oscilloscopes</h1>
+  <p class="sec-meta">Book pages 575–594</p>
+</div>
+<article class="prose">
+<p>Oscilloscopes measure voltages, not currents or resistances—just voltages. This is an important point to get straight from the start. An oscilloscope is an extremely fast xy plotter capable of plotting an input signal versus time or versus another input signal.</p>
+<p>As a signal is supplied to the input of a scope, a luminous spot appears on the screen. As changes in the input voltage occur, the luminous spot responds by moving up or down, or left or right. In most applications, the oscilloscope’s vertical-axis (y axis) input receives the voltage part of an incoming signal and then moves the spot up or down depending on the value of the voltage at a particular instant in time. The horizontal axis (x axis) is usually used as a time axis, where an internally generated linear ramp voltage is used to move the spot across the screen from left to right at a rate that can be controlled by the operator.</p>
+<p>If the signal is repetitive, such as a sinusoidal wave, the oscilloscope can make the sinusoidal pattern appear to stand still. This makes a scope a useful tool for analyzing time-varying voltages.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1190" height="546" style="width:621px" loading="lazy" alt="Figure 7.26"></a><figcaption><b>Figure 7.26</b>  </figcaption></figure>
+<p>Even though oscilloscopes measure only voltage, it is possible to convert quantities such as current, strain, acceleration, pressure, and so on into voltages that the scope can use. To convert a current into a voltage, a resistor of known resistance is used; the current is measured indirectly by measuring the voltage drop across the resistor and then applying Ohm’s law. To convert strain, movement, and so on into voltage requires the use of transducers (electromechanical devices). By applying some calibrating tricks, the magnitude of, say, a pressure applied to a pressure transducer can be measured accurately.</p>
+<p>Here, we’ll look at how oscilloscopes work. Also see Sec. 7.5.5, which discusses which type of scope you may need for your electronics laboratory.</p>
+<h3><span class="hn">7.4.1</span> How Scopes Work</h3>
+<p>While it is still possible to buy an analog oscilloscope that uses a cathode-ray tube, the majority of modern oscilloscopes are effectively a computer with fast analog-to-digital converters and an LCD or OLED display. As well as reducing the size and weight of the oscilloscope, the use of digital signal processing allows the scope to do things that an analog scope cannot do, such as generate clearer color-coded signals, provide the memory to pan left and right, allow you to export the display image to your computer, and show a frequency domain display. Digital scopes are comparable in price to their analog counterparts.</p>
+<p>Interestingly, a veteran user of an analog oscilloscope would recognize the controls of a digital oscilloscope. The basic procedure for operating a digital oscilloscope is exactly the same as for an analog oscilloscope. It is actually easier to understand what an oscilloscope does by studying the workings of an analog oscilloscope than a digital one.</p>
+<p>An analog oscilloscope is built around a cathode-ray tube. All the circuits inside the scope are designed to take an input signal and modify it into a set of electrical instructions that supply the tube’s electron gun with aiming instructions (the location where to focus the beam). Most of the knobs and switches on the face of a scope that are connected to the interior circuitry are designed to help modify the instructions sent to the cathode-ray tube. For example, these controls set voltage scale, time scale, intensity of beam, focus of beam, channel selection, triggering, and so on.</p>
+<h4>Cathode-Ray Tube</h4>
+<p>A cathode-ray tube consists of an electron gun (filament, cathode, control grid, and anode), a second anode, vertical deflection plates, horizontal deflection plates, and a phosphor-coated screen. When current flows through the filament, the filament heats the cathode to a point where electrons are emitted. The control grid controls the amount of electrons that flow through the electron gun, and thus controls the intensity of the beam. If this grid is made more negative in voltage, more electrons will be repelled away from the grid, thus reducing the electron flow.</p>
+<p>The electron beam is focused into a sharp point-like beam by applying a control-ling voltage or focus voltage to anode 1. The second anode is supplied with a large voltage that is used to give the electrons within the beam the additional momentum needed to cause a photon emission once they collide with the phosphor screen. The beam-focusing section of the tube is referred to as the <em>electron gun</em>.</p>
+<p>There are two sets of electrostatic deflection plates (vertical and horizontal) that are set between the second anode and the inner face of the phosphor screen. One set of plates is used to deflect the electron beam vertically; the other set is used to deflect the beam horizontally. For example, when one of the plates of a pair of plates is made more negative in charge than the other, the electron beam will bend away from the negative plate and veer toward the more positive plate. (The electrons in the beam are usually moving with sufficient forward velocity that they never actually come in contact with the plates.) When a sawtooth voltage is applied to the horizontal plates, the gradually rising potential across the plates pulls the electron beam from the negative plate to the positive plate, causing the beam to scan across the phosphor screen. The vertical plates cause the electron beam to move up and down.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="855" height="354" style="width:446px" loading="lazy" alt="Figure 7.27"></a><figcaption><b>Figure 7.27</b>  </figcaption></figure>
+<p>The next step in understanding how an oscilloscope works is knowing how an incoming signal is converted into a set of electrical signals or applied voltages that control the beam-aiming mechanisms of the cathode-ray tube. This is where the interior circuitry comes in.</p>
+<h3><span class="hn">7.4.2</span> Interior Circuitry of a Scope</h3>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="990" height="597" style="width:516px" loading="lazy" alt="Figure 7.28"></a><figcaption><b>Figure 7.28</b>  </figcaption></figure>
+<p>Let’s take a sinusoidal signal and see how the interior circuits of a scope convert it into something you can see on a display. The first thing you do is apply the sinusoidal signal to the vertical input. From the vertical input, the sinusoidal signal is sent to a vertical amplifier, where it is amplified so that it can supply enough voltage to deflect the electron beam. The vertical amplifier then sends a signal to the sweep selector. When the sweep selector is switched to the internal position (the other positions are explained in Sec. 7.4.5), the signal from the vertical amplifier will enter the sync amplifier.</p>
+<p>The sync amplifier is used to synchronize the horizontal sweep (sawtooth in this case) with the signal under test. Without the sync amplifier, the display pattern would drift across the screen in a random fashion. The sync amplifier then sends a signal to the sawtooth sweep generator, telling it to start a cycle. The sawtooth sweep generator then sends a sawtooth signal to a horizontal amplifier (when horizontal input is set to internal). At the same time, a signal is sent from the sawtooth sweep generator to the blanking circuit. The blanking circuit creates a high negative voltage on the control grid (or high positive voltage on the cathode-ray tube cathode), which turns off the beam as it snaps back to the starting point. Finally, voltages from the vertical and horizontal amplifiers (sawtooth) are sent to the vertical and horizontal plates in a synchronized fashion. The final result is a sinusoidal pattern displayed on the scope’s screen.</p>
+<p>The other features—such as vertical direct and horizontal direct inputs, external horizontal input, external trigger, line frequency, and <em>xy</em> mode—are described in Sec. 7.4.5.</p>
+<p>It is important to note that the scope does not always use a sawtooth voltage applied to the horizontal plates. You can change the knobs and inputs and use another input signal for the horizontal axis. Controls such as intensity, focus, and horizontal and vertical position of the beam can be understood by looking at the oscilloscope circuit diagram.</p>
+<h3><span class="hn">7.4.3</span> Aiming the Beam</h3>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="463" height="1412" style="width:241px" loading="lazy" alt="Figure 7.29"></a><figcaption><b>Figure 7.29</b>  When no voltages are applied to the horizontal and  vertical plates, the electron beam is focused at the  center of the scope’s display.  When a dc voltage is applied to the vertical plates,  while no voltage is applied to the horizontal plates,  the electron beam shifts up or down depending on  the sign of the applied voltage. When a sinusoidal voltage is applied to the vertical  plates, while no voltage is applied to the horizontal  plates, a vertical line is traced on the y axis. When a sawtooth voltage is applied to the horizontal plates, while no voltage is applied to the vertical  plate, the electron beam traces a horizontal line from  left to right. After each sawtooth, the beam jumps  back to the left and repeats its left-to-right sweep.</figcaption></figure>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="398" height="701" style="width:208px" loading="lazy" alt="Figure 7.29"></a><figcaption><b>Figure 7.29</b> (Continued) When a dc voltage is applied to the vertical plates,  while a sawtooth voltage is applied to the horizontal plates, a horizontal line is created that is shifted  up or down depending on the sign of the dc vertical  plate voltage (+ or -). When a sinusoidal voltage is applied to the vertical plates and a sawtooth voltage is applied to the  horizontal plates, the electron beam moves up as the  signal voltage increases and at the same time moves  to the left as the sawtooth voltage is applied to the  horizontal plates. The display gives a sinusoidal  graph. If the applied sinusoidal frequency is twice  that of the sawtooth frequency, two cycles appear on  the display.</figcaption></figure>
+<h3><span class="hn">7.4.4</span> Scope Usage</h3>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1319" height="945" style="width:688px" loading="lazy" alt="Figure 7.30"></a><figcaption><b>Figure 7.30</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="822" height="499" style="width:429px" loading="lazy" alt="Figure 7.30"></a><figcaption><b>Figure 7.30</b> (Continued) By using transducers to  convert an input quantity,  such as pressure, into a  voltage, the scope can be  transformed into a pressure  meter. y axis ã pressure x axis ã time Here, a scope is used in xy  mode, where y axis ã pressure x axis ã piston</figcaption></figure>
+<h3><span class="hn">7.4.5</span> What All the Little Knobs and Switches Do</h3>
+<p>Figure 7.31 shows a typical layout of an oscilloscope control panel. The control panel of the scope you use may look slightly different (knob positions, digital display, number of input channels, and so on), but the basic ingredients are the same. If you do not find what you need in this section, refer to the oscilloscope user manual that comes with the scope.</p>
+<figure class="fig"><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="1057" height="825" style="width:551px" loading="lazy" alt="Figure 7.31"></a><figcaption><b>Figure 7.31</b>  </figcaption></figure>
+<p>The control panel of an oscilloscope is divided into the following sections:</p>
+<p><em>Vertical mode</em>: This section of the scope contains all the knobs, buttons, and so on that</p>
+<p>control the vertical graphics of the scope. Most of these are associated with the</p>
+<p>voltage amplitude of an incoming signal. <em>Horizontal mode</em>: This section of the scope contains all the knobs, buttons, and so on</p>
+<p>that control the horizontal portion of the graphics display. These usually are asso-</p>
+<p>ciated with the time base for the scope. <em>Trigger mode</em>: This section of the scope contains all the knobs, buttons, and so on that</p>
+<p>control the way in which the scope “reads” an incoming signal. This section of the</p>
+<p>scope is probably the most technical. To understand triggering, read the upcom-</p>
+<p>ing “Trigger Mode” section.</p>
+<h4>Vertical Mode</h4>
+<p>The following are the vertical mode controls:</p>
+<p><em>CH1 and CH2 coaxial inputs:</em> Where input signals enter the scope.</p>
+<p><em>AC, GRD, and DC switches:</em></p>
+<ul><li><em>AC</em>: Blocks the dc component of the signal, passing only the ac part of the signal.</li><li><em>DC</em>: Measures direct input of both ac and dc components of the input signal.</li><li><em>GRD</em>: Grounds input, causing vertical plates in cathode-ray tubes to become</li></ul>
+<div class="eq"><img src="img/f009.webp" width="1187" height="148" style="width:569px" loading="lazy" alt="uncharged, thus eliminating electron beam deflection. Used to recalibrate the vertical component of the electron beam to a reference position on the display after altering the vertical position of the"></div>
+<p><em>CH1 VOLTS/DIV and CH2 VOLTS/DIV knobs: </em>Used to set the voltage scale on the</p>
+<p>display. For example, 5 V/div means that each division (1 cm) on the display is</p>
+<p>5 V high.</p>
+<p><em>MODE switches:</em></p>
+<ul><li><em>CH1, BOTH (DUAL), CH2 switch:</em> This switch allows you to pick between dis-</li></ul>
+<div class="eq"><img src="img/f010.webp" width="1187" height="102" style="width:569px" loading="lazy" alt="playing a signal from channel 1 or channel 2, or display both channels at the same time."></div>
+<p><em>NORM, INVERT: </em>This switch lets you choose to display a signal normally or inverted.</p>
+<figure class="fig"><a href="img/f011.webp" target="_blank" rel="noopener"><img src="img/f011.webp" width="738" height="215" style="width:384px" loading="lazy" alt="Figure 7.32"></a><figcaption><b>Figure 7.32</b>  </figcaption></figure>
+<p>ADD, ALT, and CHOP:</p>
+<ul><li><em>ADD</em>: Adds signals from channel 1 and channel 2 together arithmetically.</li><li><em>ALT:</em> Alternate sweep is selected regardless of sweep time, and the NORM-</li></ul>
+<div class="eq"><img src="img/f013.webp" width="423" height="55" style="width:203px" loading="lazy" alt="CHOP switch has no effect."></div>
+<ul><li><em>CHOP:</em> Operates the triggering SOURCE switch, providing automatic or man-</li></ul>
+<div class="eq"><img src="img/f014.webp" width="1149" height="55" style="width:551px" loading="lazy" alt="ual selection of the alternate or chop method of dual-trace sweep generation."></div>
+<figure class="fig"><a href="img/f012.webp" target="_blank" rel="noopener"><img src="img/f012.webp" width="615" height="234" style="width:320px" loading="lazy" alt="Figure 7.33"></a><figcaption><b>Figure 7.33</b>  </figcaption></figure>
+<p><em>POSITION knob:</em> This knob allows you to move the displayed image up or down on</p>
+<p>the screen. <em>XY mode:</em> When selected, the sweep rate (time base) supplied by the scope is switched</p>
+<p>off, and an external signal voltage applied to the channel 2 input replaces it.</p>
+<h4>Horizontal Mode</h4>
+<p>The following are the horizontal mode controls: <em>SEC/DIV knob: </em>This knob sets the sweep speed or the scale for the horizontal time</p>
+<p>display. For example, 0.5 ms/DIV means each division (1 cm) on the display is</p>
+<p>0.5 ms wide. MODE switches:</p>
+<ul><li><em>NO DLY:</em> This setting takes the horizontal signal and presents it to display</li></ul>
+<div class="eq"><img src="img/f015.webp" width="212" height="55" style="width:102px" loading="lazy" alt="immediately."></div>
+<ul><li><em>DLY’D:</em> This setting delays the horizontal signal for a time you specify on the</li></ul>
+<div class="eq"><img src="img/f016.webp" width="1024" height="55" style="width:491px" loading="lazy" alt="delay time section of scope. Use this to set the delay time of a signal."></div>
+<p><em>SWEEP-TIME variable control: </em>Sometimes known as the sweep frequency control, fine</p>
+<p>frequency control, or frequency vernier. Used as a fine sweep-time adjustment. In</p>
+<p>the extreme clockwise (CAL) position, the sweep time is calibrated by using the</p>
+<p>SWEEP TIME/CM switch. In the other positions, the variable control provides a</p>
+<p>continuously variable sweep rate.</p>
+<p><em>POSITION knob:</em> Moves the horizontal display left or right. This feature is useful</p>
+<p>when comparing two input signals. It allows you to align the wave patterns for</p>
+<p>comparison.</p>
+<h4>Trigger Mode</h4>
+<p>The following are the trigger mode controls: <em>EXT TRIG jack:</em> Input terminal for external trigger signals. <em>CAL terminal:</em> Provides a calibrated 1-kHz, 0.1-V peak-to-peak squarewave signal.</p>
+<p>The signal can be used to calibrate the vertical-amplifier attenuators and to check</p>
+<p>frequency compensation of probes used with the scope. <em>HOLDOFF control:</em> Used to adjust holdoff time (ignore triggers until holdoff time has</p>
+<p>expired). <em>TRIGGERING mode switch</em>:</p>
+<ul><li><em>SINGLE</em>: When a signal is nonrepetitive, or if it varies in amplitude, shape, or</li></ul>
+<div class="eq"><img src="img/f017.webp" width="1187" height="195" style="width:569px" loading="lazy" alt="time, a conventional repetitive display can produce an unstable presentation. SINGLE enables the RESET switch for triggered single-sweep operation. The signal sweep can be used to photograph a nonrepe"></div>
+<ul><li><em>NORM</em>: Used for triggered sweep operation. The triggering threshold is adjust-</li></ul>
+<div class="eq"><img src="img/f018.webp" width="1187" height="195" style="width:569px" loading="lazy" alt="able by means of the triggering LEVEL control. No sweep is generated in the absence of the triggering signal or if the LEVEL control is set in such a way as to allow the threshold to exceed the amplit"></div>
+<ul><li><em>AUTO</em>: Selects automatic sweep operation, where the sweep generator free-</li></ul>
+<div class="eq"><img src="img/f019.webp" width="1187" height="335" style="width:570px" loading="lazy" alt="runs and generates a sweep without a trigger signal (this is often referred to as a recurrent sweep operation). In AUTO mode, the sweep generator automatically switches to triggered sweep operation if"></div>
+<ul><li><em>FIX</em>: This is the same as the AUTO mode, except that triggering always occurs at</li></ul>
+<div class="eq"><img src="img/f020.webp" width="1178" height="55" style="width:565px" loading="lazy" alt="the center of the sync trigger waveform regardless of the LEVEL control setting."></div>
+<p><em>SLOPE button</em>: Selects the point at which a scope will trigger. When positive slope is</p>
+<p>selected, the scope will begin a sweep only when the signal voltage crosses the</p>
+<p>LEVEL voltage during a positive sloping rise (see the description of the LEVEL</p>
+<p>knob). A negative slope setting initiates a sweep to occur when the signal crosses</p>
+<p>the LEVEL voltage during a negative sloping fall (see Fig. 7.34).</p>
+<figure class="fig"><a href="img/f021.webp" target="_blank" rel="noopener"><img src="img/f021.webp" width="933" height="424" style="width:486px" loading="lazy" alt="Figure 7.34"></a><figcaption><b>Figure 7.34</b>  </figcaption></figure>
+<p><em>RESET button: </em>When the triggering MODE switch is set to SINGLE, pushing the</p>
+<p>RESET button initiates a single sweep that begins when the next sync trigger</p>
+<p>occurs. <em>READY/TRIGGER indicator</em>: In SINGLE trigger mode, an indicator light turns on</p>
+<p>when the RESET button is pushed in, indicating that a sweep is beginning. The</p>
+<p>light turns off when the sweep is completed. In the NORM, AUTO, and FIX</p>
+<p>triggering modes, the indicator turns on for the duration of the triggered sweep.</p>
+<p>The indicator also shows when the LEVEL control is set properly to obtain triggering. <em>LEVEL knob</em>: Used to trigger a sweep. LEVEL sets the point when the scope will trigger</p>
+<p>based on the amplitude of the applied signal. The level can be shifted up or down.</p>
+<p>The READY/TRIGGER indicator turns on when the sweep is triggered, indicating</p>
+<p>that the triggering LEVEL control is within the proper range (see Fig. 7.35).</p>
+<figure class="fig"><a href="img/f022.webp" target="_blank" rel="noopener"><img src="img/f022.webp" width="796" height="622" style="width:415px" loading="lazy" alt="Figure 7.35"></a><figcaption><b>Figure 7.35</b>  </figcaption></figure>
+<p><em>COUPLING switch</em>: Used to select input coupling for the sync trigger signal.</p>
+<ul><li><em>AC: </em>This is the most commonly used position. AC position permits triggering</li></ul>
+<div class="eq"><img src="img/f023.webp" width="1187" height="102" style="width:569px" loading="lazy" alt="from 10 Hz to typically over 35 MHz (depending on your scope) and blocks any dc component of the sync trigger signal."></div>
+<ul><li><em>LF REJ</em>: The dc signals are rejected, and signals below 10 kHz are attenuated;</li><li><em>HF REJ</em>: Attenuates signals above 100 kHz. This is used to reduce high-frequen-</li></ul>
+<div class="eq"><img src="img/f025.webp" width="1187" height="102" style="width:569px" loading="lazy" alt="cy noise or to initiate a trigger from the amplitude of a modulated envelope rather than the carrier frequency."></div>
+<ul><li><em>VIDEO</em>: Used to view composite video signals.</li><li><em>DC</em>: Permits triggering from dc to typically over 35 MHz. The DC coupling can</li></ul>
+<div class="eq"><img src="img/f026.webp" width="1187" height="55" style="width:569px" loading="lazy" alt="be used to provide stable triggering for low-frequency signals that would"></div>
+<figure class="fig"><a href="img/f024.webp" target="_blank" rel="noopener"><img src="img/f024.webp" width="1060" height="333" style="width:553px" loading="lazy" alt="Figure 7.36"></a><figcaption><b>Figure 7.36</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f027.webp" target="_blank" rel="noopener"><img src="img/f027.webp" width="1064" height="398" style="width:555px" loading="lazy" alt="Figure 7.37"></a><figcaption><b>Figure 7.37</b>  </figcaption></figure>
+<h3><span class="hn">7.4.6</span> Measuring Things with Scopes</h3>
+<p>A scope’s buttons and knobs must be set properly to obtain accurate measurements. If just one of these buttons or switches is set wrong, things can go haywire. You must make sure every button is set correctly.</p>
+<p>This section covers a number of applications for oscilloscopes, such as making phase measurements between two signals. For each application, the procedure is to set the scope to the initial settings listed next, and then adjust particular buttons and knobs to put the scope in the proper configuration needed for that particular application.</p>
+<h4>Initial Scope Settings</h4>
+<p>First, start with the following settings:</p>
+<ul><li><em>Power switch:</em> Off</li><li><em>Internal recurrent sweep (TRIGGER mode switch):</em> Off (NORM or AUTO position)</li><li><em>Focus: </em>Lowest setting</li><li><em>Gain:</em> Lowest setting</li><li><em>Intensity:</em> Lowest setting</li><li><em>Sync controls</em> (LEVEL, HOLDOFF): Lowest settings</li><li><em>Sweep selector:</em> External (EXT)</li><li><em>Vertical position control:</em> Midpoint</li><li><em>Horizontal position control:</em> Midpoint</li></ul>
+<p>Next, adjust the settings as follows:</p>
+<ul><li><em>Power switch:</em> On</li><li><em>Focus:</em> Until beam is in focus</li><li><em>Intensity:</em> Desired luminosity</li><li><em>Sweep selector:</em> Internal (use the linear internal sweep if more than one sweep is available)</li><li><em>Vertical position control:</em> Until beam is centered on display</li><li><em>Horizontal position control:</em> Until beam is centered on display</li><li><em>Internal recurrent sweep:</em> On; set the sweep frequency to any frequency above 100 Hz</li><li><em>Horizontal gain control:</em> Check that the luminous spot has expanded into a horizontal trace or line; return horizontal gain control to zero or lowest setting</li><li><em>Internal recurrent sweep:</em> Off</li><li><em>Vertical gain control:</em> To midpoint; touch the vertical input with a finger; the stray signal pickup should cause the spot to be deflected vertically into a trace or line; check that the line length is controllable by adjusting the vertical gain control; return the vertical gain control to zero or the lowest setting</li><li><em>Internal recurrent sweep:</em> On; advance the horizontal gain control to expand the spot into a horizontal line</li></ul>
+<h4>Measuring a Sinusoidal Voltage Signal</h4>
+<p>1. Connect the equipment as shown in Fig. 7.38.</p>
+<figure class="fig"><a href="img/f028.webp" target="_blank" rel="noopener"><img src="img/f028.webp" width="994" height="725" style="width:519px" loading="lazy" alt="Figure 7.38"></a><figcaption><b>Figure 7.38</b>  </figcaption></figure>
+<p>2. Set the scope to the initial settings listed in the previous section.</p>
+<p>3. Fiddle with the vertical VOLT/DIV knob until the signal comes into view.</p>
+<p>4. Set the input selector (AC/GRD/DC) to ground (GRD).</p>
+<p>5. Switch the scope to the internal recurrent sweep. Fiddle with the SEC/DIV knob</p>
+<p>until the electron beam is tracing out a desired path of the screen.</p>
+<p>6. Now you should have a horizontal line in view. Center this line on the x axis or</p>
+<p>some desired reference position by adjusting the vertical position knob. Make</p>
+<p>sure you do not fiddle around with the vertical position knob after it has been set</p>
+<p>to the desired reference point. If you do, your measurements will be offset. If you</p>
+<p>think you have accidentally moved the vertical position line, set the input selector</p>
+<p>to GRD and recalibrate. 7. Set the input selector switch (AC/GRD/DC) to DC. Connect the probe to the</p>
+<p>signal being measured.</p>
+<p>8. Fiddle with the vertical and horizontal VOLT/DIV knob and SEC/DIV knob to</p>
+<p>get the signal into view.</p>
+<p>9. Once you have an image of your signal on the screen, take a look at your VOLT/</p>
+<p>DIV and SEC/DIV knobs and record these settings. Now, visually measure the</p>
+<p>period, peak-to-peak voltage, and so on of the displayed image, using the centi-</p>
+<p>meter grid lines on the scope’s screen as a ruler. To find the actual voltages and</p>
+<p>times, multiply the measurement made in centimeters by the VOLT/DIV (or</p>
+<p>VOLTS/cm) and SEC/DIV (SEC/cm) recorded set values. The example in</p>
+<p>Fig. 7.39 shows how to calculate the peak-to-peak voltage, root-mean-square</p>
+<p>voltage, period, and frequency of a sinusoidal waveform.</p>
+<figure class="fig"><a href="img/f029.webp" target="_blank" rel="noopener"><img src="img/f029.webp" width="1022" height="744" style="width:533px" loading="lazy" alt="Figure 7.39"></a><figcaption><b>Figure 7.39</b>  </figcaption></figure>
+<h4>Measuring Current</h4>
+<p>As mentioned earlier, oscilloscopes can measure only voltages; they do not directly measure currents. However, with the help of a resistor and Ohm’s law, you can trick the scope into making current measurements. You simply measure the voltage drop across a resistor of known resistance and let <em>I </em>= <em>V</em>/<em>R</em> do the rest. Typically, the resistor’s resistance must be small to avoid disturbing the operating conditions within the circuit that is being measured. A high-precision 1-Ω resistor is often used for such instances.</p>
+<p>Let’s now take a look at the specifics of how to measure currents with a scope.</p>
+<p>1. Set up your equipment as shown in Fig. 7.40. 2. Set the scope to the initial settings listed earlier in the “Initial Scope Settings”</p>
+<figure class="fig"><a href="img/f030.webp" target="_blank" rel="noopener"><img src="img/f030.webp" width="616" height="224" style="width:321px" loading="lazy" alt="Figure 7.40"></a><figcaption><b>Figure 7.40</b>  </figcaption></figure>
+<p>section. 3. Apply a dc current to be measured through the resistor. Here, we’ll use a 1-Ω</p>
+<p>resistor to make the calculations simple and to avoid altering the dynamics of</p>
+<p>the circuit being tested. The wattage of the resistor must be at least 2 Ω times the</p>
+<p>square of the maximum current (expressed in amps). For example, if the maxi-</p>
+<p>mum anticipated current is 0.5 A, the minimum wattage of the resistor should be</p>
+<p>2 Ω × (0.5 A)<sup>2</sup> = 1⁄2 W.</p>
+<p>4. Measure the voltage drop across the resistor using the scope. The unknown cur-</p>
+<p>rent will equal the magnitude of the voltage measured, provided that you stick</p>
+<p>with the 1 Ω resistor. Figure 7.41 shows some example measurements, two of</p>
+<p>which describe how to measure RMS and total (dc + ac) effective currents.</p>
+<figure class="fig"><a href="img/f031.webp" target="_blank" rel="noopener"><img src="img/f031.webp" width="1328" height="705" style="width:693px" loading="lazy" alt="Figure 7.41"></a><figcaption><b>Figure 7.41</b>  </figcaption></figure>
+<h4>Phase Measurements Between Two Signals</h4>
+<p>Suppose that you wish to compare the phase relationship between two voltage signals. To do so, apply one of the signals to CH1 and the other to CH2. Then, using the DUAL setting (or BOTH setting), you can display both signals at the same time and align them side by side to compare the phased difference between them. Here’s how to view both signals: 1. Step up your equipment as shown in Fig. 7.42.</p>
+<figure class="fig"><a href="img/f032.webp" target="_blank" rel="noopener"><img src="img/f032.webp" width="790" height="373" style="width:412px" loading="lazy" alt="Figure 7.42"></a><figcaption><b>Figure 7.42</b>  </figcaption></figure>
+<p>2. Set the scope to the initial settings listed earlier in the “Initial Scope Settings” sec-</p>
+<p>tion. Note that cables should be short, of the same length, and have similar electri-</p>
+<p>cal characteristics. At high frequencies, a difference in cable length or a difference</p>
+<p>in electrical characteristics between cables can introduce improper phase shifts.</p>
+<p>3. Switch the scope’s internal recurrent sweep to on.</p>
+<p>4. Set the scope to dual trace (DUAL) mode.</p>
+<p>5. Fiddle with the CH1 and CH2 VOLT/DIV settings until both signals are of similar</p>
+<p>amplitudes. This makes measuring phase differences easier.</p>
+<p>6. Determine the phase factor of the reference signal. If one period (360°) of a signal</p>
+<p>is 8 cm, then 1 cm equals one-eighth of 360°, or 45°. The 45° value represents the</p>
+<p>phase factor (see Fig. 7.43).</p>
+<p>7. Measure the horizontal distance between corresponding points (for example, cor-</p>
+<p>responding peaks or troughs) of the two waveforms. Multiply this measured dis-</p>
+<p>tance by the phase factor to get the phase difference (see Fig. 7.43). For example,</p>
+<p>if the measured difference between the two signals is 2 cm, then the phase differ-</p>
+<p>ence is 2 × 45°, or 90°.</p>
+<figure class="fig"><a href="img/f033.webp" target="_blank" rel="noopener"><img src="img/f033.webp" width="500" height="386" style="width:260px" loading="lazy" alt="Figure 7.43"></a><figcaption><b>Figure 7.43</b>  Phase factor (q) q = 360ç/T<sub><em>R</em></sub>(cm) q = 360ç/8 cm = 45ç/cm Phase difference (e) e = (e<sub>cm</sub>) (45ç/cm) e = (2 cm) (45ç/cm) = 90ç</figcaption></figure>
+<h3><span class="hn">7.4.7</span> Scope Applications</h3>
+<p>The ability for an oscilloscope to “freeze” a high-frequency waveform makes it an incredibly useful instrument for testing electronic components and circuits whose response curves, transient characteristics, phase relationships, and timing relationships are of fundamental importance. For example, scopes are used to study the shape of particular waveforms (such as squarewave, sawtooth, and so on). They are used to measure static noise (current variation caused by poor connections between components), pulse delays, impedances, digital signals, and other values. The list goes on. This section presents a few example scope applications.</p>
+<figure class="fig"><a href="img/f034.webp" target="_blank" rel="noopener"><img src="img/f034.webp" width="1330" height="1552" style="width:693px" loading="lazy" alt="Figure 7.44 · 7.45"></a><figcaption><b>Figure 7.44 · 7.45</b>  </figcaption></figure>
+<h3><span class="hn">7.4.8</span> Measuring Impedances</h3>
+<p>The method of measuring impedance presented here makes use of comparing the reflected pulse with the output pulse. When the output signal travels down a transmission line, part of the signal will be reflected and sent back along the line to the source whenever the signal encounters a mismatch or difference in impedance. The line has a characteristic impedance. If the line impedance is greater than the source impedance (thing being measured), the reflected signal will be inverted. If the line impedance is lower than the source impedance, the reflected signal will not be inverted.</p>
+<p>1. Set up the equipment as shown in Fig. 7.46.</p>
+<figure class="fig"><a href="img/f035.webp" target="_blank" rel="noopener"><img src="img/f035.webp" width="1222" height="624" style="width:637px" loading="lazy" alt="Figure 7.46"></a><figcaption><b>Figure 7.46</b>  </figcaption></figure>
+<p>2. Set the knobs and switches to the initial settings listed in Sec. 7.4.6.</p>
+<p>3. Switch the internal recurrent sweep on.</p>
+<p>4. Set the sweep selector to INTERNAL.</p>
+<p>5. Set the sync selector to INTERNAL.</p>
+<p>6. Switch on the pulse generator.</p>
+<p>7. Fiddle with the VOLT/DIV, SEC/DIV knobs until the output pulse is displayed.</p>
+<p>8. Observe the output and reflected pulses on the scope. Measure the output voltage</p>
+<p>(<em>V</em><sub>out</sub>) and the reflected voltage (<em>V</em><sub>reflect</sub>). 9. To find the unknown impedance, use the following equation:</p>
+<figure class="fig"><a href="img/f036.webp" target="_blank" rel="noopener"><img src="img/f036.webp" width="229" height="81" style="width:119px" loading="lazy" alt="Figure"></a></figure>
+<p>The 50-Ω value represents the characteristic impedance of the coaxial reference</p>
+<p>cable.</p>
+<h4>Digital Applications</h4>
+<figure class="fig"><a href="img/f037.webp" target="_blank" rel="noopener"><img src="img/f037.webp" width="1260" height="1728" style="width:657px" loading="lazy" alt="Figure 7.47 · 7.48 · 7.49 · 7.50"></a><figcaption><b>Figure 7.47 · 7.48 · 7.49 · 7.50</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f038.webp" target="_blank" rel="noopener"><img src="img/f038.webp" width="1004" height="350" style="width:524px" loading="lazy" alt="Figure 7.51"></a><figcaption><b>Figure 7.51</b>  </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../07-hands-on-electronics/7-3-multimeters/index.html"><span class="dir">← Previous</span><span class="t">7.3 Multimeters</span><span class="ch">Chapter 7 · Hands-on Electronics</span></a><a class="nx" data-nav="next" href="../../07-hands-on-electronics/7-5-the-electronics-laboratory/index.html"><span class="dir">Next →</span><span class="t">7.5 The Electronics Laboratory</span><span class="ch">Chapter 7 · Hands-on Electronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

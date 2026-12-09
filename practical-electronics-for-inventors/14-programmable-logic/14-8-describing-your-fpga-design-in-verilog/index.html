@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14.8 Describing Your FPGA Design in Verilog — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · 14.8 Describing Your FPGA Design in Verilog">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · 14.8</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../14-programmable-logic/14-7-verilog/index.html" title="14.7 Verilog">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html">Introduction</a><a href="../14-1-programmable-logic/index.html">14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html">14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html">14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html">14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html" aria-current=page>14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html">14.9 Modular Design</a><a href="../14-10-simulation/index.html">14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-9-modular-design/index.html" title="14.9 Modular Design">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:76.7%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1><span class="hn">14.8</span> Describing Your FPGA Design in Verilog</h1>
+  <p class="sec-meta">Book pages 916–920</p>
+</div>
+<article class="prose">
+<p>In this section, you will work though using ISE to replicate the two earlier designs of a data selector and ripple counter in Verilog rather than using the schematic editor. You will then go on to look at some more complex designs where the modular and concise nature of using a HDL starts to pay dividends.</p>
+<h3><span class="hn">14.8.1</span> A Data Selector in Verilog</h3>
+<p>Rather than just looking at the Verilog code in isolation, let’s combine it with learning how to use it in ISE.</p>
+<p>The first step is to create a new project. This time, when the New Project Wizard appears (Fig. 14.23), give it the name “data_selector_verilog,” change the drop-down list at the bottom (top-level source type) to be HDL, and click “Next” and then “Finish” at the summary screen.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="690" height="548" style="width:360px" loading="lazy" alt="Figure 14.23"></a><figcaption><b>Figure 14.23</b> The New Project Wizard. </figcaption></figure>
+<p>Now we need to create a new source file for the Verilog version of the data selector. So, right-click on the project and select the option “New Source.” This will open the New Source Wizard (Fig. 14.24).</p>
+<p>Select a source type of Verilog Module and give the source the name “data_selector” and then click “Next.” This will allow you to define the inputs and outputs to the module (Fig. 14.25).</p>
+<p>Use the wizard window to define three inputs (A, B, and SEL) and one output (Q). Then click “Next” and then after the summary screen click “Finish.” The wizard will then generate a template file for your Verilog module using the information you entered in the wizard (Fig. 14.26).</p>
+<p>At present, this module does not actually do anything. We will add that Verilog code to it shortly.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="690" height="501" style="width:360px" loading="lazy" alt="Figure 14.24"></a><figcaption><b>Figure 14.24</b> Creating a new Verilog source file. </figcaption></figure>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="690" height="501" style="width:360px" loading="lazy" alt="Figure 14.25"></a><figcaption><b>Figure 14.25</b> Defining inputs and outputs for the new Verilog source.</figcaption></figure>
+<p>Let’s analyze what has been generated by the Wizard. Here is the code that was generated.</p>
+<pre class="code"><code>module data_selector(
+    input A,
+    input B,
+    input SEL,
+    outputQ
+    );
+
+endmodule</code></pre>
+<p>The module starts with the “module” keyword and is followed by the name of the module. Inside the parentheses, the inputs and outputs to the module. The word “endmodule” marks the end of the module definition.</p>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1023" height="810" style="width:534px" loading="lazy" alt="Figure 14.26"></a><figcaption><b>Figure 14.26</b> The generated module code. </figcaption></figure>
+<p>Modify the text so that it appears as below. Note that the additions are marked in bold.</p>
+<pre class="code"><code>module data_selector(
+    input A,
+    input B,
+    input SEL,
+    output reg Q
+    );
+
+always @(A or B or SEL)
+begin
+  if (SEL)
+        Q = A;
+  else
+        Q = B;
+end
+
+endmodule</code></pre>
+<p>The first change is the addition of the word “reg” to the output definition for Q. This indicates that Q is a register and can therefore be modified.</p>
+<p>The other addition is the “always” block. Immediately after “always” is the “sensitivity” list that follows “@.” This specifies the signals (separated by the word “or”) to which the “always” block is sensitive. That is the code between “begin” and “end” comes into play. It is very easy to think of this code as if it were a programming language rather than a hardware definition language.</p>
+<p>If SEL is 1 then Q will be assigned to whatever the state of A is. Otherwise Q will be set to the value at the B input. This is exactly what the selector should do.</p>
+<p>That’s all there is to the Verilog, however you still need an implementation constraints file if you want to try out the example on the Elbert V2. The one that you created for the schematic version of this project will work just fine. You can copy the implementation constraints file from the other project by right-clicking on the project name and clicking “Add Copy of Source.” This will allow you to take a copy of “data_selector_elbert.ucf.”</p>
+<p>Build the project and then install it on the Elbert in the same way as you did for the schematic project. The project should work in exactly the same way.</p>
+<h3><span class="hn">14.8.2</span> A Ripple Counter in Verilog</h3>
+<p>The ripple counter schematic project can also be implemented in Verilog. This time, when you create the new project (you could call it “ripple_counter_verilog,””), add the inputs and outputs as shown in Fig. 14.27.</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="690" height="420" style="width:360px" loading="lazy" alt="Figure 14.27"></a><figcaption><b>Figure 14.27</b> Defining the inputs and outputs for the ripple counter.</figcaption></figure>
+<p>The output Q is defined as being a bus by checking the Bus checkbox. The MSB column indicates its most significant bit number (in this case 3) and the LSB of 0 is entered in the LSB column.</p>
+<p>Finish of the wizard and the generated code will start like this:</p>
+<pre class="code"><code>module ripple_counter(
+    input CLK,
+    input CLR,
+    output [3:0] Q
+    );</code></pre>
+<p>You now need to add the counting logic for the counter, so edit the code to be:</p>
+<pre class="code"><code>module ripple_counter(
+    input CLK,
+    input CLR,
+    output reg [3:0] Q
+    );
+always @(posedge CLK, posedge CLR)
+begin
+  if (CLR)
+        Q &lt;= 0;
+  elseif (CLK)
+        Q &lt;= Q + 1;
+end
+
+endmodule</code></pre>
+<p>The added code is shown in bold. The sensitivity list in the always block includes positive edges of either the CLK or CLR signals. If either of these happen, then the code between begin and end comes into play. This simply says that if CLR goes high, then the count Q gets set back to 0 and if CLK is high then 1 is added to Q.</p>
+<p>Note that in this case, since 0 and 1 are the same in any radix, we have not specified the radix or number of bits in the number constants.</p>
+<p>You now need to add an implementation constraints file for the project that looks like this:</p>
+<pre class="code"><code># User Constraint File for 4-bit ripple counter implementation
+on Elbert V2
+NET “CLK” CLOCK_DEDICATED_ROUTE = FALSE;
+
+# Push button switch 1 is connected to pin 80
+NET “CLK” LOC = P80;   # SW1
+NET “CLR” LOC = P79;   # SW2
+
+# Internal pull-ups need to be enabled
+NET “CLK” PULLUP;
+NET “CLR” PULLUP;
+
+# LEDs
+NET “Q[0]” LOC = P55;   # LED1
+NET “Q[1]” LOC = P54;   # LED2
+NET “Q[2]” LOC = P51;   # LED3
+NET “Q[3]” LOC = P50;   # LED4</code></pre>
+<p>This is very similar to the one for the schematic-based counter, but in this case the separate bits of the Q bus are linked to the LEDs using a square bracket notation to indicate the bit linked to a particular LED.</p>
+<p>Generate the binary file and install it on your Elbert V2 board and you should have something that behaves just like the schematic version.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../14-programmable-logic/14-7-verilog/index.html"><span class="dir">← Previous</span><span class="t">14.7 Verilog</span><span class="ch">Chapter 14 · Programmable Logic</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-9-modular-design/index.html"><span class="dir">Next →</span><span class="t">14.9 Modular Design</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

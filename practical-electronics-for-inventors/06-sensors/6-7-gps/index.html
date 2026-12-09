@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.7 GPS — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 6 · Sensors · 6.7 GPS">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 6 · 6.7</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../06-sensors/6-6-light-radiation-magnetism-and-sound/index.html" title="6.6 Light, Radiation, Magnetism, and Sound">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 6 · Sensors</div><a href="../intro/index.html">Introduction</a><a href="../6-1-general-principals/index.html">6.1 General Principals</a><a href="../6-2-temperature/index.html">6.2 Temperature</a><a href="../6-3-proximity-and-touch/index.html">6.3 Proximity and Touch</a><a href="../6-4-movement-force-and-pressure/index.html">6.4 Movement, Force, and Pressure</a><a href="../6-5-chemical/index.html">6.5 Chemical</a><a href="../6-6-light-radiation-magnetism-and-sound/index.html">6.6 Light, Radiation, Magnetism, and Sound</a><a href="../6-7-gps/index.html" aria-current=page>6.7 GPS</a></div></details><a class="tb-btn" data-nav="next" href="../../07-hands-on-electronics/7-1-safety/index.html" title="7.1 Safety">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:36.6%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 6 · Sensors</a></p>
+  <h1><span class="hn">6.7</span> GPS</h1>
+  <p class="sec-meta">Book pages 549–550</p>
+</div>
+<article class="prose">
+<p>A side effect of consumer devices, such as smartphones and dedicated satellite navigation systems, is that GPS modules are readily available at relatively low cost.</p>
+<p>GPS relies on a constellation of satellites (see Fig. 6.30). Each satellite contains a highly accurate clock that is synchronized with all the other satellites in the constellation. The satellites then broadcast this time signal.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="334" height="337" style="width:173px" loading="lazy" alt="Figure 6.30"></a><figcaption><b>Figure 6.30</b> Global positioning system. </figcaption></figure>
+<p>A GPS receiver on the ground will attempt to receive time signals from as many satellites as possible and use the differences in those times, due to the time for the signals to travel, to calculate the position of the receiver.</p>
+<p>GPS modules are generally a single IC, but require a special antenna that is usually the largest part of the module. Figure 6.31 shows the Venus 638 FLPx GPS module from SparkFun with its antenna attached. This module and modules like it have a serial interface that transmits a stream of updates giving the position of the receiver and various other information, such as the time and number of satellites currently being received.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="690" height="472" style="width:360px" loading="lazy" alt="Figure 6.31"></a><figcaption><b>Figure 6.31</b> The SparkFun Venus638FLPx GPS module. </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../06-sensors/6-6-light-radiation-magnetism-and-sound/index.html"><span class="dir">← Previous</span><span class="t">6.6 Light, Radiation, Magnetism, and Sound</span><span class="ch">Chapter 6 · Sensors</span></a><a class="nx" data-nav="next" href="../../07-hands-on-electronics/7-1-safety/index.html"><span class="dir">Next →</span><span class="t">7.1 Safety</span><span class="ch">Chapter 7 · Hands-on Electronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

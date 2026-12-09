@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.1 RC Relaxation Oscillators — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 10 · Oscillators and Timers · 10.1 RC Relaxation Oscillators">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 10 · 10.1</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../10-oscillators-and-timers/intro/index.html" title="Chapter 10: Oscillators and Timers">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 10 · Oscillators and Timers</div><a href="../intro/index.html">Introduction</a><a href="../10-1-rc-relaxation-oscillators/index.html" aria-current=page>10.1 RC Relaxation Oscillators</a><a href="../10-2-the-555-timer-ic/index.html">10.2 The 555 Timer IC</a><a href="../10-3-voltage-controlled-oscillators/index.html">10.3 Voltage-Controlled Oscillators</a><a href="../10-4-wien-bridge-and-twin-t-oscillators/index.html">10.4 Wien-Bridge and Twin-T Oscillators</a><a href="../10-5-lc-oscillators-sinusoidal-oscillators/index.html">10.5 LC Oscillators (Sinusoidal Oscillators)</a><a href="../10-6-crystal-oscillators/index.html">10.6 Crystal Oscillators</a><a href="../10-7-microcontroller-oscillators/index.html">10.7 Microcontroller Oscillators</a></div></details><a class="tb-btn" data-nav="next" href="../../10-oscillators-and-timers/10-2-the-555-timer-ic/index.html" title="10.2 The 555 Timer IC">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:54.5%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 10 · Oscillators and Timers</a></p>
+  <h1><span class="hn">10.1</span> RC Relaxation Oscillators</h1>
+  <p class="sec-meta">Book pages 684–686</p>
+</div>
+<article class="prose">
+<p>Perhaps the easiest type of oscillator to design is the <em>RC</em> relaxation oscillator. Its oscillatory nature is explained by the following principle: Charge a capacitor through a resistor and then discharge it when the capacitor voltage reaches a certain threshold voltage. After that, the cycle is repeated, continuously. In order to control the charge/discharge cycle of the capacitor, an amplifier wired with positive feedback is used. The amplifier acts like a charge/discharge switch—triggered by the threshold voltage—and also provides the oscillator with gain. Figure 10.2 shows a simple op amp relaxation oscillator.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1329" height="659" style="width:693px" loading="lazy" alt="Figure 10.2"></a><figcaption><b>Figure 10.2</b>  </figcaption></figure>
+<p>Here’s another relaxation oscillator that generates a sawtooth waveform (see Fig. 10.3). Unlike the preceding oscillator, this circuit resembles an op amp integrator network—with the exception of the PUT (programmable unijuction transistor) in the feedback loop. The PUT is the key ingredient that makes this circuit oscillate. Here’s a rundown on how this circuit works.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="790" height="570" style="width:412px" loading="lazy" alt="Figure 10.3"></a><figcaption><b>Figure 10.3</b>  Let’s initially pretend the circuit shown here  does not contain the PUT. In this case, the  circuit would resemble a simple integrator  circuit; when a negative voltage is placed at  the inverting input (-), the capacitor charges  up at a linear rate toward the positive saturation voltage (+15 V). The output signal would  simply provide a one-shot ramp voltage—it  would not generate a repetitive triangular  wave. In order to generate a repetitive wave-form, we must now include the PUT. The  PUT introduces oscillation into the circuit  by acting as an active switch that turns on  (anode-to-cathode conduction) when the anode-to-cathode voltage is greater by one diode drop  than its gate-to-cathode voltage. The PUT will  remain on until the current through it falls   below the minimum holding current rating.  This switching action acts to rapidly discharge  the capacitor before the output saturates.</figcaption></figure>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="793" height="262" style="width:413px" loading="lazy" alt="Figure"></a></figure>
+<p>Here’s a simple dual op amp circuit that generates both triangular and square waveforms (see Fig. 10.4). This circuit combines a triangle-wave generator with a comparator.</p>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1329" height="791" style="width:693px" loading="lazy" alt="Figure 10.4"></a><figcaption><b>Figure 10.4</b>  </figcaption></figure>
+<p>Now op amps are not the only active ingredient used to construct relaxation oscillators. Other components, such as transistors and digital logic gates, can take their place.</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="1299" height="632" style="width:677px" loading="lazy" alt="Figure 10.5"></a><figcaption><b>Figure 10.5</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1329" height="1026" style="width:693px" loading="lazy" alt="Figure 10.5"></a><figcaption><b>Figure 10.5</b> (Continued) </figcaption></figure>
+<p>All the relaxation oscillators shown in this section are relatively simple to construct. Now, as it turns out, there is even an easier way to generate basic waveforms. The easy way is to use an IC especially designed for the task. An incredibly popular squarewave-generating chip that can be programmed with resistors and a capacitor is the 555 timer IC.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../10-oscillators-and-timers/intro/index.html"><span class="dir">← Previous</span><span class="t">Chapter 10: Oscillators and Timers</span><span class="ch">Chapter 10 · Oscillators and Timers</span></a><a class="nx" data-nav="next" href="../../10-oscillators-and-timers/10-2-the-555-timer-ic/index.html"><span class="dir">Next →</span><span class="t">10.2 The 555 Timer IC</span><span class="ch">Chapter 10 · Oscillators and Timers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

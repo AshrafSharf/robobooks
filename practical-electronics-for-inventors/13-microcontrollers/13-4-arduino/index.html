@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13.4 Arduino — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 13 · Microcontrollers · 13.4 Arduino">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 13 · 13.4</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../13-microcontrollers/13-3-evaluation-development-boards/index.html" title="13.3 Evaluation/Development Boards">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 13 · Microcontrollers</div><a href="../intro/index.html">Introduction</a><a href="../13-1-basic-structure-of-a-microcontroller/index.html">13.1 Basic Structure of a Microcontroller</a><a href="../13-2-example-microcontrollers/index.html">13.2 Example Microcontrollers</a><a href="../13-3-evaluation-development-boards/index.html">13.3 Evaluation/Development Boards</a><a href="../13-4-arduino/index.html" aria-current=page>13.4 Arduino</a><a href="../13-5-interfacing-with-microcontrollers/index.html">13.5 Interfacing with Microcontrollers</a></div></details><a class="tb-btn" data-nav="next" href="../../13-microcontrollers/13-5-interfacing-with-microcontrollers/index.html" title="13.5 Interfacing with Microcontrollers">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:71.8%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 13 · Microcontrollers</a></p>
+  <h1><span class="hn">13.4</span> Arduino</h1>
+  <p class="sec-meta">Book pages 864–873</p>
+</div>
+<article class="prose">
+<p>Arduino is an open source hardware platform for microcontroller prototyping. It encompasses both a microcontroller development board and an IDE. The IDE is simple to use and available for Mac, Linux, and Windows computers.</p>
+<p>Arduino boards are extremely popular as a starting point for using microcontroller technologies. Their popularity is due to a number of factors, including the following:</p>
+<ul><li>Low cost (around $30)</li><li>Open source design</li><li>Easy-to-use and cross-platform IDE</li><li>Availability of plug-in shields (expansion hardware)</li></ul>
+<h3><span class="hn">13.4.1</span> A Tour of Arduino</h3>
+<p>The most popular Arduino board is the Arduino Uno (see Fig. 13.10). This board is based on an Atmel microcontroller, similar to the ATtiny called ATmega328 (although the ATtiny can also be programmed using the Arduino IDE).</p>
+<p>The ATmega328 microcontroller has 32kB of flash memory for storing programs, 2kB of RAM, and 1kB of EEPROM. It also has a hardware serial interface, or UART, as well as the usual timers and interrupt capabilities.</p>
+<p>The microcontroller itself is the large 28-pin IC in the bottom right of the board, as shown in Fig. 13.10. Beneath this are six analog pins that can also be used as digital I/O pins, and then a block of power connections.</p>
+<p>The Arduino can either be powered through the DC input socket (7–12 V dc) or from USB, and will switch over automatically to whichever is supplied.</p>
+<h4>An Arduino Uno board</h4>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1042" height="696" style="width:544px" loading="lazy" alt="Figure 13.10"></a><figcaption><b>Figure 13.10</b>  </figcaption></figure>
+<p>The connectors on the top side of the board offer an I<sup>2</sup>C interface, which actually uses two of the analog pins (A4 and A5) in the Arduino Uno, but they are repeated here for future boards that may have a separate I<sup>2</sup>C interface. There is also a row of digital I/O pins, some marked as being pulse-width modulation (PWM) capable. Two of these, D0 and D1, double as the Rx and Tx pins on the UART.</p>
+<h3><span class="hn">13.4.2</span> The Arduino IDE</h3>
+<p>The Arduino IDE provides a simple-to-use editor into which you can type your programs and upload them onto your Arduino board over USB (see Fig. 13.11). As well as the program editing area, the Arduino IDE also provides the following features:</p>
+<ul><li>Color syntax highlighting</li><li>A status area where the memory usage of your completed program is shown</li><li>Links to the Arduino library documentation</li><li>A serial monitor that allows two-way communication with the Arduino’s USB port</li></ul>
+<h4>The Arduino IDE</h4>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="690" height="660" style="width:360px" loading="lazy" alt="Figure 13.11"></a><figcaption><b>Figure 13.11</b>  </figcaption></figure>
+<p>Most of the Arduino boards, including the Arduino Uno, have a USB connector through which they can be programmed. So, after writing your program, or “sketch” as it is called in Arduino parlance, you select the type of board and click the Upload button. Your program will be compiled and loaded into the flash memory of the microcontroller.</p>
+<h3><span class="hn">13.4.3</span> Arduino Board Models</h3>
+<p>Along with the Arduino Uno, there are many other Arduino boards to suit different uses. They are all programmed in the same way, but have different sizes, costs, and numbers of I/O pins available.</p>
+<p>New Arduino models are released quite often. As an open source project, different manufacturers frequently take a basic model and add some different features to it.</p>
+<p>Some of the most used official Arduino models are listed in Table 13.3.</p>
+<p>Along with the boards listed in Table 13.3, other manufacturers offer boards that simply replicate the features of the official designs with minor differences. More interesting are the special-purpose Arduino boards. Some of these are listed in Table 13.4.</p>
+<h3><span class="hn">13.4.4</span> Shields</h3>
+<p>The success of Arduino had been in no small part due to the wide range of plug-in shields that add useful features to a basic Arduino board. A shield is designed to fit into the header sockets of the main Arduino board (see Fig. 13.12). Most shields will then pass through these connections in another row of header sockets, making it possible to construct stacks of shields with an Arduino at the bottom. Shields that have a display on them will not normally pass through in this way. You also need to be aware that if you stack shields in this way, you need to make sure that there are no incompatibilities, such as two of the shields using the same pin. Some shields get around this problem by providing jumpers to add some flexibility to pin assignments.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.3</b> Kinds of Arduino Boards</figcaption><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1312" height="1305" style="width:685px" loading="lazy" alt="Table 13.3 Kinds of Arduino Boards"></a></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.4</b> Unofficial Arduino Variants</figcaption><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1306" height="546" style="width:681px" loading="lazy" alt="Table 13.4 Unofficial Arduino Variants"></a></figure>
+<p>There are shields available for almost anything you could want an Arduino to do. They range from relay control to LED displays and audio file players. Most of these are designed with the Arduino Uno in mind, but are also usually compatible with the Arduino Mega.</p>
+<h4>Arduino Ethernet shield on an Arduino</h4>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="857" height="574" style="width:447px" loading="lazy" alt="Figure 13.12"></a><figcaption><b>Figure 13.12</b>  </figcaption></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.5</b> Common Arduino Shields</figcaption><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1304" height="418" style="width:680px" loading="lazy" alt="Table 13.5 Common Arduino Shields"></a></figure>
+<p>An encyclopedic list that includes useful technical details about the pin usage of these shields can be found at http://shieldlist.org/. Some of the author’s favorite shields are listed in Table 13.5.</p>
+<h3><span class="hn">13.4.5</span> The Arduino C Library</h3>
+<p>You may hear people refer to the “Arduino language,” but Arduino is actually just programmed in the C programming language, which has been around for many years. But Arduino provides a set of Arduino core functions that you can use in your programs, or sketches.</p>
+<p>There are a large number of commands available in the Arduino library. A selection of the most commonly used commands are listed in Table 13.6.</p>
+<p>The main Arduino core, including all the commands listed in Table 13.6, is automatically included in every sketch that you write. However, there are a number of other libraries that come bundled with the Arduino IDE that are added to your code only when you use them. To include them, use the include command followed by the name of the library, like this:</p>
+<pre class="code"><code>#include &lt;Servo.h&gt;</code></pre>
+<p>This command includes the Servo library that we will use in the example Arduino project that follows.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.6</b> Arduino Library Functions</figcaption><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="1309" height="461" style="width:683px" loading="lazy" alt="Table 13.6 Arduino Library Functions"></a></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.6</b> Arduino Library Functions</figcaption><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="1315" height="1062" style="width:686px" loading="lazy" alt="Table 13.6 Arduino Library Functions"></a></figure>
+<p>The libraries that are included in the Arduino IDE are listed in Table 13.7.</p>
+<p>As well as the official Arduino libraries, as an open system, anyone can write a library and contribute it to the community, and many of these are extremely useful. Some of these other libraries are listed in Table 13.8.</p>
+<p>For more information about Arduino, the official Arduino website (http://www.arduino.cc) should be your first port of call.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.7</b> Standard Arduino Libraries</figcaption><a href="img/f009.webp" target="_blank" rel="noopener"><img src="img/f009.webp" width="1306" height="384" style="width:681px" loading="lazy" alt="Table 13.7 Standard Arduino Libraries"></a></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.7</b> Standard Arduino Libraries</figcaption><a href="img/f010.webp" target="_blank" rel="noopener"><img src="img/f010.webp" width="1307" height="301" style="width:682px" loading="lazy" alt="Table 13.7 Standard Arduino Libraries"></a></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.8</b> Contributed Arduino Libraries</figcaption><a href="img/f011.webp" target="_blank" rel="noopener"><img src="img/f011.webp" width="1320" height="962" style="width:688px" loading="lazy" alt="Table 13.8 Contributed Arduino Libraries"></a></figure>
+<h3><span class="hn">13.4.6</span> Arduino Example Project</h3>
+<p>We are going to repeat the BASIC Stamp example project, using the same external electronics, but controlled by an Arduino rather than a BSII. The following listing shows the code needed to control the robot.</p>
+<pre class="code"><code>#include &lt;Servo.h&gt;
+
+constintrightIRPin = 3;
+constintleftIRPin = 4;
+constintrightServoPin = 8;
+constintleftServoPin = 9;
+constintirOutPin = 10;
+constintbuzzerPin = 11;
+
+int speed = 60;       // servo speed as an angle offset from 180
+intturnSpeed = 30;
+
+Servo leftServo;
+Servo rightServo;
+
+void setup()
+{
+pinMode(rightIRPin, INPUT);
+pinMode(leftIRPin, INPUT);
+pinMode(irOutPin, OUTPUT);
+pinMode(buzzerPin, OUTPUT);
+digitalWrite(irOutPin, HIGH);
+leftServo.attach(leftServoPin);
+rightServo.attach(rightServoPin);
+}
+
+void loop()
+{
+   if (digitalRead(leftIRPin) == LOW &amp;&amp;digitalRead(rightIRPin) == LOW)
+   {
+     backup();
+   }
+   else if (digitalRead(leftIRPin) == LOW)
+   {
+     turnRight();
+   }
+   else if (digitalRead(rightIRPin) == LOW)
+   {
+     turnLeft();
+   }
+   else
+   {
+     forward();
+   }
+}
+
+void forward()
+{
+  tone(buzzerPin, 440, 1000);   // play 440Hz for 1 second
+  leftServo.write(180 - speed);
+  rightServo.write(180 + speed);
+}
+
+void backup()
+{
+  tone(buzzerPin, 880, 1000);   // play 440Hz for 1 second
+  leftServo.write(180 + speed);
+  rightServo.write(180 - speed);
+}
+
+void turnLeft()
+{
+  leftServo.write(180 - turnSpeed);
+  rightServo.write(180 - turnSpeed);
+}
+void turnRight()
+{
+  leftServo.write(180 + turnSpeed);
+  rightServo.write(180 + turnSpeed);
+}</code></pre>
+<p>There are many obvious similarities with the BASIC Stamp version. However, the C language used by Arduino provides a little more structure to the program, and seasoned programmers will probably feel happier using C rather than BASIC.</p>
+<p>As noted in the previous section, a feature of the Arduino platform is the large number of libraries, both official and user-supplied, that can be included in the program. The first line includes a library for controlling servos. Strictly speaking, this is C++, the object-oriented extension to C. So, to control a servo, we first need to create an instance (well, two in this case):</p>
+<pre class="code"><code>Servo leftServo;
+Servo rightServo;</code></pre>
+<p>Then we need to associate it with a particular pin using the following:</p>
+<pre class="code"><code>leftServo.attach(leftServoPin);
+rightServo.attach(rightServoPin);</code></pre>
+<p>From now on, all we need to do is give the servo an angle in degrees, using the write command, like this:</p>
+<pre class="code"><code>leftServo.write(180 - speed);</code></pre>
+<p>There is no need to worry about pulse lengths; all this is handled for us automatically.</p>
+<h3><span class="hn">13.4.7</span> Taking the Arduino Offboard</h3>
+<p>For all its convenience and ease of use, an Arduino Uno is just a microcontroller with the necessary support components to provide it with a regulated voltage and allow it to be programmed over USB. When the time comes to create a product, if it is a one-off, you will probably just use the Arduino as it is, and buy yourself a replacement for the next project. If however, you will be producing a number of devices, you will probably want to lose the Arduino board and just use the programmed microcontroller in your project.</p>
+<p>Taking the Arduino offboard means that you will probably design your own PCB for the microcontroller that includes just those features of the Uno that you need in your project, along with those extra components that may have been provided by a shield or connections to other electronics on, say, a breadboard.</p>
+<p>The ATmega328 is not as easy to run using an internal oscillator as the ATtiny. The IDE expects an external clock (crystal or ceramic resonator). You will probably also want to use a voltage regulator IC to provide a stable voltage to the microcontroller.</p>
+<p>The schematic shown in Fig. 13.13 was produced in Eagle CAD, along with the corresponding board shown in Fig. 13.14.</p>
+<h4>EagleCAD schematic for offboard Arduino project</h4>
+<figure class="fig"><a href="img/f012.webp" target="_blank" rel="noopener"><img src="img/f012.webp" width="1057" height="862" style="width:551px" loading="lazy" alt="Figure 13.13"></a><figcaption><b>Figure 13.13</b>  </figcaption></figure>
+<h4>PCB layout for offboard Arduino project</h4>
+<figure class="fig"><a href="img/f013.webp" target="_blank" rel="noopener"><img src="img/f013.webp" width="1057" height="851" style="width:551px" loading="lazy" alt="Figure 13.14"></a><figcaption><b>Figure 13.14</b>  </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../13-microcontrollers/13-3-evaluation-development-boards/index.html"><span class="dir">← Previous</span><span class="t">13.3 Evaluation/Development Boards</span><span class="ch">Chapter 13 · Microcontrollers</span></a><a class="nx" data-nav="next" href="../../13-microcontrollers/13-5-interfacing-with-microcontrollers/index.html"><span class="dir">Next →</span><span class="t">13.5 Interfacing with Microcontrollers</span><span class="ch">Chapter 13 · Microcontrollers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

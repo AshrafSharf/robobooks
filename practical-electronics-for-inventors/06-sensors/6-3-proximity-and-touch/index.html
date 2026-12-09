@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.3 Proximity and Touch — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 6 · Sensors · 6.3 Proximity and Touch">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 6 · 6.3</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../06-sensors/6-2-temperature/index.html" title="6.2 Temperature">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 6 · Sensors</div><a href="../intro/index.html">Introduction</a><a href="../6-1-general-principals/index.html">6.1 General Principals</a><a href="../6-2-temperature/index.html">6.2 Temperature</a><a href="../6-3-proximity-and-touch/index.html" aria-current=page>6.3 Proximity and Touch</a><a href="../6-4-movement-force-and-pressure/index.html">6.4 Movement, Force, and Pressure</a><a href="../6-5-chemical/index.html">6.5 Chemical</a><a href="../6-6-light-radiation-magnetism-and-sound/index.html">6.6 Light, Radiation, Magnetism, and Sound</a><a href="../6-7-gps/index.html">6.7 GPS</a></div></details><a class="tb-btn" data-nav="next" href="../../06-sensors/6-4-movement-force-and-pressure/index.html" title="6.4 Movement, Force, and Pressure">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:34.7%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 6 · Sensors</a></p>
+  <h1><span class="hn">6.3</span> Proximity and Touch</h1>
+  <p class="sec-meta">Book pages 535–540</p>
+</div>
+<article class="prose">
+<p>This section deals with detecting objects or measuring their distance from the sensor. Figure 6.10 shows a selection of such sensors.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="990" height="360" style="width:516px" loading="lazy" alt="Figure 6.10"></a><figcaption><b>Figure 6.10</b> Proximity and touch sensors. </figcaption></figure>
+<h3><span class="hn">6.3.1</span> Touch Screens</h3>
+<p>Touch screens are commonly used in cellular phones and tablet computers. There are many different technologies used in touch screens. The most commonly used are resistive touch screens.</p>
+<p>Resistive touch screens are one of the older and more readily used touch screen technologies. They rely on a transparent sheet on top of the display. This sheet is flexible and also conductive. Figure 6.11 shows a typical arrangement for a four-wire resistive touch screen.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="567" height="636" style="width:295px" loading="lazy" alt="Figure 6.11"></a><figcaption><b>Figure 6.11</b> Resistive touch screen. </figcaption></figure>
+<p>Both the top and bottom surfaces are coated with a conductive layer. Insulating dots are evenly sprayed onto the rigid bottom surface to keep the layers apart, except when they are pressed together.</p>
+<p>To determine the X position of a touch, A is set to 0 V and B to 5 V, establishing a voltage gradient across the top surface. The voltage measured at C, or for that matter D, will be proportional to the X position. This is converted into coordinates using an analog-to-digital converter.</p>
+<p>The conductive layer acts just like a potentiometer with C as the slider. If the device measuring the voltage at C has a very high input impedance, then the resistance of the track from the surface to the terminal C can be ignored. Most microcontrollers will have an analog-to-digital converter with a high input resistance, typically several MΩ. So, the voltage at C will be between 0 and 5 V in direct proportion to the distance from A of the touch.</p>
+<p>When it comes to reading the Y position, some crafty footwork has to take place. Now C will be set to 0V, D to 5V, and the voltage measured at A or B.</p>
+<p>All this processing will be carried out by either a special-purpose controller chip or a microcontroller.</p>
+<h3><span class="hn">6.3.2</span> Ultrasonic Distance</h3>
+<p>Ultrasonic distance-measuring devices are much loved by the developers of hobby robots. They are also found in commercial equivalents to the tape measure.</p>
+<p>These devices send out a pulse of ultrasound and time how long it takes for the reflection to come back. A simple calculation involving the speed of sound will determine the distance to the object (see Fig. 6.12).</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="911" height="476" style="width:475px" loading="lazy" alt="Figure 6.12"></a><figcaption><b>Figure 6.12</b> Ultrasonic distance measurement. </figcaption></figure>
+<p>These devices have a measurement range of up to around 5 meters (15 ft), but this depends very much on the size and sound reflecting properties of the object. They also suffer limits of accuracy due to variations in the speed of sound, which is dependent on many factors, including atmospheric pressure, humidity, and temperature. For example, at 0°C, the speed of sound in dry air is 331 meter/second, but this rises to 346 meter/second at 25°C—a difference of 4.5 percent.</p>
+<p>Sometimes separate transducers are used for sending and receiving the pulses of ultrasound, and sometimes a single transducer is used in both roles.</p>
+<p>Some devices rely on a microcontroller to initiate the pulse and time the echo. Other, more expensive, devices will have their own digital processing that generates an output that can be read from a microcontroller as one of the following:</p>
+<p>• An analog output voltage proportional to the distance • Serial data • A train of varying pulse lengths dependent on the distance</p>
+<p>In some cases, all three outputs are provided, such as with the SparkFun device SKU: SEN-00639.</p>
+<p><em><strong>Example:</strong></em> Assuming that in dry air at 20°C, the speed of sound is 340 meter/second, if the time period between a pulse of ultrasound being sent is 10 milliseconds, how far away is the reflecting object?</p>
+<p><em><strong>Answer:</strong> distance</em> = <em>velocity</em> × <em>time </em>= 340 × 0.01 = 3.4 m</p>
+<p>However, that is the distance for the entire round-trip, so the actual distance to the object is half of that, or 1.7 meters.</p>
+<h3><span class="hn">6.3.3</span> Optical Distance</h3>
+<p>Another useful device for measuring distance at close range is the infrared optical sensor (see Fig. 6.13). This type of device uses the amount of reflection of a modulated infrared pulse to determine the distance to the object. The Sharp GP2Y0A21YK (SparkFun SKU: SEN-00242) is a typical sensor of this type.</p>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="446" height="525" style="width:232px" loading="lazy" alt="Figure 6.13"></a><figcaption><b>Figure 6.13</b> Optical distance measurement. </figcaption></figure>
+<p>Infrared optical sensors are used for closer range measurements than the ultrasonic devices and produce an analog output. This is not linear or particularly accurate, so these devices are most useful for simple proximity detection rather than actual measurement.</p>
+<p>At close range, the measurements become ambiguous, as shown in the distance/output voltage plot of Fig. 6.14. Therefore, the sensors are usually mounted recessed so that no object can get closer than the ambiguous distance, which is about 5 cm for the sensor in Fig. 6.14.</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="886" height="572" style="width:462px" loading="lazy" alt="Figure 6.14"></a><figcaption><b>Figure 6.14</b> Output against distance for a Sharp GP2Y0A21YK. </figcaption></figure>
+<p>When this type of sensor is used with a microcontroller, a lookup table is used to convert the measured voltage to a distance reading.</p>
+<p>In some circumstances, you just need to know whether or not something is present. This can be detected with a slotted optical sensor, where the infrared source and sensor are aligned with a slot in between. When the beam is broken, the object is detected.</p>
+<h3><span class="hn">6.3.4</span> Capacitive Sensors</h3>
+<p>Capacitive sensors are frequently used as proximity or touch sensors as a replacement for mechanical push switches. They sense conductors and therefore are ideal for sensing proximity of a hand or finger.</p>
+<p>There are various different approaches to capacitive sensing, but they all follow the basic principals shown in Fig. 6.15.</p>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="504" height="478" style="width:263px" loading="lazy" alt="Figure 6.15"></a><figcaption><b>Figure 6.15</b> Capacitive sensing. </figcaption></figure>
+<p>In this case, the sensing is accomplished using two general-purpose input/output (GPIO) pins of a microcontroller. The Send pin is configured as an output, and the Receive pin as an input. A single fixed resistor between the two pins forms one half of an RC arrangement, with the capacitor formed by the object being sensed and a sensor plate forming the other half of the capacitor.</p>
+<p>When a hand moves close to the plate, the capacitance increases. This is sensed as the control software toggles the state of the Send pin and times how long it takes for the Receive pin to catch up with the changed state. In this way, it effectively measures the capacitance and hence the proximity of the object being sensed. The longer it takes for the Receive pin to change to the same state as the Send pin, the closer the object is to the plate.</p>
+<p>This type of sensing has the advantages that it requires very little special hardware and can sense through glass, plastic, and other insulators. More advanced versions of this approach can sense in two dimensions to make a capacitative touch screen.</p>
+<h3><span class="hn">6.3.5</span> Summary</h3>
+<p>Table 6.2 compares the relative merits of the different types of distance sensors.</p>
+<p>Another type of sensor that is used in industrial settings is the inductive sensor. This is in essence a mini-metal detector.</p>
+<p>Proximity of a magnet can also be detected using magnetic sensors such as Hall effect sensors (discussed in Sec. 6.6.3) and even the humble read switch, which consists of a pair of contacts in a glass envelope that close when near a magnet.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 6.2</b> Distance Sensors</figcaption><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="1284" height="583" style="width:670px" loading="lazy" alt="Table 6.2 Distance Sensors"></a></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../06-sensors/6-2-temperature/index.html"><span class="dir">← Previous</span><span class="t">6.2 Temperature</span><span class="ch">Chapter 6 · Sensors</span></a><a class="nx" data-nav="next" href="../../06-sensors/6-4-movement-force-and-pressure/index.html"><span class="dir">Next →</span><span class="t">6.4 Movement, Force, and Pressure</span><span class="ch">Chapter 6 · Sensors</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

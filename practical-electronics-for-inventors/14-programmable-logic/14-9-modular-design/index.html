@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14.9 Modular Design — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · 14.9 Modular Design">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · 14.9</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../14-programmable-logic/14-8-describing-your-fpga-design-in-verilog/index.html" title="14.8 Describing Your FPGA Design in Verilog">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html">Introduction</a><a href="../14-1-programmable-logic/index.html">14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html">14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html">14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html">14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html">14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html" aria-current=page>14.9 Modular Design</a><a href="../14-10-simulation/index.html">14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-10-simulation/index.html" title="14.10 Simulation">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:77.2%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1><span class="hn">14.9</span> Modular Design</h1>
+  <p class="sec-meta">Book pages 920–928</p>
+</div>
+<article class="prose">
+<p>When designing a complex system for a FPGA there is nothing to stop you putting all your Verilog code into one module. However, by splitting things up, it firstly makes it easier for others to understand what you have done as they can assume that the component modules perform the role they are supposed to and therefore see a bigger picture of how all the modules work together before getting into the nitty-gritty of how each one works.</p>
+<p>Breaking things up into a number of modules also makes it a log easier to take a module that you used in one project and use it in another, or to share it with someone else to use in their project.</p>
+<p>When you create a project with more than one module, you will always have a top-level module. This is the module that brings all the sub-modules together and also the module that will have an implementation constraints file associated with it to map the IO pins of the FPGA to the signals in the design.</p>
+<h3><span class="hn">14.9.1</span> Counter/Decoder Example</h3>
+<p>In this example, you will build on the Verilog version of the counter module and add a 7-segment LED decoder module, so that it can count in decimal on one of the 7-segment LEDS on the Elbert 2 board.</p>
+<p>See Sec. 13.3.2 for information on 7-segment decoding. The basic idea is that a four-digit binary input will be decoded into 7 segment bits for a segment display for the decimal values 0 to 9.</p>
+<p>Figure 14.28 shows the relationship between the three modules that will be defined for this project.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="589" height="513" style="width:307px" loading="lazy" alt="Figure 14.28"></a><figcaption><b>Figure 14.28</b> Counter/decoder modules. </figcaption></figure>
+<p>In this case, the top-level module will use one counter and one decoder module and combine them into a new module (counter_decoder).</p>
+<p>Let’s start with the counter module, because we have already made this module once in the project ripple_counter_verilog. So, from the file menu use the option “Add copy of source” and go and find “ripple_counter.v” in the other project and add it to this project. It should look like this:</p>
+<pre class="code"><code>module ripple_counter(
+    input CLK,
+    input CLR,
+    output reg [3:0] Q
+    );
+always @(posedge CLK, posedge CLR)
+begin
+ if (CLR)
+        Q &lt;= 0;
+ elseif (CLK)
+        Q &lt;= Q + 1;
+end
+
+endmodule</code></pre>
+<p>Next, you are going to create a new Verilog source called “decoder_7_seg.v.” It should have a 4-bit bus input called D (the numeric digit 0 to 9 in 4 bits) and an 8-bit bus output SEG for each of the 7 segments of the display (plus 1 for the decimal point). The module it contains should look like this:</p>
+<pre class="code"><code>module decoder_7_seg(
+    input [3:0] D,
+    output reg [7:0] SEG
+    );
+
+always @(D)
+begin
+    case(D)
+        0: SEG &lt;= 8’b00000011;
+        1: SEG &lt;= 8’b10011111;
+        2: SEG &lt;= 8’b00100101;
+        3: SEG &lt;= 8’b00001101;
+        4: SEG &lt;= 8’b10011001;
+        5: SEG &lt;= 8’b01001001;
+        6: SEG &lt;= 8’b01000001;
+        7: SEG &lt;= 8’b00011111;
+        8: SEG &lt;= 8’b00000001;
+        9: SEG &lt;= 8’b00001001;
+        default: SEG &lt;= 8’b11111111;
+    endcase
+end
+
+endmodule</code></pre>
+<p>This time the always block just has a sensitivity list of the input data (D). The “case” statement will be familiar to C and Java programmers as being a “switch” statement. It is a short-hand way of chaining together a whole load of “if”statements. The “case” command takes a parameter (in this case D) and if value of D is 0, it sets the bit pattern for SEG to 8’b00000011. If D is 1 then SEG is set to the second bit pattern down, and so on. Note that the segment bits are inverted. A 0 means that that segment will be lit—that’s just how the Elbert V2 is wired up.</p>
+<p>Both the decoder and counter modules are both going to be used by the top-level module that we will call “counter_decoder.” Create a new Verilog source file called counter_decoder.v with the single input CLK and the 8-bit bus output SEG that will be connected to the segment LEDs. Edit the generated code so that the module appears as below:</p>
+<pre class="code"><code>module counter_decoder(
+    input CLK,
+    output [7:0] SEG
+);
+
+wire [3:0] data;
+wire clear = 0;
+
+decoder_7_seg decoder(.D (data), .SEG (SEG));
+ripple_counter counter(.Q (data), .CLK (CLK),
+ .CLR (clear));
+
+endmodule</code></pre>
+<p>This is a pretty sparse module, as most of the work is taking place in the two modules that it uses.</p>
+<p>To link the data output from the counter (D) to the data input to the 7-segment decoder (a different D) a wire bus is defined called “data.” Although the counter has a CLR (clear) input, this is not going to be used in the counter_decoder module and so a second wire (“clear”) is defined and its value set to 0.</p>
+<p>Next comes the part where the two sub-modules are “instantiated” and their outputs and inputs coupled.</p>
+<p>One way to think of a module is as the name for a logic gate (perhaps an AND gate). So instantiating an AND gate would mean adding one to a schematic design. You might add (instantiate) several AND gates onto the schematic. In this case, we are instantiating first a decoder_7_seg module and then a ripple_counter module.</p>
+<p>Looking at the line starting “decoder_7_seg”: the syntax for instantiating a module is to first specify the module name (“decoder_7_seg” and then the name of the instance (“decoder”). So if your design needed more than one “decoder_7_seg” then you could call them “decoder_1”, “decoder_2” and so on.</p>
+<p>After the name of the instance comes the bit that allows you to associate the inputs and outputs of the instance with signals inside the containing module (in this case “counter_decoder”). This is contained in parentheses and is a mechanism that software programmers would consider to be like using named parameters. So, “D (data) means that the D input to the decoder should be linked to the wire bus called “data” in the module counter_decoder. Similarly, “SEG (SEG)” links the SEG output of the decoder to the SEG output of “counter_decoder” that will in turn be linked to the segment LEDs on the Elbert V2.</p>
+<p>A “ripple_counter” instance is created in the same way, linking its Q output to “data,” passing through the CLK signal and setting the CLR input to “ripple_counter” to be “clear.”</p>
+<p>Before you can build this example, you need to tell ISE which module is the top-level module. The top-level module is marked by an icon that looks like a triangle of little squares (Fig. 14.29).</p>
+<p>You can set a module to be the top-level module by right clicking on it in the Hierarchy View and selecting the option “Set as Top Module.”</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="690" height="521" style="width:360px" loading="lazy" alt="Figure 14.29"></a><figcaption><b>Figure 14.29</b> The Hierarchy View indicating the top-level module.</figcaption></figure>
+<p>You also need an implementation constraints file that associates SW1 on the Elbert V2 with CLK and the segments of the LED with the SEG bus.</p>
+<p>The pinouts associated with the 7-segment display are shown in Fig. 14.30 and the constraints file that you will need to create is listed below.</p>
+<pre class="code"><code>NET “CLK” CLOCK_DEDICATED_ROUTE = FALSE;
+
+# Push buttons
+NET “CLK” LOC = P80;   # SW1
+NET “CLK” PULLUP;
+
+# 7-segments
+NET “SEG[7]” LOC = P117;
+NET “SEG[6]” LOC = P116;
+NET “SEG[5]” LOC = P115;
+NET “SEG[4]” LOC = P113;
+NET “SEG[3]” LOC = P112;
+NET “SEG[2]” LOC = P111;
+NET “SEG[1]” LOC = P110;
+NET “SEG[0]” LOC = P114;</code></pre>
+<p>Build the project and install it on your Elbert and you should see all three digits counting as one when you press SW1. All three digits are counting, because we are not controlling the common anodes of the display digits. This is something you will remedy in the next example.</p>
+<h3><span class="hn">14.9.2</span> Multiplexed 7-Segment Counter Example</h3>
+<p>This example makes the three-digit 7-segment display of the Elbert V2 count upward from 0 to 999 incrementing the three digit number displayed once per second.</p>
+<p>The three-digit 7-segment LED display on the Elbert V2 is multiplexed. Referring back to Fig. 14.30, you can see that three PNP transistors are used to enable the three anodes of the display and the cathode connections to the segments for the three displays are controlled by eight FPGA output pins (one for the decimal point). See the section “Multiplexed LED Displays” in Chap. 12 for background information on multiplexing LED displays.</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="857" height="607" style="width:447px" loading="lazy" alt="Figure 14.30"></a><figcaption><b>Figure 14.30</b> The Elbert V2 7-segment display. </figcaption></figure>
+<p>To display a different number on each digit, it is necessary to fool the eye by turning one digit on (and the others off), setting the segment pattern to the number you want for that digit, then turning that digit off and enabling the next digit, resetting the segment pattern and so on.</p>
+<p>In this example you will reuse the “segment_decoder” module that you created earlier and also create two new modules. The modules used in the project, which is called “seconds_counter,” are:</p>
+<p>• second_counter.v: The top-level module • multiplexed_7_seg_display.v: The multiplexed display driver logic • decoder_7_segment.v: The decimal digit to 7 segment decoder</p>
+<p>Starting at the bottom of the modules, the “decoder_7_segment” module is exactly as described in Sec. 14.9.1.</p>
+<p>The “multiplexed_7_seg_display” module makes use of the decoder_7_segment module.</p>
+<pre class="code"><code>module multiplexed_7_seg_display(
+    input CLK,
+    input [3:0] units, tens, hundreds,
+    output [7:0] SEG,
+    output reg [2:0] DIGIT
+    );
+
+reg [3:0] digit_data;
+reg [2:0] digit_posn;
+reg [23:0] prescaler;
+decoder_7_seg decoder(.SEG      (SEG), .D (digit_data));
+
+always @(posedge CLK)
+begin
+ prescaler&lt;= prescaler + 1;
+ if (prescaler == 12000) // 1 kHz
+ begin
+        prescaler&lt;= 0;
+        digit_posn&lt;= digit_posn + 1;
+        if (digit_posn == 0)
+        begin
+              digit_data&lt;= units;
+              DIGIT &lt;= 3’b110;
+        end
+        if (digit_posn == 2’d1)
+        begin
+              digit_data&lt;= tens;
+              DIGIT &lt;= 3’b101;
+        end
+        if (digit_posn == 2’d2)
+        begin
+              digit_data&lt;= hundreds;
+              DIGIT &lt;= 3’b011;
+        end
+        if (digit_posn == 2’d3)
+        begin
+              digit_posn&lt;= 0;
+              DIGIT &lt;= 3’b111;
+        end
+ end
+end
+
+endmodule</code></pre>
+<p>The module has a clock input (CLK) that will be used to control the switching between one digit and another. CLK will be connected to the 12-MHz clock that the Elbert V2 provides on pin P129.</p>
+<p>There are also three 4-bit inputs—“units,” “tens,” and “hundreds”—that will contain the three digits to be displayed. Note how these three inputs can just follow the initial input declaration without the need to repeat the bus size for each of the inputs.</p>
+<p>The two outputs of this module are the segment driver pins (SEG) and the digit driver pins (DIGIT).</p>
+<p>Three registers are needed for the mechanics of the multiplexing:</p>
+<p>• digit_data: Provides the link to the data input to the 7-segment decoder. • digit_posn: Digit position; this cycles round from 0 to 2 to indicate which of the</p>
+<p>three digits is active during the refresh cycle. • Prescaler: This counter is used to divide the 12-MHz clock down to a 100-Hz</p>
+<p>refresh clock signal.</p>
+<p>An instance of the 7-segment decoder is created with the line:</p>
+<pre class="code"><code>decoder_7_seg decoder(.SEG (SEG), .D (digit_data));</code></pre>
+<p>This passes through the segment pins SEG from this module to the 7-segment decoder and links the digit_data register to the D input of the 7-segment decoder.</p>
+<p>The “always” block is sensitive to the positive edge of the clock and pre-scales the 12-MHz clock by using the “if” to only actually do something when the prescaler gets to 12000 (decimal). When this happens, the prescaler is reset and then the business of refreshing the next digit of the display takes place.</p>
+<p>This involves first incrementing the digit_posn register and then using a series of “if” statements to set the digit_data to either “units,” “tens,” or “hundreds” depending on the digit position. The DIGIT control pins are also set for the digit currently being displayed. Note that the digit control is active low.</p>
+<p>The top-level module (seconds_counter) has one input (CLK) that uses the same 12-MHz clock as the multiplexed_7_seg_display module. The two outputs SEG and DIGIT will be linked to the FPGA pins that drive the segments and digits on the Elbert V2 multiplexed display.</p>
+<pre class="code"><code>module second_counter(
+    input CLK,
+    output [7:0] SEG,
+    output [2:0] DIGIT
+    );
+
+reg [3:0] units, tens, hundreds;
+reg [23:0] prescaler;
+
+multiplexed_7_seg_display display(.CLK (CLK),
+        .units (units), .tens (tens), .hundreds (hundreds),
+        .SEG (SEG), .DIGIT (DIGIT));
+
+always @(posedge CLK)
+begin
+ prescaler&lt;= prescaler + 1;
+ if (prescaler == 24’d12000000)
+ begin
+        prescaler&lt;= 0;
+        units&lt;= units + 1;
+        if (units == 9)
+        begin
+              units&lt;= 0;
+              tens&lt;= tens + 1;
+        end
+        if (tens == 9)
+        begin
+              tens&lt;= 0;
+              hundreds&lt;= hundreds + 1;
+        end
+        if (hundreds == 9)
+        begin
+              hundreds&lt;= 0;
+        end
+ end
+end
+
+endmodule</code></pre>
+<p>This module uses three registers to contain the units, tens and hundreds digits as well as a prescaler to divide the 12-MHz clock signal down to 1 Hz.</p>
+<p>The “always” block is sensitive to the positive edge of CLK and divides the clock by 12,000,000 (decimal) to tick over the units, tens and hundreds registers. Once the units register has reached 9, it increments then tens register and then resets to 0.</p>
+<p>If you want to try out this example and install it on the Elbert V2, load the project “seconds_counter” from the book downloads, build it and deploy it.</p>
+<h3><span class="hn">14.9.3</span> Parameterized Modules </h3>
+<p>Some modules like the ripple_counter module, that you created earlier, would benefit from parameterization. That is instead of always being the same size, it would be able to specify their size when instantiating them.</p>
+<p>As an example of using parameters you can modify the ripple_counter module that you created earlier. The modified code is shown below:</p>
+<pre class="code"><code>module ripple_counter#(parameter SIZE=4) (
+    input CLK,
+    input CLR,
+    output reg [SIZE-1:0] Q
+    );
+
+always @(posedge CLK, posedge CLR)
+begin
+ if (CLR)
+        Q &lt;= 0;
+ else if (CLK)
+        Q &lt;= Q + 1;
+end
+
+endmodule</code></pre>
+<p>The addition of the size parameter is shown in bold. After the parameter name (SIZE) a default value is specified, so that if the parameter is not specified when the module is instantiated, then it will still have a size.</p>
+<p>The parameter can then be used anywhere within the module, so in this case, the MSB of the Q output register is set to be SIZE-1.</p>
+<p>When it comes to instantiating a parameterized module, you can specify the parameter like this:</p>
+<pre class="code"><code>ripple_counter#(4) counter(.Q (data), .CLK (CLK), .CLR (clear));</code></pre>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../14-programmable-logic/14-8-describing-your-fpga-design-in-verilog/index.html"><span class="dir">← Previous</span><span class="t">14.8 Describing Your FPGA Design in Verilog</span><span class="ch">Chapter 14 · Programmable Logic</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-10-simulation/index.html"><span class="dir">Next →</span><span class="t">14.10 Simulation</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.2 Temperature — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 6 · Sensors · 6.2 Temperature">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 6 · 6.2</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../06-sensors/6-1-general-principals/index.html" title="6.1 General Principals">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 6 · Sensors</div><a href="../intro/index.html">Introduction</a><a href="../6-1-general-principals/index.html">6.1 General Principals</a><a href="../6-2-temperature/index.html" aria-current=page>6.2 Temperature</a><a href="../6-3-proximity-and-touch/index.html">6.3 Proximity and Touch</a><a href="../6-4-movement-force-and-pressure/index.html">6.4 Movement, Force, and Pressure</a><a href="../6-5-chemical/index.html">6.5 Chemical</a><a href="../6-6-light-radiation-magnetism-and-sound/index.html">6.6 Light, Radiation, Magnetism, and Sound</a><a href="../6-7-gps/index.html">6.7 GPS</a></div></details><a class="tb-btn" data-nav="next" href="../../06-sensors/6-3-proximity-and-touch/index.html" title="6.3 Proximity and Touch">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:34.2%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 6 · Sensors</a></p>
+  <h1><span class="hn">6.2</span> Temperature</h1>
+  <p class="sec-meta">Book pages 528–535</p>
+</div>
+<article class="prose">
+<p>Temperature sensors are one of the most common types of sensors. Computers and many types of equipment will sense their own temperature to prevent overheating. In addition, as well as electronic thermometers, there are thermostats that keep temperature constant by controlling the power to a load, usually just turning it on and off. Figure 6.4 shows a variety of temperature sensors.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="990" height="224" style="width:516px" loading="lazy" alt="Figure 6.4"></a><figcaption><b>Figure 6.4</b> Temperature sensors. </figcaption></figure>
+<h3><span class="hn">6.2.1</span> Thermistors</h3>
+<p>The term “thermistor” is a combination of the words “thermal” and “resistor.” A thermistor is a resistor whose resistance changes markedly with temperature. Thermistors come in two flavors: negative temperature coefficient (NTC) and positive temperature coefficient (PTC). An NTC thermistor’s resistance will decrease with increasing temperature, and a PTC thermistor will behave the opposite way, with the resistance increasing as temperature increases. The NTC is the more common type.</p>
+<p>The relationship between temperature and resistance in a thermocouple is not a linear one. Even over relatively short temperature ranges—say 0 to 100°C, a linear approximation will introduce considerable errors (see Fig. 6.5).</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="923" height="726" style="width:481px" loading="lazy" alt="Figure 6.5"></a><figcaption><b>Figure 6.5</b> Resistance against temperature for an NTC thermistor. </figcaption></figure>
+<p>The Steinhart-Hart equation is a third-order approximation used to determine the temperature as a function of the thermistor’s resistance. It works for both NTC and PTC devices. It is normally stated as:</p>
+<div class="eq"><img src="img/f003.webp" width="368" height="102" style="width:176px" loading="lazy" alt="1 ln3 ln( ) ( ) T = A + B R + C R"><span class="eqn">(6.1)</span></div>
+<p><em>T</em> is the temperature in Kelvin; <em>R</em> is the resistance of the thermistor; and <em>A</em>, <em>B</em>, and <em>C</em> are constants specific to that thermistor. The manufacturer of a thermistor will give all three constant values.</p>
+<p>An alternative and more common model for this relationship uses a single parameter (<em>Beta</em>) and assumes constants of <em>T</em><sub>0</sub> and <em>R</em><sub>0</sub>, where <em>T</em><sub>0</sub> is usually 25°C and <em>R</em><sub>0</sub> is the resistance of the thermistor at that temperature.</p>
+<p>Using this equation, the temperature can be approximated to:</p>
+<div class="eq"><img src="img/f004.webp" width="318" height="108" style="width:152px" loading="lazy" alt="1 1 1 R ln T = Beta + T R 0 0"><span class="eqn">(6.2)</span></div>
+<p>Rearranging this, we can also derive an expression for <em>R</em>:</p>
+<div class="eq"><img src="img/f005.webp" width="269" height="131" style="width:129px" loading="lazy" alt="Beta 1 1 − T T 0 R = R e 0"><span class="eqn">(6.3)</span></div>
+<p>As well as providing <em>Beta</em>, <em>T</em><sub>0</sub>, and <em>R</em><sub>0 ,</sub>the data sheet will also specify a temperature range and accuracy.</p>
+<p>To use a thermistor as a thermometer for input to a microcontroller, a voltage is required that can be measured by the analog-to-digital converter of the micro-controller. Figure 6.6 shows a typical arrangement using a potential divider with a fixed-value resistor of the same value as <em>R</em><sub>0</sub>.</p>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="986" height="397" style="width:514px" loading="lazy" alt="Figure 6.6"></a><figcaption><b>Figure 6.6</b> Using a thermistor as a thermometer. </figcaption></figure>
+<p>If we place a NTC thermistor at the top of the potential divider, then as the temperature of the thermistor increases, its resistance falls and <em>V</em><sub>out</sub> rises.</p>
+<p>Looking at Fig. 6.6:</p>
+<div class="eq"><img src="img/f007.webp" width="243" height="110" style="width:116px" loading="lazy" alt="R 1 V = R + R V out in 1"><span class="eqn">(6.4)</span></div>
+<p>Combining Formula 6.3 with Formula 6.4, we have:</p>
+<div class="eq"><img src="img/f008.webp" width="461" height="187" style="width:220px" loading="lazy" alt="R 1 V = V out in 1 1 − R + Beta T T 1 0 R e 0"><span class="eqn">(6.5)</span></div>
+<p><em><strong>Example 1:</strong></em> Using a potential divider as shown in Fig. 6.3 with a fixed resistor of 4.7 kΩ and an NTC thermistor with a <em>T</em><sub>0</sub> of 25°C, an <em>R</em><sub>0</sub> of 4.7 kΩ, and a <em>Beta</em> of 3977, what is the formula for calculating <em>V</em><sub>out</sub>?</p>
+<p><em><strong>Answer 1:</strong></em> Just substituting the values into the equation, we get:</p>
+<div class="eq"><img src="img/f009.webp" width="556" height="173" style="width:266px" loading="lazy" alt="× ( 5 4700 ) V = out 1 1 − 4700 + 3977 ( 25 273 ) T + 4700 e"></div>
+<div class="eq"><img src="img/f010.webp" width="466" height="164" style="width:224px" loading="lazy" alt="5 V = out 1 1 − 1 + 3977 + ( 25 273 ) T e"></div>
+<p>Note that 273 is added to the temperature in °C to give a temperature in °K.</p>
+<p><em><strong>Example 2:</strong></em> Using the same setup as Example 1, what is <em>V</em><sub>out</sub> at 25°C?</p>
+<p><em><strong>Answer 2:</strong></em> In one way, this is a trick question, since by definition the thermistor’s resistance at 25°C will be 4.7 kΩ, so the voltage will be 2.5 V. However, we can apply the formula as a sanity check:</p>
+<div class="eq"><img src="img/f011.webp" width="285" height="247" style="width:136px" loading="lazy" alt="5 V = ( ) out × 3977 0 1 + e 5 = = 2.5 V V out + 1 1"></div>
+<p><em><strong>Example 3:</strong></em> Using the same setup as Examples 1 and 2, what is <em>V</em><sub>out</sub> at 0°C?</p>
+<p><em><strong>Answer 3:</strong></em></p>
+<div class="eq"><img src="img/f012.webp" width="514" height="472" style="width:246px" loading="lazy" alt="5 V = out 1 1 1 − + 3977 + 273 (25 273) e 5 = V out 1 1 − 1 + 3977 + 273 (25 273) e 5 = = 1.15 V V out 4.34"></div>
+<h3><span class="hn">6.2.2</span> Thermocouples</h3>
+<p>While thermistors are good for measuring relatively small ranges in temperature—typically –40 to +125°C, for much higher temperatures and temperature ranges, thermocouples are used (see Fig. 6.7).</p>
+<p>Any conductor subjected to a thermal gradient will experience something called the Seebeck effect; that is, it will generate a small voltage. The magnitude of this voltage is dependent on the type of metal, so if two different metals are joined, the temperature of that junction can be measured by measuring the voltage across the metal leads, at the far end from the junction. It is also necessary to measure the temperature at the other end of the thermocouple leads (often using a thermistor, since this will probably be at room temperature). This second temperature is called the “cold-junction” temperature.</p>
+<figure class="fig"><a href="img/f013.webp" target="_blank" rel="noopener"><img src="img/f013.webp" width="598" height="349" style="width:312px" loading="lazy" alt="Figure 6.7"></a><figcaption><b>Figure 6.7</b> Thermocouples. </figcaption></figure>
+<p>Lookup tables are often used to calculate the absolute temperature at the junction, based on the voltage and the cold-junction temperature, as the relationship is not completely linear and needs a fifth-order polynomial to model it accurately. Manufacturer’s data sheets for thermocouples will normally contain large tables for calculating the temperature.</p>
+<p>The most commonly used metals for a thermocouple are the alloys chromel (90 percent nickel and 10 percent chromium) and alumel (95 percent nickel, 2 percent manganese, 2 percent aluminum, and 1 percent silicon). A thermocouple made with these materials will typically be able to measure temperatures over the range –200°C to +1350°C. The sensitivity is 41 µV/°C for these metals.</p>
+<h3><span class="hn">6.2.3</span> Resistive Temperature Detectors</h3>
+<p>Resistive temperature detectors (RTDs) are perhaps the simplest temperature sensors to understand. Like thermistors, RTDs rely on their resistance changing with temperature. However, rather than use a special material that is sensitive to temperature changes (like a thermistor), they simply use a coil of wire (normally platinum) around a glass or ceramic core. The resistance of the core is often contrived to be 100 Ω at 0°C.</p>
+<p>RTDs are much less sensitive than thermistors and can therefore be used over a much wider range of temperatures. The resistance of platinum changes in a relatively linear manner, and can be assumed to be linear for a range of 100°C or so. For the range 0 to 100°C, the resistance of a platinum RTD will vary by 0.003925 Ω/Ω/°C.</p>
+<p>So, a 100 Ω (at 0°C) platinum RTD will, at a temperature of 100°C, have a resistance of:</p>
+<p>100 Ω + 100°C × 100 Ω × 0.003925 Ω/Ω/°C = 139.25 Ω</p>
+<p>The first 100 Ω in the equation above is for the base resistance of the RTD at 0°C.</p>
+<p>This can be arranged in a potential divider in the same way as a thermistor.</p>
+<h3><span class="hn">6.2.4</span> Analog Output Thermometer ICs</h3>
+<p>An alternative to using a thermistor and fixed-value resistor in a potential divider arrangement is to use a special-purpose temperature measurement IC.</p>
+<p>Devices such as the TMP36 come in a three-pin package and are used as shown in Fig. 6.8.</p>
+<figure class="fig"><a href="img/f014.webp" target="_blank" rel="noopener"><img src="img/f014.webp" width="422" height="427" style="width:220px" loading="lazy" alt="Figure 6.8"></a><figcaption><b>Figure 6.8</b> TMP36 temperature sensor. </figcaption></figure>
+<p>Unlike a thermistor, the sensor’s output voltage is almost linear at 10 mV/°C for a temperature range of –40 to +125°C. The accuracy is only ±2°C over the temperature range.</p>
+<p>The temperature in °C is simply calculated from <em>V</em><sub>out</sub> using the formula:</p>
+<div class="eq"><img src="img/f015.webp" width="246" height="64" style="width:118px" loading="lazy" alt="T = 100Vout – 50"></div>
+<p>The constant 50 is specified in the data sheet for the TMP36.</p>
+<p>These devices are considerably more expensive than thermistors and series resistors, but they are very easy and convenient to use.</p>
+<h3><span class="hn">6.2.5</span> Digital Thermometer ICs</h3>
+<p>An even higher technology approach to temperature measurement is to use a digital thermometer IC. These devices have a serial interface for use by microcontrollers.</p>
+<p>A typical digital thermometer IC is the DS18B20. It uses a serial bus standard called 1-Wire that can allow multiple sensors to share the same data line (see Fig. 6.9).</p>
+<figure class="fig"><a href="img/f016.webp" target="_blank" rel="noopener"><img src="img/f016.webp" width="856" height="378" style="width:446px" loading="lazy" alt="Figure 6.9"></a><figcaption><b>Figure 6.9</b> DS18B20 temperature sensor IC. </figcaption></figure>
+<p>These devices are more accurate than the linear devices such as the TMP36. The digital thermometer IC has a stated accuracy of ±0.5°C and a temperature range of –55°C to +125°C.</p>
+<p>Since digital thermometer ICs transmit their data digitally, they are very suitable for remote sensing, as lead length and electrical interference will have less effect than with an analog device. In fact, they will either work accurately or not at all in an electrically noisy environment.</p>
+<p>Digital thermometer ICs can also be configured to work in “parasitic” power mode, where they harvest power from the data line, allowing them to be connected with just two wires. The GND and positive supply to the DS18B20 are both grounded, and the microcontroller must control a MOSFET transistor that pulls the data line up to the supply voltage under strict timing conditions.</p>
+<p>Chapter 13 contains more information about using the 1-Wire interface with microcontrollers.</p>
+<h3><span class="hn">6.2.6</span> Infrared Thermometers/Pyrometers</h3>
+<p>If you have been to the doctor recently and have had your temperature taken, you will probably have seen an infrared thermometer that is placed near your ear and measures the temperature just on the inside surface of the ear without any actual contact. The ear is chosen because it is effectively a hole into the body that is free from the influence of external radiation, so that the back surface of the ear acts as a “black-body” radiator.</p>
+<p>Pyrometers, or more specifically, broadband pyrometers, measure the radiation intensity, which has dimensions of energy per second per unit of area and use the Stefan-Boltzmann law to determine the temperature:</p>
+<div class="eq"><img src="img/f017.webp" width="130" height="62" style="width:62px" loading="lazy" alt="j ∗ = σT4"></div>
+<p>The radiation intensity (<em>j</em><sup>∗</sup>) is proportional to the fourth power of the temperature, where σ is the Stefan-Boltzmann constant (5.6704 × 10<sup>–</sup><sup>8</sup> <em>Js</em><sup>–</sup><sup>1</sup><em>m</em><sup>–</sup><sup>2</sup><em>K</em><sup>–</sup><sup>4</sup>).</p>
+<p>These devices use an infrared sensor such as the MLX90614 coupled with optics that focus the infrared radiation from the subject onto the sensor. When used for other measurement applications, the infrared thermometer will often have a low-power laser align with the sensor so that it can be aimed to take spot readings of temperature.</p>
+<p>Devices such as the MLX90614 are more than just a sensor, containing a low-noise amplifier, high-precision analog-to-digital converter, and all the associated electronics to produce a digital output.</p>
+<p>As with other IC sensors, the advantages of including all the electronics in the same package as the sensor itself are the reduction of noise and simplicity of interfacing.</p>
+<p>Other sensors are available for high temperatures, such as those found in industrial furnaces, and the term “pyrometer,” with its overtones of fire, is usually reserved for such high-temperature applications.</p>
+<h3><span class="hn">6.2.7</span> Summary</h3>
+<p>Table 6.1 shows a number of temperature sensors and their characteristics.</p>
+<p>The figures for accuracy in Table 6.1 are somewhat arbitrary, as for most sensors, high accuracy can be obtained by individual calibration. It is also the accuracy of the overall system—including the electronics that use the sensor value—that counts. The figures assume the use of off-the-shelf components using data sheet parameters without any individual calibration and are meant as an indication of the likely accuracy of measurement that can be achieved with such a sensor.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 6.1</b> Temperature Sensors</figcaption><a href="img/f018.webp" target="_blank" rel="noopener"><img src="img/f018.webp" width="1303" height="819" style="width:680px" loading="lazy" alt="Table 6.1 Temperature Sensors"></a></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../06-sensors/6-1-general-principals/index.html"><span class="dir">← Previous</span><span class="t">6.1 General Principals</span><span class="ch">Chapter 6 · Sensors</span></a><a class="nx" data-nav="next" href="../../06-sensors/6-3-proximity-and-touch/index.html"><span class="dir">Next →</span><span class="t">6.3 Proximity and Touch</span><span class="ch">Chapter 6 · Sensors</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

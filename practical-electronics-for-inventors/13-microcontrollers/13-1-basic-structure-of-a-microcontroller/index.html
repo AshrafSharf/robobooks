@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13.1 Basic Structure of a Microcontroller — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 13 · Microcontrollers · 13.1 Basic Structure of a Microcontroller">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 13 · 13.1</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../13-microcontrollers/intro/index.html" title="Chapter 13: Microcontrollers">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 13 · Microcontrollers</div><a href="../intro/index.html">Introduction</a><a href="../13-1-basic-structure-of-a-microcontroller/index.html" aria-current=page>13.1 Basic Structure of a Microcontroller</a><a href="../13-2-example-microcontrollers/index.html">13.2 Example Microcontrollers</a><a href="../13-3-evaluation-development-boards/index.html">13.3 Evaluation/Development Boards</a><a href="../13-4-arduino/index.html">13.4 Arduino</a><a href="../13-5-interfacing-with-microcontrollers/index.html">13.5 Interfacing with Microcontrollers</a></div></details><a class="tb-btn" data-nav="next" href="../../13-microcontrollers/13-2-example-microcontrollers/index.html" title="13.2 Example Microcontrollers">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:70.3%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 13 · Microcontrollers</a></p>
+  <h1><span class="hn">13.1</span> Basic Structure of a Microcontroller</h1>
+  <p class="sec-meta">Book page 844</p>
+</div>
+<article class="prose">
+<p>Figure 13.1 shows the basic ingredients found within many microcontrollers. These include a CPU, ROM (OTP-ROM, EPROM, EEPROM, of flash), RAM, I/O ports, timing circuitry/leads, interrupt control, a serial port adapter (such as UART or USART), and an ADC/DAC.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="738" height="477" style="width:385px" loading="lazy" alt="Figure 13.1"></a><figcaption><b>Figure 13.1</b>  </figcaption></figure>
+<p>The CPU retrieves program instructions that the user programs into ROM, while using RAM to store temporary data needed during program execution. The I/O ports are used to connect external devices that send or receive instructions to or from the CPU.</p>
+<p>The serial port adapter is used to provide serial communications between the microcontroller and a PC or between two microcontrollers. It is responsible for con-trolling the different rates of data flow common between devices. Example serial port adapters found within microcontrollers are the universal asynchronous receiver transmitter (UART) and universal synchronous/asynchronous receiver transmitter (USART). The UART can handle asynchronous serial communications, while the USART can handle either asynchronous or synchronous serial communications. Some microcontrollers take this a step further and include an interface for a Universal Serial Bus (USB) interface on the chip.</p>
+<p>An interrupt system is used to interrupt a running program in order to process a special routine called the <em>interrupt service routine</em>. This boils down to the ability of a microcontroller to respond to external data that requires immediate attention, such as data conveyed by an external sensor indicating important shutdown information, say, when things get too hot or objects get too close. A timer/counter is used to “clock” the device—to provide the driving force needed to move bits around. Most microcontrollers that come with built-in ADCs and DACs can be used to interface with analog transducers, such as temperature sensors, strain gauges, and position sensors.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../13-microcontrollers/intro/index.html"><span class="dir">← Previous</span><span class="t">Chapter 13: Microcontrollers</span><span class="ch">Chapter 13 · Microcontrollers</span></a><a class="nx" data-nav="next" href="../../13-microcontrollers/13-2-example-microcontrollers/index.html"><span class="dir">Next →</span><span class="t">13.2 Example Microcontrollers</span><span class="ch">Chapter 13 · Microcontrollers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

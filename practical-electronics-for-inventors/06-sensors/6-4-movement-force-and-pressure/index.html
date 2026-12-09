@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.4 Movement, Force, and Pressure — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 6 · Sensors · 6.4 Movement, Force, and Pressure">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 6 · 6.4</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../06-sensors/6-3-proximity-and-touch/index.html" title="6.3 Proximity and Touch">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 6 · Sensors</div><a href="../intro/index.html">Introduction</a><a href="../6-1-general-principals/index.html">6.1 General Principals</a><a href="../6-2-temperature/index.html">6.2 Temperature</a><a href="../6-3-proximity-and-touch/index.html">6.3 Proximity and Touch</a><a href="../6-4-movement-force-and-pressure/index.html" aria-current=page>6.4 Movement, Force, and Pressure</a><a href="../6-5-chemical/index.html">6.5 Chemical</a><a href="../6-6-light-radiation-magnetism-and-sound/index.html">6.6 Light, Radiation, Magnetism, and Sound</a><a href="../6-7-gps/index.html">6.7 GPS</a></div></details><a class="tb-btn" data-nav="next" href="../../06-sensors/6-5-chemical/index.html" title="6.5 Chemical">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:35.1%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 6 · Sensors</a></p>
+  <h1><span class="hn">6.4</span> Movement, Force, and Pressure</h1>
+  <p class="sec-meta">Book pages 540–545</p>
+</div>
+<article class="prose">
+<p>Many different types of sensors can tell us about how things are moving. This has become a common occurrence in smartphones, where an accelerometer is used to detect the orientation of the device for automatic switching of the screen between landscape and portrait format, as well as for game playing. Figure 6.16 shows a variety of different movement-detecting devices.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="990" height="659" style="width:516px" loading="lazy" alt="Figure 6.16"></a><figcaption><b>Figure 6.16</b> Movement sensors. </figcaption></figure>
+<h3><span class="hn">6.4.1</span> Passive Infrared</h3>
+<p>Passive infrared (PIR) detectors are most commonly used in intruder alarms. They detect changes in infrared heat. Because they require a plastic lens, they are usually sold as a detector module on a printed circuit board.</p>
+<p>More advanced movement detectors will have multiple detectors that respond to a rapid change in the level of infrared heat. When this is detected, the module may activate a relay, or in some modules, switch a transistor with an open collector arrangement.</p>
+<p>Figure 6.17 shows how to use an open collector device such as the PIR sensor from SparkFun (SKU: SEN-08630) to give a digital output.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="429" height="429" style="width:224px" loading="lazy" alt="Figure 6.17"></a><figcaption><b>Figure 6.17</b> Using a passive infrared sensor. </figcaption></figure>
+<h3><span class="hn">6.4.2</span> Acceleration</h3>
+<p>The ready use of accelerometers in cellular phones has led to them becoming a low-cost and readily available component. The most common of these use a technology called microelectromechanical systems (MEMS). The basic principal for these devices is to measure the position of a mass attached to a spring that stretches under acceleration (see Fig. 6.18). The neat trick is that all of this is fabricated onto an IC.</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="471" height="268" style="width:246px" loading="lazy" alt="Figure 6.18"></a><figcaption><b>Figure 6.18</b> Mass and spring accelerometer. </figcaption></figure>
+<p>This arrangement is basically the same as a spring balance of the sort favored by fishermen and travelers worried about exceeding their baggage allowance. In fact, turning it through 90 degrees, you would be measuring the gravitational constant whose units are those of an acceleration. This is how an accelerometer can determine its orientation on the vertical axis.</p>
+<p>The force acting on the mass due to the acceleration is:</p>
+<div class="eq"><img src="img/f004.webp" width="280" height="56" style="width:134px" loading="lazy" alt="F = k (x – x0) = m a"></div>
+<p>So:</p>
+<div class="eq"><img src="img/f005.webp" width="194" height="110" style="width:93px" loading="lazy" alt="− ( ) k x x = 0 a m"></div>
+<p>Since the manufacturer will know <em>k</em> and <em>m</em>, we just need to be able to measure the displacement of the mass <em>m</em>. Measuring this movement often uses the capacitive effect of the mass, in relation to one or two plates. A common arrangement is for the mass to move between two plates making a capacitive divider (see Fig. 6.19 and Sec. 2.23.14 in Chap. 2).</p>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1329" height="1264" style="width:693px" loading="lazy" alt="Figure 6.21"></a><figcaption><b>Figure 6.21</b> Outputs from a quadrature encoder. FIGURE 6.19 Measuring  the offset of the mass. FIGURE 6.20 Measuring  rotation with a potentiometer.</figcaption></figure>
+<p>way between the two plates A and C, then the capacitance between A and B and</p>
+<p>between B and C will be equal. An acceleration to the left of the diagram will</p>
+<p>move the weight to the right, changing the ratio of the capacitance.</p>
+<p>accelerometers—one for each dimension—but also all the necessary electronics,</p>
+<p>analog-to-digital converters, and digital electronics to provide serial communi-</p>
+<p>cation of the data back to a microcontroller using an I2C serial interface.</p>
+<p>COM-10953).</p>
+<h3><span class="hn">6.4.3</span> Rotation</h3>
+<p>Measuring rotation can be as simple as using a potentiometer as a voltage</p>
+<p>divider, where the voltage at the slider is proportional to the angle of rotation</p>
+<p>(see Fig. 6.20). However, the potentiometer will not measure a full 360 degrees,</p>
+<p>and it has stops at both ends of the track that prevent it from turning all the way</p>
+<p>around.</p>
+<p>This type of device rotates without any stops, so you can just keep turning it.</p>
+<p>These are often used as an alternative to potentiometers in electrical appliances.</p>
+<p>They actually just measure steps to the left or steps to the right, rather than the</p>
+<p>absolute position.</p>
+<p>a contact. They act as a pair of switches producing pulses as the shaft is rotated</p>
+<p>(see Fig. 6.21).</p>
+<p>The transitions of A and B are used to determine the direction in which the shaft is being rotated. For example, a clockwise rotation would be read as going from phase 1 to 4 and a counterclockwise from 4 down to 1.</p>
+<p>Clockwise (AB): LH HL HH HL</p>
+<p>Counterclockwise (AB): HL HH LH LL</p>
+<p>As you can tell, this is a digital device that will be connected directly to a microcontroller.</p>
+<p>Quadrature encoders come in various resolutions. Low-cost ones may have only 12 pulses per revolution. Better-quality devices can have up to 200 pulses per revolution and be designed for high-speed operation of up to 30,000 rpm. Such devices will use optical sensors rather than contacts.</p>
+<p>A variation on the quadrature encoders that measure relative rotation are absolute rotary encoders. This type of device is essentially a rotary switch with a number of tracks that then indicate the angle by providing a binary output.</p>
+<p>Rather than count in “normal” binary, the binary numbers for each position are arranged so that only one bit changes between one position of the switch and the next. This type of encoding is called a Gray code. For example, the 3-bit Gray code looks like this: 000, 001, 011, 010, 110, 111, 101, 100.</p>
+<p>Table 6.3 shows some of the pros and cons of rotation sensors.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 6.3</b> Rotation Sensors</figcaption><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="1276" height="472" style="width:665px" loading="lazy" alt="Table 6.3 Rotation Sensors"></a></figure>
+<h3><span class="hn">6.4.4</span> Flow</h3>
+<figure class="fig"><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="1327" height="615" style="width:692px" loading="lazy" alt="Figure 6.22"></a><figcaption><b>Figure 6.22</b> A cup anemometer. </figcaption></figure>
+<p>The proximity sensor may be a fixed magnet on the cup assembly and a magnetic sensor such as the Hall effect sensor (described in Sec. 6.6.3), or may be an optical sensor where a beam is interrupted.</p>
+<p>Various types of fluid flow sensors are summarized in Table 6.4.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 6.4</b> Flow Sensors</figcaption><a href="img/f009.webp" target="_blank" rel="noopener"><img src="img/f009.webp" width="1311" height="584" style="width:684px" loading="lazy" alt="Table 6.4 Flow Sensors"></a></figure>
+<h3><span class="hn">6.4.5</span> Force</h3>
+<p>Force can be sensed using a force-sensitive resistor. These devices operate in a similar manner to a resistive touch screen. They are two layers, with conducting tracks and a microdot insulating layer, but the harder you press, the more of the top conductor comes into contact with the bottom conductor and the lower the resistance. These devices are not usually very accurate.</p>
+<p>Strain gauges operate on the principal of deforming the geometry of a resistor as it is put under tension or compression (see Fig. 6.23).</p>
+<figure class="fig"><a href="img/f010.webp" target="_blank" rel="noopener"><img src="img/f010.webp" width="937" height="501" style="width:489px" loading="lazy" alt="Figure 6.23"></a><figcaption><b>Figure 6.23</b> Strain gauge. </figcaption></figure>
+<p>For a more accurate sensing of force, a load cell is used. This arranges two or more strain gauges bonded onto a deformable metal block. They will often also include temperature compensation.</p>
+<h3><span class="hn">6.4.6</span> Tilt</h3>
+<p>Although an accelerometer can be used to measure the angle of tilt, or just detect tilt from the horizontal, if all that is required is to know that the sensor has tilted from the horizontal, then a simpler sensor can be used. The simplest of these use a small metal ball in a case, which sits on contacts when horizontal but rolls off when the device is tipped.</p>
+<h3><span class="hn">6.4.7</span> Vibration and Mechanical Shock</h3>
+<p>Piezoelectric materials are good for detecting shock and vibration. The vibration sensor in Fig. 6.16 uses a small weight (just a rivet) on the end of a flexible strip of piezoelectric material. When the weight wobbles due to vibration, a voltage is generated across the terminals. The output of these voltages will drift, so for practical use, place a 10 MΩ resistor in parallel with them. This same approach will work for detecting mechanical shock.</p>
+<h3><span class="hn">6.4.8</span> Pressure</h3>
+<p>Unless you plan to work in process control or build a weather station, sensing pressure is unlikely to be something that you will need to do. Except for when you have very particular sensing requirements, the solution is nearly always to buy a digital sensor on a chip, such as the two listed in Table 6.5.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 6.5</b> Pressure Sensors</figcaption><a href="img/f011.webp" target="_blank" rel="noopener"><img src="img/f011.webp" width="1035" height="398" style="width:540px" loading="lazy" alt="Table 6.5 Pressure Sensors"></a></figure>
+<p>Other types of pressure sensors are on a larger scale, usually based on traditional pressure measurement, such as bellows or a Bourdon tube. These create a physical displacement that is then measured by one of the techniques discussed earlier, such as a potentiometer, a strain gauge, or capacitative position sensing like that used in an IC accelerometer.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../06-sensors/6-3-proximity-and-touch/index.html"><span class="dir">← Previous</span><span class="t">6.3 Proximity and Touch</span><span class="ch">Chapter 6 · Sensors</span></a><a class="nx" data-nav="next" href="../../06-sensors/6-5-chemical/index.html"><span class="dir">Next →</span><span class="t">6.5 Chemical</span><span class="ch">Chapter 6 · Sensors</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

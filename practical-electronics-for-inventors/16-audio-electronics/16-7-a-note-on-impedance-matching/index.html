@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16.7 A Note on Impedance Matching — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 16 · Audio Electronics · 16.7 A Note on Impedance Matching">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 16 · 16.7</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../16-audio-electronics/16-6-mixer-circuits/index.html" title="16.6 Mixer Circuits">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 16 · Audio Electronics</div><a href="../intro/index.html">Introduction</a><a href="../16-1-a-little-lecture-on-sound/index.html">16.1 A Little Lecture on Sound</a><a href="../16-2-microphones/index.html">16.2 Microphones</a><a href="../16-3-microphone-specifications/index.html">16.3 Microphone Specifications</a><a href="../16-4-audio-amplifiers/index.html">16.4 Audio Amplifiers</a><a href="../16-5-preamplifiers/index.html">16.5 Preamplifiers</a><a href="../16-6-mixer-circuits/index.html">16.6 Mixer Circuits</a><a href="../16-7-a-note-on-impedance-matching/index.html" aria-current=page>16.7 A Note on Impedance Matching</a><a href="../16-8-speakers/index.html">16.8 Speakers</a><a href="../16-9-crossover-networks/index.html">16.9 Crossover Networks</a><a href="../16-10-simple-ics-used-to-drive-speakers/index.html">16.10 Simple ICs Used to Drive Speakers</a><a href="../16-11-audible-signal-devices/index.html">16.11 Audible-Signal Devices</a><a href="../16-12-miscellaneous-audio-circuits/index.html">16.12 Miscellaneous Audio Circuits</a></div></details><a class="tb-btn" data-nav="next" href="../../16-audio-electronics/16-8-speakers/index.html" title="16.8 Speakers">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:87.1%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 16 · Audio Electronics</a></p>
+  <h1><span class="hn">16.7</span> A Note on Impedance Matching</h1>
+  <p class="sec-meta">Book pages 955–956</p>
+</div>
+<article class="prose">
+<p>Is matching impedances between audio devices necessary? Not any more, at least when it comes to connecting a low-impedance source to a high-impedance load. In the era when vacuum-tube amplifiers were the standard, it was important to match impedances to achieve maximum power transfer between two devices. Impedance matching reduced the number of vacuum-tube amplifiers needed in circuit design (e.g., the number of vacuum-tube amplifiers needed along a telephone transmission line). However, with the advent of the transistor, more efficient amplifiers were created. For these new amplifiers, what was important—and still is important—was maximum voltage transfer, not maximum power transfer. (Think of an op amp with its extremely high input impedance and low output impedance. To initiate a large-output-current response from an op amp, practically no input current is required into its input leads.) For maximum voltage transfer to occur, it was found that the destination device (called the <em>load</em>) should have an impedance of at least 10 times that of the sending device (called the <em>source</em>). This condition is referred to as <em>bridging</em>. (Without applying the bridging rule, if two audio devices with the same impedances are joined, you would see around 6 dB worth of attenuation loss in the transmitted signal.) Bridging is the most common circuit configuration used when connecting modern audio devices. It is also applied to most other electronic source-load connections, with the exception of certain radiofrequency circuits where matching impedance is usually desired and in cases where the signal being transmitted is a current rather than a voltage. If the transmitted signal is a current, the source impedance should be larger than the load impedance.</p>
+<p>Now, if you consider a high-impedance source connected to a low-impedance load (e.g., a high-impedance microphone connected to a low-impedance mixer), voltage transfer can result in significant signal loss. The amount of signal loss in this case would be equal to</p>
+<div class="eq"><img src="img/f001.webp" width="402" height="102" style="width:193px" loading="lazy" alt="R load = dB 20 log10 + R R load source"></div>
+<p>As a rule of thumb, a loss of 6 dB or less is acceptable for most applications.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../16-audio-electronics/16-6-mixer-circuits/index.html"><span class="dir">← Previous</span><span class="t">16.6 Mixer Circuits</span><span class="ch">Chapter 16 · Audio Electronics</span></a><a class="nx" data-nav="next" href="../../16-audio-electronics/16-8-speakers/index.html"><span class="dir">Next →</span><span class="t">16.8 Speakers</span><span class="ch">Chapter 16 · Audio Electronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

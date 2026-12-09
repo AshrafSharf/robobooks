@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.6 Light, Radiation, Magnetism, and Sound — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 6 · Sensors · 6.6 Light, Radiation, Magnetism, and Sound">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 6 · 6.6</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../06-sensors/6-5-chemical/index.html" title="6.5 Chemical">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 6 · Sensors</div><a href="../intro/index.html">Introduction</a><a href="../6-1-general-principals/index.html">6.1 General Principals</a><a href="../6-2-temperature/index.html">6.2 Temperature</a><a href="../6-3-proximity-and-touch/index.html">6.3 Proximity and Touch</a><a href="../6-4-movement-force-and-pressure/index.html">6.4 Movement, Force, and Pressure</a><a href="../6-5-chemical/index.html">6.5 Chemical</a><a href="../6-6-light-radiation-magnetism-and-sound/index.html" aria-current=page>6.6 Light, Radiation, Magnetism, and Sound</a><a href="../6-7-gps/index.html">6.7 GPS</a></div></details><a class="tb-btn" data-nav="next" href="../../06-sensors/6-7-gps/index.html" title="6.7 GPS">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:36.1%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 6 · Sensors</a></p>
+  <h1><span class="hn">6.6</span> Light, Radiation, Magnetism, and Sound</h1>
+  <p class="sec-meta">Book pages 547–549</p>
+</div>
+<article class="prose">
+<p>Figure 6.26 shows a selection of various types of sensors associated with detecting radiation or magnetism.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="990" height="290" style="width:516px" loading="lazy" alt="Figure 6.26"></a><figcaption><b>Figure 6.26</b> Light, radiation, and magnetic sensors. </figcaption></figure>
+<h3><span class="hn">6.6.1</span> Light</h3>
+<p>Light detection is used in many different ways, from optical transmission of data to proximity detection. There are many types of sensors for this purpose, including some we have already discussed, such as the photoresistor. For information about the use of photoresistors, photodiodes, and phototransistors, see Chap. 5.</p>
+<h3><span class="hn">6.6.2</span> Ionizing Radiation</h3>
+<p>To sense ionizing radiation, a Geiger–Müller tube is usually used. These tubes contain a low-pressure inert gas such as neon. A high voltage (400 to 500 V) is applied between the outer conducting cathode and a wire anode running down the middle of the tube (see Fig. 6.27).</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="540" height="455" style="width:281px" loading="lazy" alt="Figure 6.27"></a><figcaption><b>Figure 6.27</b> A Geiger–Müller tube. </figcaption></figure>
+<p>When ionizing radiation passes through the tube, the gas is ionized and conducts, producing a pulse at <em>V</em><sub>out</sub>. These pulses are counted using a Geiger counter, traditionally producing a click sound with each event.</p>
+<p>Different tubes are designed to be more sensitive to different types of radiation. To detect alpha particles, tubes with a very thin mica end will allow the easily stopped alpha particles to pass through and be detected.</p>
+<h3><span class="hn">6.6.3</span> Magnetic Fields</h3>
+<p>In discussing sensing rotational speed in a flow meter, we suggested detecting each rotation by sensing when a magnet passed a sensor. This sensor could just be a coil of wire, in which a current would be induced. However, the slower the magnet moves past the coil, the smaller the signal available. An alternative to this is to measure the static magnetic field and just detect the presence or absence of the magnet. A common device for doing this is called a Hall effect sensor.</p>
+<p>The Hall effect is an electrical effect that occurs when a current passes through a conductor in the presence of a magnetic field. Referring to Fig. 6.28, when current is flowing along a bar of thickness <em>d</em>, in the presence of a magnetic field <em>B</em>, a voltage <em>V</em><sub><em>H</em></sub> will appear between the top and bottom surfaces of the conductor.</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="680" height="333" style="width:354px" loading="lazy" alt="Figure 6.28"></a><figcaption><b>Figure 6.28</b> Hall effect sensor. </figcaption></figure>
+<p>The voltage from the Hall effect is given by the equation:</p>
+<div class="eq"><img src="img/f004.webp" width="155" height="107" style="width:74px" loading="lazy" alt="H = − IB V ned"></div>
+<p>where <em>n</em> is the charge carrier density, <em>e</em> is the charge of an electron, <em>d</em> is the length of the conductor, <em>I</em> is the current flowing through it, and <em>B</em> is the magnetic field density.</p>
+<p>Practical Hall effect sensors usually combine the sensor itself with high-gain amplification in a single IC. Others take this a step further and actually incorporate a serial interface to send the data to a microcontroller.</p>
+<p>There are two types of Hall effect sensors. The most common type also acts as a switch and just provides an on-off indication of the presence of a nearby magnet. A more flexible type of Hall effect sensor (a linear sensor) provides a linear output voltage proportional to the strength of the magnetic field.</p>
+<h3><span class="hn">6.6.4</span> Sound</h3>
+<p>Sensing sound relies on using a microphone and amplifier (see Chap. 15). If you are sensing the sound level, then you will also need to use a low-pass filter and rectification to determine an indication of the level of sound (see Fig. 6.29).</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="899" height="349" style="width:469px" loading="lazy" alt="Figure 6.29"></a><figcaption><b>Figure 6.29</b> Sensing sound level. </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../06-sensors/6-5-chemical/index.html"><span class="dir">← Previous</span><span class="t">6.5 Chemical</span><span class="ch">Chapter 6 · Sensors</span></a><a class="nx" data-nav="next" href="../../06-sensors/6-7-gps/index.html"><span class="dir">Next →</span><span class="t">6.7 GPS</span><span class="ch">Chapter 6 · Sensors</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

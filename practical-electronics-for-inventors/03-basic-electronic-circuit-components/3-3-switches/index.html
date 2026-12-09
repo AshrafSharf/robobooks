@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.3 Switches — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 3 · Basic Electronic Circuit Components · 3.3 Switches">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 3 · 3.3</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../03-basic-electronic-circuit-components/3-2-batteries/index.html" title="3.2 Batteries">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 3 · Basic Electronic Circuit Components</div><a href="../3-1-wires-cables-and-connectors/index.html">3.1 Wires, Cables, and Connectors</a><a href="../3-2-batteries/index.html">3.2 Batteries</a><a href="../3-3-switches/index.html" aria-current=page>3.3 Switches</a><a href="../3-4-relays/index.html">3.4 Relays</a><a href="../3-5-resistors/index.html">3.5 Resistors</a><a href="../3-6-capacitors/index.html">3.6 Capacitors</a><a href="../3-7-inductors/index.html">3.7 Inductors</a><a href="../3-8-transformers/index.html">3.8 Transformers</a><a href="../3-9-fuses-and-circuit-breakers/index.html">3.9 Fuses and Circuit Breakers</a></div></details><a class="tb-btn" data-nav="next" href="../../03-basic-electronic-circuit-components/3-4-relays/index.html" title="3.4 Relays">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:21.3%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 3 · Basic Electronic Circuit Components</a></p>
+  <h1><span class="hn">3.3</span> Switches</h1>
+  <p class="sec-meta">Book pages 290–295</p>
+</div>
+<article class="prose">
+<p>A <em>switch</em> is a mechanical device that interrupts or diverts electric current flow within a circuit.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="722" height="282" style="width:376px" loading="lazy" alt="Figure 3.34"></a><figcaption><b>Figure 3.34</b>  </figcaption></figure>
+<h3><span class="hn">3.3.1</span> How a Switch Works</h3>
+<p>Two slider-type switches are shown in Fig. 3.35. The switch in Fig. 3.35a acts as an interrupter, whereas the switch in Fig. 3.35b acts as a diverter.</p>
+<p>Other kinds of switches, such as push-button switches, rocker switches, magnetic-reed switches, etc., work a bit differently than slider switches. For example, a magnetic-reed switch uses two thin pieces of leaflike metal contacts that can be forced together by a magnetic field. This switch, as well as a number of other unique switches, will be discussed later on in this section.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1063" height="408" style="width:554px" loading="lazy" alt="Figure 3.35"></a><figcaption><b>Figure 3.35</b>  </figcaption></figure>
+<h3><span class="hn">3.3.2</span> Describing a Switch</h3>
+<p>A switch is characterized by its number of <em>poles</em> and by its number of <em>throws</em>. A pole represents, say, contact a in Fig. 3.35b. A throw, on the other hand, represents the particular contact-to-contact connection, say, the connection between contact a and contact <em>b</em> or the connection between contact <em>a</em> and contact <em>c</em> in Fig. 3.35b. In terms of describing a switch, the following format is used: (number of poles) “<em>P</em>“ and (number of throws) “<em>T</em>.“ The letter <em>P</em> symbolizes “pole,” and the letter <em>T</em> symbolizes “throw.” When specifying the number of poles and the number of throws, a convention must be followed: When the number of poles or number of throws equals 1, the letter S, which stands for “single,” is used. When the number of poles or number of throws equals 2, the letter <em>D</em>, which stands for “double,” is used. When the number of poles or number of throws exceeds 2, integers such as 3, 4, or 5 are used. Here are a few examples: SPST, SPDT, DPST, DPDT, DP3T, and 3P6T. The switch shown in Fig. 3.35a represents a single-pole single-throw switch (SPST), whereas the switch in Fig. 3.35b represents a single-pole double-throw switch (SPDT).</p>
+<p>Two important features to note about switches include whether a switch has momentary contact action and whether the switch has a center-off position. Momentary-contact switches, which include mainly pushbutton switches, are used when it is necessary to only briefly open or close a connection. Momentary-contact switches come in either normally closed (NC) or normally open (NO) forms. A normally closed pushbutton switch acts as a closed circuit (passes current) when left untouched. A normally open pushbutton switch acts as an open circuit (broken circuit) when left untouched. Center-off position switches, which are seen in diverter switches, have an additional “off” position located between the two “on” positions. It is important to note that not all switches have center-off or momentary-contact features—these features must be specified.</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1315" height="1384" style="width:686px" loading="lazy" alt="Figure 3.36"></a><figcaption><b>Figure 3.36</b>  </figcaption></figure>
+<h3><span class="hn">3.3.3</span> Kinds of Switches</h3>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1080" height="388" style="width:563px" loading="lazy" alt="Figure 3.37"></a><figcaption><b>Figure 3.37</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="1321" height="1859" style="width:689px" loading="lazy" alt="Figure 3.37"></a><figcaption><b>Figure 3.37</b> (Continued) A reed switch consists of two closely spaced leaflike contacts that are  enclosed in an air-tight container. When a magnetic field is brought  nearby, the two contacts will come together (if it is a normally open reed  switch) or will push apart (if it is a normally closed reed switch). These switches are used to encode digital information. A mechanism  inside the switch will “make” or “break” connections between the switch  pairs according to the position of the dial on the face of the switch. These  sitches come in either true binary/hexadecimal and complementary binary/ hexa-decimal forms. The charts below show how these switches work:</figcaption></figure>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1330" height="745" style="width:693px" loading="lazy" alt="Figure 3.37"></a><figcaption><b>Figure 3.37</b> (Continued) </figcaption></figure>
+<h3><span class="hn">3.3.4</span> Simple Switch Applications</h3>
+<figure class="fig"><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="563" height="903" style="width:293px" loading="lazy" alt="Figure 3.38 · 3.39"></a><figcaption><b>Figure 3.38 · 3.39</b>  Here’s a simple home security alarm that’s triggered into action (buzzer  and light go on) when one of the normally open switches is closed.  Magnetic reed switches work particularly well in such applications. Here’s a switch network that allows an individual to turn a light on or  off from either of two locations. This setup is frequently used in household wiring applications.</figcaption></figure>
+<figure class="fig"><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="1330" height="1097" style="width:693px" loading="lazy" alt="Figure 3.40 · 3.41"></a><figcaption><b>Figure 3.40 · 3.41</b>  </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../03-basic-electronic-circuit-components/3-2-batteries/index.html"><span class="dir">← Previous</span><span class="t">3.2 Batteries</span><span class="ch">Chapter 3 · Basic Electronic Circuit Components</span></a><a class="nx" data-nav="next" href="../../03-basic-electronic-circuit-components/3-4-relays/index.html"><span class="dir">Next →</span><span class="t">3.4 Relays</span><span class="ch">Chapter 3 · Basic Electronic Circuit Components</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

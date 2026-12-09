@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.9 Some Practical Notes — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 8 · Operational Amplifiers · 8.9 Some Practical Notes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 8 · 8.9</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../08-operational-amplifiers/8-8-powering-op-amps/index.html" title="8.8 Powering Op Amps">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 8 · Operational Amplifiers</div><a href="../intro/index.html">Introduction</a><a href="../8-1-operational-amplifier-water-analogy/index.html">8.1 Operational Amplifier Water Analogy</a><a href="../8-2-how-op-amps-work-the-cop-out-explanation/index.html">8.2 How Op Amps Work (The “Cop-Out” Explanation)</a><a href="../8-3-theory/index.html">8.3 Theory</a><a href="../8-4-negative-feedback/index.html">8.4 Negative Feedback</a><a href="../8-5-positive-feedback/index.html">8.5 Positive Feedback</a><a href="../8-6-real-kinds-of-op-amps/index.html">8.6 Real Kinds of Op Amps</a><a href="../8-7-op-amp-specifications/index.html">8.7 Op Amp Specifications</a><a href="../8-8-powering-op-amps/index.html">8.8 Powering Op Amps</a><a href="../8-9-some-practical-notes/index.html" aria-current=page>8.9 Some Practical Notes</a><a href="../8-10-voltage-and-current-offset-compensation/index.html">8.10 Voltage and Current Offset Compensation</a><a href="../8-11-frequency-compensation/index.html">8.11 Frequency Compensation</a><a href="../8-12-comparators/index.html">8.12 Comparators</a><a href="../8-13-comparators-with-hysteresis/index.html">8.13 Comparators with Hysteresis</a><a href="../8-14-using-single-supply-comparators/index.html">8.14 Using Single-Supply Comparators</a><a href="../8-15-window-comparator/index.html">8.15 Window Comparator</a><a href="../8-16-voltage-level-indicator/index.html">8.16 Voltage-Level Indicator</a><a href="../8-17-instrumentation-amplifiers/index.html">8.17 Instrumentation Amplifiers</a><a href="../8-18-applications/index.html">8.18 Applications</a></div></details><a class="tb-btn" data-nav="next" href="../../08-operational-amplifiers/8-10-voltage-and-current-offset-compensation/index.html" title="8.10 Voltage and Current Offset Compensation">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:44.1%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 8 · Operational Amplifiers</a></p>
+  <h1><span class="hn">8.9</span> Some Practical Notes</h1>
+  <p class="sec-meta">Book pages 650–651</p>
+</div>
+<article class="prose">
+<p>As a note of caution, never reverse an op amp’s power supply leads. Doing so can result in a zapped op amp IC. One way to avoid this fate is to place a diode between the op amp’s negative supply terminal and the negative supply, as shown in Fig. 8.25.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="959" height="312" style="width:500px" loading="lazy" alt="Figure 8.25"></a><figcaption><b>Figure 8.25</b>  </figcaption></figure>
+<p>Also keep wires running from the power supply to the op amp’s supply terminals short and direct. This helps prevent unwanted oscillations/noise from arising in the output. Disturbances also may arise from variations in supply voltage. To eliminate these effects, place bypass capacitors from the supply terminals to ground as shown in Fig. 8.25. A 0.1-µF disk capacitor or a 1.0-µF tantalum capacitor should do the trick.</p>
+<p>Both bipolar and JFET op amps can experience a serious form of latch if the input signal becomes more positive or negative than the respective op amp power supplies. If the input terminals go more positive than +<em>V</em><sub><em>S</em></sub> + 0.7 V or more negative than −<em>V</em><sub><em>s</em></sub> − 0.7 V, current may flow in the wrong direction within the internal circuitry, short-circuiting the power supplies and destroying the device. To avoid this potentially fatal latch-up, it is important to prevent the input terminals of op amps from exceeding the power supplies. This feature has vital consequences during device turn-on; if a signal is applied to an op amp before it is powered, it may be destroyed at the moment power is applied. A “hard wire” solution to this problem involves clamping the input terminals at risk with diodes (preferably fast low-forward-voltage Schottky diodes; see Fig. 8.25). Current-limiting resistors also may be needed to prevent the diode current from becoming excessive. This protection circuitry has some problems, however. Leakage current in the diodes may increase the error. See manufacturers’ literature for more information.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../08-operational-amplifiers/8-8-powering-op-amps/index.html"><span class="dir">← Previous</span><span class="t">8.8 Powering Op Amps</span><span class="ch">Chapter 8 · Operational Amplifiers</span></a><a class="nx" data-nav="next" href="../../08-operational-amplifiers/8-10-voltage-and-current-offset-compensation/index.html"><span class="dir">Next →</span><span class="t">8.10 Voltage and Current Offset Compensation</span><span class="ch">Chapter 8 · Operational Amplifiers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.4 Photoresistors — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 5 · Optoelectronics · 5.4 Photoresistors">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 5 · 5.4</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../05-optoelectronics/5-3-light-emitting-diodes/index.html" title="5.3 Light-Emitting Diodes">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 5 · Optoelectronics</div><a href="../intro/index.html">Introduction</a><a href="../5-1-a-little-lecture-on-photons/index.html">5.1 A Little Lecture on Photons</a><a href="../5-2-lamps/index.html">5.2 Lamps</a><a href="../5-3-light-emitting-diodes/index.html">5.3 Light-Emitting Diodes</a><a href="../5-4-photoresistors/index.html" aria-current=page>5.4 Photoresistors</a><a href="../5-5-photodiodes/index.html">5.5 Photodiodes</a><a href="../5-6-solar-cells/index.html">5.6 Solar Cells</a><a href="../5-7-phototransistors/index.html">5.7 Phototransistors</a><a href="../5-8-photothyristors/index.html">5.8 Photothyristors</a><a href="../5-9-optoisolators/index.html">5.9 Optoisolators</a><a href="../5-10-optical-fiber/index.html">5.10 Optical Fiber</a></div></details><a class="tb-btn" data-nav="next" href="../../05-optoelectronics/5-5-photodiodes/index.html" title="5.5 Photodiodes">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:29.7%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 5 · Optoelectronics</a></p>
+  <h1><span class="hn">5.4</span> Photoresistors</h1>
+  <p class="sec-meta">Book pages 512–514</p>
+</div>
+<article class="prose">
+<p>Photoresistors are light-controlled variable resistors. These are also known as light-dependent resistors (LDRs). In terms of operation, a photo resistor is usually very resistive (in the megaohms) when placed in the dark. However, when it is illuminated, its resistance decreases significantly; it may drop as low as a few hundred ohms, depending on the light intensity. In terms of applications, photoresistors are used in light-and dark-activated switching circuits and in light-sensitive detector circuits. Figure 5.13 shows the symbol for a photoresistor.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="160" height="128" style="width:83px" loading="lazy" alt="Figure 5.13"></a><figcaption><b>Figure 5.13</b>  </figcaption></figure>
+<h3><span class="hn">5.4.1</span> How a Photoresistor Works</h3>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="798" height="509" style="width:416px" loading="lazy" alt="Figure 5.14"></a><figcaption><b>Figure 5.14</b>  Photoresistors are made from a special kind  of semiconductor crystal, such as cadmium  sulfide (for light) or lead sulfide (for infrared). When this semiconductor is placed in  the dark, electrons within its structure do not  want to flow through the resistor because they  are too strongly bound to the crystal’s atoms.  However, when illuminated, incoming photons of light collide with the bound electrons,   stripping them from the binding atom, thus  creating a hole in the process. These liberated electrons can now contribute to the current flowing through the device (the resistance  goes down).</figcaption></figure>
+<h3><span class="hn">5.4.2</span> Technical Stuff</h3>
+<p>Photoresistors may require a few milliseconds or more to fully respond to changes in light intensity and may require a few seconds to return to their normal <em>dark resis</em><em>tance</em> once light is removed. In general, photoresistors pretty much all function in a similar manner. However, the sensitivity and resistance range of a photoresistor may vary greatly from one device to the next. Also, certain photoresistors may respond better to light that contains photons within a particular wavelength of the spectrum. For example, cadmium sulfide photoresistors respond best to light within the 400-to 800-nm range, whereas lead sulfide photoresistors respond best to infrared photons.</p>
+<h3><span class="hn">5.4.3</span> Applications</h3>
+<h4>Simple Light Meter</h4>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="345" height="299" style="width:180px" loading="lazy" alt="Figure"></a><figcaption> Here, a photoresistor acts as the light-sensing  element in a simple light meter. When dark,  the photoresistor is very resistive, and little  current flows through the series loop; the   meter is at its lowest deflection level. When an  increasingly bright light source is shone on the  photoresistor, the photoresistor’s resistance  begins to decrease, and more current begins to  flow through the series loop; the meter starts to  deflect. The potentiometer is used to adjust the  sensitivity of the meter.</figcaption></figure>
+<h4>Light-Sensitive Voltage Divider</h4>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1063" height="593" style="width:554px" loading="lazy" alt="Figure 5.15"></a><figcaption><b>Figure 5.15</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="784" height="539" style="width:409px" loading="lazy" alt="Figure 5.15"></a><figcaption><b>Figure 5.15</b> (Continued) The two circuits shown here make use of light-sensitive voltage dividers to trip a relay whenever  the light intensity changes. In the light-activated  circuit, when light comes in contact with the   photoresistor, the photoresistor’s resistance decreases, causing an increase in the transistor’s  base current and voltage. If the base current and  voltage are large enough, the transistor will allow  enough current to pass from collector to emitter,  triggering the relay. The dark-activated relay  works in a similar but opposite manner. The  value of <em>R</em><sub>1</sub> in the light-activated circuit should be  around 1 kΩ but may need some adjusting. <em>R</em><sub>1</sub> in  the dark-activated circuit (100 kΩ) also may need  adjusting. A 6-to 9-V relay with a 500-Ω coil can  be used in either circuit.</figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../05-optoelectronics/5-3-light-emitting-diodes/index.html"><span class="dir">← Previous</span><span class="t">5.3 Light-Emitting Diodes</span><span class="ch">Chapter 5 · Optoelectronics</span></a><a class="nx" data-nav="next" href="../../05-optoelectronics/5-5-photodiodes/index.html"><span class="dir">Next →</span><span class="t">5.5 Photodiodes</span><span class="ch">Chapter 5 · Optoelectronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

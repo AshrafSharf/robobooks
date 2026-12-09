@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14.10 Simulation — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · 14.10 Simulation">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · 14.10</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../14-programmable-logic/14-9-modular-design/index.html" title="14.9 Modular Design">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html">Introduction</a><a href="../14-1-programmable-logic/index.html">14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html">14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html">14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html">14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html">14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html">14.9 Modular Design</a><a href="../14-10-simulation/index.html" aria-current=page>14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-11-vhdl/index.html" title="14.11 VHDL">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:77.7%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1><span class="hn">14.10</span> Simulation</h1>
+  <p class="sec-meta">Book pages 928–931</p>
+</div>
+<article class="prose">
+<p>A board like the Elbert 2 allows you to test out your designs using its switches and LEDs to exercise the FPGA and see how it is behaving. You could also use the Elbert’s GPIO pins and test the design using a logic analyzer.</p>
+<p>However, ISE includes a simulator that allows you to write a Verilog test fixture and then use it to exercise a module and make sure that its doing what it should, before going anywhere near real hardware.</p>
+<p>As an example you can add a text fixture to the Verilog ripple counter project that you created earlier.</p>
+<p>To do this, re-open the project ripple_counter_project and then add a new source to it. But, this time, when the New Source wizard opens, select the source type of Verilog Test Fixture and name it “counter_tester” (Fig. 14.31).</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="690" height="518" style="width:360px" loading="lazy" alt="Figure 14.31"></a><figcaption><b>Figure 14.31</b> Creating a new test fixture. </figcaption></figure>
+<p>Change the contents of counter_tester.v so that it appears as below:</p>
+<pre class="code"><code>module counter_tester;
+
+// Inputs
+reg CLK;
+reg CLR;
+
+// Outputs
+wire [3:0] Q;
+
+// Instantiate the Unit Under Test (UUT)
+ripple_counteruut (
+ .CLK(CLK),
+ .CLR(CLR),
+ .Q(Q)
+);
+
+initial
+begin
+ // Initialize Inputs
+ CLK = 0;
+ CLR = 0;
+ // Wait 100 ns for global reset to finish
+ #100;
+end
+
+always
+begin
+ #10
+ CLK =!CLK;
+end
+
+always
+begin
+ #320
+ CLR = 1;
+ #1
+ CLR = 0;
+end
+
+endmodule</code></pre>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1331" height="1066" style="width:694px" loading="lazy" alt="Figure 14.32"></a><figcaption><b>Figure 14.32</b> Running the test fixture. </figcaption></figure>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1024" height="258" style="width:534px" loading="lazy" alt="Figure 14.33"></a><figcaption><b>Figure 14.33</b> Simulation results for the counter. </figcaption></figure>
+<p>scale and then use the horizontal scrollbar at the bottom of the simulation area to pan over to an interesting area of the simulation results.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../14-programmable-logic/14-9-modular-design/index.html"><span class="dir">← Previous</span><span class="t">14.9 Modular Design</span><span class="ch">Chapter 14 · Programmable Logic</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-11-vhdl/index.html"><span class="dir">Next →</span><span class="t">14.11 VHDL</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* ============ Practical Electronics for Inventors, on top of book.css + arduino.css ============ */
+.prose h2{font-size:1.25rem}
+.prose h3{font-size:1.08rem;font-style:italic}
+.prose h4{font-size:.98rem;color:var(--accent);margin:1.5em 0 .35em}
+.prose .hn,.sec-head .hn{color:var(--accent);font-weight:700;margin-right:.25em}
+.prose sub,.prose sup{line-height:0}
+.prose p.ex{padding-left:.9rem;border-left:3px solid var(--accent-2)}
+
+/* display equations (cropped from the PDF) */
+.prose div.eq{position:relative;text-align:center;margin:.6em 0;padding:0 3.6rem}
+.prose div.eq img{max-width:100%;height:auto;vertical-align:middle;mix-blend-mode:multiply}
+.prose div.eq .eqn{position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-family:var(--sans);font-size:.82rem;color:var(--ink-soft)}
+:root[data-theme="dark"] .prose div.eq img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;opacity:.88}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .prose div.eq img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;opacity:.88}}
+@media (max-width:640px){.prose div.eq{padding:0 2.6rem 0 0}}
+
+/* figures and tables */
+.prose figure.fig figcaption{text-align:left;max-width:46rem;margin-left:auto;margin-right:auto;line-height:1.5}
+.prose figure.fig figcaption b{color:var(--ink)}
+.prose figure.table-fig figcaption.tcap{margin:0 0 .6rem;text-align:center}

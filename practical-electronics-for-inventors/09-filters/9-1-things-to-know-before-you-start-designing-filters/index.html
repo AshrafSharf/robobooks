@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.1 Things to Know Before You Start Designing Filters — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 9 · Filters · 9.1 Things to Know Before You Start Designing Filters">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 9 · 9.1</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../09-filters/intro/index.html" title="Chapter 9: Filters">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 9 · Filters</div><a href="../intro/index.html">Introduction</a><a href="../9-1-things-to-know-before-you-start-designing-filters/index.html" aria-current=page>9.1 Things to Know Before You Start Designing Filters</a><a href="../9-2-basic-filters/index.html">9.2 Basic Filters</a><a href="../9-3-passive-low-pass-filter-design/index.html">9.3 Passive Low-Pass Filter Design</a><a href="../9-4-a-note-on-filter-types/index.html">9.4 A Note on Filter Types</a><a href="../9-5-passive-high-pass-filter-design/index.html">9.5 Passive High-Pass Filter Design</a><a href="../9-6-passive-bandpass-filter-design/index.html">9.6 Passive Bandpass Filter Design</a><a href="../9-7-passive-notch-filter-design/index.html">9.7 Passive Notch Filter Design</a><a href="../9-8-active-filter-design/index.html">9.8 Active Filter Design</a><a href="../9-9-integrated-filter-circuits/index.html">9.9 Integrated Filter Circuits</a></div></details><a class="tb-btn" data-nav="next" href="../../09-filters/9-2-basic-filters/index.html" title="9.2 Basic Filters">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:49.5%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 9 · Filters</a></p>
+  <h1><span class="hn">9.1</span> Things to Know Before You Start Designing Filters</h1>
+  <p class="sec-meta">Book pages 664–665</p>
+</div>
+<article class="prose">
+<p>When describing how a filter behaves, a response curve is used, which is simply an attenuation (<em>V</em><sub>out</sub>/<em>V</em><sub>in</sub>) versus frequency graph (see Fig. 9.2). As you discovered in Chap. 2, attenuation is often expressed in decibels (dB), while frequency may be expressed in either angular form ω (expressed in rad/s) or conventional form <em>f</em> (expressed in Hz). The two forms are related by ω = 2π<em>f.</em> Filter response curves may be plotted on linear-linear, log-linear, or log-log paper. In the case of log-linear graphs, the attenuation need not be specified in decibels.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1319" height="310" style="width:688px" loading="lazy" alt="Figure 9.2"></a><figcaption><b>Figure 9.2</b>  </figcaption></figure>
+<p>Here are some terms that are commonly used when describing filter response:</p>
+<p>−<em>3-dB Frequency (f</em><sub><em>3</em></sub><sub>dB</sub><em>).</em> This represents the input frequency that causes the output sig-</p>
+<p>nal to drop to −3 dB relative to the input signal. The −3-dB frequency is equivalent</p>
+<p>to the cutoff frequency—the point where the input-to-output power is reduced by</p>
+<p>one-half or the point where the input-to-output voltage is reduced by 1/ 2. For</p>
+<p>low-pass and high-pass filters, there is only one −3-dB frequency. However, for</p>
+<p>bandpass and notch filters, there are two −3-dB frequencies, typically referred to</p>
+<p>as <em>f</em><sub>1</sub> and <em>f</em><sub>2</sub>.</p>
+<p><em>Center frequency (f</em><sub><em>0</em></sub><em>).</em> On a linear-log graph, bandpass filters are geometrically sym-</p>
+<p>metrical around the filter’s resonant frequency or center frequency—provided the</p>
+<p>response is plotted on linear-log graph paper (the logarithmic axis representing</p>
+<p>the frequency). On linear-log paper, the central frequency is related to the −3-dB</p>
+<p>frequencies by the following expression:</p>
+<div class="eq"><img src="img/f002.webp" width="1169" height="174" style="width:561px" loading="lazy" alt="= f f f 0 1 2 For narrow- band bandpass filters, where the ratio of f2 to f1 is less than 1.1, the"></div>
+<p>response shape approaches arithmetic symmetry. In this case, we can approxi-</p>
+<p>mate <em>f</em><sub>0</sub> by taking the average of −3-dB frequencies:</p>
+<div class="eq"><img src="img/f003.webp" width="175" height="108" style="width:84px" loading="lazy" alt="+ f f 1 2 = f 0 2"></div>
+<p><em>Passband.</em> This represents those frequency signals that reach the output with no more</p>
+<p>than −3 dB worth of attenuation.</p>
+<p><em>Stop-band frequency (f</em><sub><em>s</em></sub><em>).</em> This is a specific frequency where the attenuation reaches</p>
+<p>a specified value set by the designer. For low-pass and high-pass filters, the fre-</p>
+<p>quencies beyond the stop-band frequency are referred to as the <em>stop band.</em> For</p>
+<p>bandpass and notch filters, there are two stop-band frequencies, and the frequen-</p>
+<p>cies between the stop bands are also collectively called the <em>stop band.</em></p>
+<p><em>Quality factor (Q).</em> This represents the ratio of the center frequency of a bandpass fil-</p>
+<p>ter to the −3-dB bandwidth (distance between −3-dB points <em>f</em><sub>1</sub> and <em>f</em><sub>2</sub>):</p>
+<div class="eq"><img src="img/f004.webp" width="179" height="103" style="width:85px" loading="lazy" alt="f 0 = Q − f f 2 1"></div>
+<p>For a notch filter, use <em>Q</em> = (<em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>)/<em>f</em><sub>0</sub>, where <em>f</em><sub>0</sub> is often referred to as the <em>null frequency.</em></p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../09-filters/intro/index.html"><span class="dir">← Previous</span><span class="t">Chapter 9: Filters</span><span class="ch">Chapter 9 · Filters</span></a><a class="nx" data-nav="next" href="../../09-filters/9-2-basic-filters/index.html"><span class="dir">Next →</span><span class="t">9.2 Basic Filters</span><span class="ch">Chapter 9 · Filters</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.6 Passive Bandpass Filter Design — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 9 · Filters · 9.6 Passive Bandpass Filter Design">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 9 · 9.6</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../09-filters/9-5-passive-high-pass-filter-design/index.html" title="9.5 Passive High-Pass Filter Design">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 9 · Filters</div><a href="../intro/index.html">Introduction</a><a href="../9-1-things-to-know-before-you-start-designing-filters/index.html">9.1 Things to Know Before You Start Designing Filters</a><a href="../9-2-basic-filters/index.html">9.2 Basic Filters</a><a href="../9-3-passive-low-pass-filter-design/index.html">9.3 Passive Low-Pass Filter Design</a><a href="../9-4-a-note-on-filter-types/index.html">9.4 A Note on Filter Types</a><a href="../9-5-passive-high-pass-filter-design/index.html">9.5 Passive High-Pass Filter Design</a><a href="../9-6-passive-bandpass-filter-design/index.html" aria-current=page>9.6 Passive Bandpass Filter Design</a><a href="../9-7-passive-notch-filter-design/index.html">9.7 Passive Notch Filter Design</a><a href="../9-8-active-filter-design/index.html">9.8 Active Filter Design</a><a href="../9-9-integrated-filter-circuits/index.html">9.9 Integrated Filter Circuits</a></div></details><a class="tb-btn" data-nav="next" href="../../09-filters/9-7-passive-notch-filter-design/index.html" title="9.7 Passive Notch Filter Design">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:52.0%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 9 · Filters</a></p>
+  <h1><span class="hn">9.6</span> Passive Bandpass Filter Design</h1>
+  <p class="sec-meta">Book pages 672–674</p>
+</div>
+<article class="prose">
+<p>Bandpass filters can be broken down into narrow-band and wide-band types. The defining difference between the two is the ratio between the upper −3-dB frequency <em>f</em><sub>1</sub> and lower −3-dB frequency <em>f</em><sub>2</sub>. If <em>f</em><sub>2</sub>/<em>f</em><sub>1</sub> is greater than 1.5, the bandpass filter is placed in the wide-type category. Below 1.5, the bandpass filter is placed in the narrow-band category. As you will see in a moment, the procedure used to design a wide-band bandpass filter differs from that used to design a narrow-band filter.</p>
+<h4>Wide-Band Design</h4>
+<p>The basic approach used to design wide-band bandpass filters is simply to combine a low-pass and high-pass filter together. The following example will cover the details. Suppose that you want to design a bandpass filter that has −3-dB points at <em>f</em><sub>1</sub> = 1000 Hz and <em>f</em><sub>2</sub> = 3000 Hz and at least −45 dB at 300 Hz and more than −25 dB at 9000 Hz. Also, again assume that the source and load impedances are both 50 Ω and a Butterworth design is desired.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1329" height="778" style="width:693px" loading="lazy" alt="Figure 9.11"></a><figcaption><b>Figure 9.11</b>  </figcaption></figure>
+<h4>Narrow-Band Design</h4>
+<p>Narrow-band filters (<em>f</em><sub>2</sub>/<em>f</em><sub>1</sub> &lt; 1.5), unlike wide-band filters, cannot be made simply by cascading low-pass and high-pass filters together. Instead, you must use a new, slightly tricky procedure. This procedure involves transforming the −3-dB band-width (∆<em>f</em><sub><em>BW</em></sub> = <em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>) of a bandpass filter into the −3-dB frequency <em>f</em><sub>3dB</sub> of a low-pass filter. At the same time, the stop-band bandwidth of the bandpass filter is transformed into the corresponding stop-band frequency of a low-pass filter. Once this is done, a normalized low-pass filter is created. After the normalized low-pass filter is created, the filter must be frequency scaled in a special way to get the desired bandpass filter. (The normalized circuit also must be impedance scaled, as before.) When frequency scaling the components of the normalized low-pass filter, do not divide by ω = 2π<em>f</em><sub>3dB</sub>, as you would do with low-pass scaling. Instead, the normalized low-pass filter’s components are divided by 2π(∆<em>f</em><sub><em>BW</em></sub>). Next, the scaled circuit’s branches must be resonated to the bandpass filter’s center frequency <em>f</em><sub>0</sub> by placing additional inductors in parallel with the capacitors and placing additional capacitors in series with the inductors. This creates <em>LC</em> resonant circuit sections. The values of the additional inductors and capacitors are determined by using the <em>LC</em> resonant equation (see Chap. 2 for the details):</p>
+<div class="eq"><img src="img/f002.webp" width="188" height="102" style="width:90px" loading="lazy" alt="1 = f0 π 2 LC"></div>
+<h4>NARROW-BANDWIDTH BANDPASS FILTER EXAMPLE</h4>
+<p>Suppose that you want to design a bandpass filter with −3-dB points at <em>f</em><sub>1</sub> = 900 Hz and <em>f</em><sub>2</sub> = 1100 Hz and at least −20 dB worth of attenuation at 800 and 1200 Hz. Assume that both the source and load impedances are 50 Ω and that a Butterworth design is desired.</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1330" height="1200" style="width:693px" loading="lazy" alt="Figure 9.12"></a><figcaption><b>Figure 9.12</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1326" height="489" style="width:692px" loading="lazy" alt="Figure 9.12"></a><figcaption><b>Figure 9.12</b> (Continued) </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../09-filters/9-5-passive-high-pass-filter-design/index.html"><span class="dir">← Previous</span><span class="t">9.5 Passive High-Pass Filter Design</span><span class="ch">Chapter 9 · Filters</span></a><a class="nx" data-nav="next" href="../../09-filters/9-7-passive-notch-filter-design/index.html"><span class="dir">Next →</span><span class="t">9.7 Passive Notch Filter Design</span><span class="ch">Chapter 9 · Filters</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

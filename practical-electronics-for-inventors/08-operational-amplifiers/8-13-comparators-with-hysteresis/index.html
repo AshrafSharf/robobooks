@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.13 Comparators with Hysteresis — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 8 · Operational Amplifiers · 8.13 Comparators with Hysteresis">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 8 · 8.13</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../08-operational-amplifiers/8-12-comparators/index.html" title="8.12 Comparators">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 8 · Operational Amplifiers</div><a href="../intro/index.html">Introduction</a><a href="../8-1-operational-amplifier-water-analogy/index.html">8.1 Operational Amplifier Water Analogy</a><a href="../8-2-how-op-amps-work-the-cop-out-explanation/index.html">8.2 How Op Amps Work (The “Cop-Out” Explanation)</a><a href="../8-3-theory/index.html">8.3 Theory</a><a href="../8-4-negative-feedback/index.html">8.4 Negative Feedback</a><a href="../8-5-positive-feedback/index.html">8.5 Positive Feedback</a><a href="../8-6-real-kinds-of-op-amps/index.html">8.6 Real Kinds of Op Amps</a><a href="../8-7-op-amp-specifications/index.html">8.7 Op Amp Specifications</a><a href="../8-8-powering-op-amps/index.html">8.8 Powering Op Amps</a><a href="../8-9-some-practical-notes/index.html">8.9 Some Practical Notes</a><a href="../8-10-voltage-and-current-offset-compensation/index.html">8.10 Voltage and Current Offset Compensation</a><a href="../8-11-frequency-compensation/index.html">8.11 Frequency Compensation</a><a href="../8-12-comparators/index.html">8.12 Comparators</a><a href="../8-13-comparators-with-hysteresis/index.html" aria-current=page>8.13 Comparators with Hysteresis</a><a href="../8-14-using-single-supply-comparators/index.html">8.14 Using Single-Supply Comparators</a><a href="../8-15-window-comparator/index.html">8.15 Window Comparator</a><a href="../8-16-voltage-level-indicator/index.html">8.16 Voltage-Level Indicator</a><a href="../8-17-instrumentation-amplifiers/index.html">8.17 Instrumentation Amplifiers</a><a href="../8-18-applications/index.html">8.18 Applications</a></div></details><a class="tb-btn" data-nav="next" href="../../08-operational-amplifiers/8-14-using-single-supply-comparators/index.html" title="8.14 Using Single-Supply Comparators">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:46.0%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 8 · Operational Amplifiers</a></p>
+  <h1><span class="hn">8.13</span> Comparators with Hysteresis</h1>
+  <p class="sec-meta">Book pages 654–655</p>
+</div>
+<article class="prose">
+<p>Now there is a basic problem with both comparator circuits shown in Fig. 8.29. When a slowly varying signal is present that has a level near the reference voltage, the output will “jitter” or flip back and forth between high and low output states. In many situations having such a “finicky” response is undesirable. Instead, what is usually desired is a small “cushion” region that ignores small signal deviations. To provide the cushion, positive feedback can be added to the comparator to provide hysteresis, which amounts to creating two different threshold voltages or triggering points. The details of how hysteresis works within comparator circuits are given in the following two examples.</p>
+<h3><span class="hn">8.13.1</span> Inverting Comparator with Hysteresis</h3>
+<p>In the inverting comparator circuit shown in Fig. 8.30, positive feedback through <em>R</em><sub>3</sub> provides the comparator with two threshold voltages or triggering points. The two threshold voltages result from the fact that the reference voltage applied to the noninverting terminal is different when <em>V</em><sub>out</sub> is high (+15 V) and when <em>V</em><sub>out</sub> is low (0 V)—a result of feedback current. Let’s call the reference voltage when the output is high <em>V</em><sub>ref1</sub>, and call the reference voltage when <em>V</em><sub>out</sub> is low <em>V</em><sub>ref2</sub>. Now let’s assume that the output is high (transistor is off) and <em>V</em><sub>in</sub> &gt; <em>V</em><sub>ref1</sub>. In order for the output to switch high, <em>V</em><sub>in</sub> must be greater than <em>V</em><sub>ref1</sub>. However, what is <em>V</em><sub>ref1</sub>? It is simply the reference voltage that pops up at the noninverting terminal when the output transistor is off and the output is high (+15 V).</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1330" height="868" style="width:693px" loading="lazy" alt="Figure 8.30"></a><figcaption><b>Figure 8.30</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1330" height="336" style="width:693px" loading="lazy" alt="Figure"></a></figure>
+<h3><span class="hn">8.13.2</span> Noninverting Comparator with Hysteresis</h3>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1330" height="1403" style="width:693px" loading="lazy" alt="Figure 8.31"></a><figcaption><b>Figure 8.31</b>  </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../08-operational-amplifiers/8-12-comparators/index.html"><span class="dir">← Previous</span><span class="t">8.12 Comparators</span><span class="ch">Chapter 8 · Operational Amplifiers</span></a><a class="nx" data-nav="next" href="../../08-operational-amplifiers/8-14-using-single-supply-comparators/index.html"><span class="dir">Next →</span><span class="t">8.14 Using Single-Supply Comparators</span><span class="ch">Chapter 8 · Operational Amplifiers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

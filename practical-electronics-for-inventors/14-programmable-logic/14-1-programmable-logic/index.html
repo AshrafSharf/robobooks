@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14.1 Programmable Logic — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · 14.1 Programmable Logic">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · 14.1</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../14-programmable-logic/intro/index.html" title="Chapter 14: Programmable Logic">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html">Introduction</a><a href="../14-1-programmable-logic/index.html" aria-current=page>14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html">14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html">14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html">14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html">14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html">14.9 Modular Design</a><a href="../14-10-simulation/index.html">14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-2-fpgas/index.html" title="14.2 FPGAs">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:73.3%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1><span class="hn">14.1</span> Programmable Logic</h1>
+  <p class="sec-meta">Book pages 898–899</p>
+</div>
+<article class="prose">
+<p>In the early days of digital computing, large numbers of logic gate ICs were combined onto printed circuit boards (PCBs) to make computer boards that would then be attached to a back-plane. You might have found hundreds of ICs on a single PCB, each of these chips containing a handful of gates or shift registers.</p>
+<p>The arrival of large-scale integration (LSI) and the invention of the microprocessor reduced the IC count enough to use in home computing. However, open up a home computer from the early 1980s and you may still see rows of logic chips providing all the other functions that the computer needed: keyboard scanning, a cassette tape data storage interface, video output, etc.</p>
+<p>All this clutter could easily fit on a single LSI chip, but having your own application-specific IC (ASIC) is a seriously expensive thing to do and was only possible for large production runs. Enter the programmable array logic (PAL). The PAL designed by Monolithic Memories Inc. was not the first programmable logic IC, but it was the first to really take off commercially.</p>
+<p>The internal structure of the PAL is a sum of products arrangement of gates (see the section “AND-OR-INVERTER Gates” in Chap. 12). Figure 14.1 shows such an arrangement.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="597" height="338" style="width:311px" loading="lazy" alt="Figure 14.1"></a><figcaption><b>Figure 14.1</b> A sum of products term. </figcaption></figure>
+<p>The inverted and noninverted inputs to the AND (sum) part of the logic are switched using “fuses” that can be blown during the manufacturing process or using special programming hardware. Some devices could only be programmed once while others were reprogrammable.</p>
+<p>This idea of using cells of configurable logic underpins all modern types of programmable logic, although the scale and complexity has increased and the effort involved in programming them has decreased.</p>
+<p>FPGAs generally have hundreds of thousands of logic cells. This is great if your FPGA is doing something complex, but may be excessive if you just want the equivalent of a few logic gates. To address such small needs, CPLDs are used. These are the natural successors to PALs and operate in a similar manner, using “macro cells” that implement the sum of products–type terms of Fig. 14.1. FPGAs use a different arrangement that will be explained in the next section.</p>
+<p>The design tools that are used to “program” CPLDs and FPGAs are now so sophisticated that there is little need for the designer to think in terms of the actual logic gates on the silicon. Instead, they can simply draw their design using logic gates chosen from a palette, connect them all up, specify the inputs and outputs, and then let the tool manage the process of translating that design into configuration of the programmable logic device (see Fig. 14.2).</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1024" height="730" style="width:534px" loading="lazy" alt="Figure 14.2"></a><figcaption><b>Figure 14.2</b> Designing with logic gates. </figcaption></figure>
+<p>Taking this a step further, you can skip the logic diagram stage entirely and express your design in a hardware description language like Verilog or VHDL and then have your software tool convert that into configuration information for the programmable logic chip.</p>
+<p>Getting into mind-bending territory, you can (and people do) design a microcontroller on the FPGA (along with other logic circuitry) that then runs a program.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../14-programmable-logic/intro/index.html"><span class="dir">← Previous</span><span class="t">Chapter 14: Programmable Logic</span><span class="ch">Chapter 14 · Programmable Logic</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-2-fpgas/index.html"><span class="dir">Next →</span><span class="t">14.2 FPGAs</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

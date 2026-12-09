@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.4 Negative Feedback — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 8 · Operational Amplifiers · 8.4 Negative Feedback">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 8 · 8.4</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../08-operational-amplifiers/8-3-theory/index.html" title="8.3 Theory">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 8 · Operational Amplifiers</div><a href="../intro/index.html">Introduction</a><a href="../8-1-operational-amplifier-water-analogy/index.html">8.1 Operational Amplifier Water Analogy</a><a href="../8-2-how-op-amps-work-the-cop-out-explanation/index.html">8.2 How Op Amps Work (The “Cop-Out” Explanation)</a><a href="../8-3-theory/index.html">8.3 Theory</a><a href="../8-4-negative-feedback/index.html" aria-current=page>8.4 Negative Feedback</a><a href="../8-5-positive-feedback/index.html">8.5 Positive Feedback</a><a href="../8-6-real-kinds-of-op-amps/index.html">8.6 Real Kinds of Op Amps</a><a href="../8-7-op-amp-specifications/index.html">8.7 Op Amp Specifications</a><a href="../8-8-powering-op-amps/index.html">8.8 Powering Op Amps</a><a href="../8-9-some-practical-notes/index.html">8.9 Some Practical Notes</a><a href="../8-10-voltage-and-current-offset-compensation/index.html">8.10 Voltage and Current Offset Compensation</a><a href="../8-11-frequency-compensation/index.html">8.11 Frequency Compensation</a><a href="../8-12-comparators/index.html">8.12 Comparators</a><a href="../8-13-comparators-with-hysteresis/index.html">8.13 Comparators with Hysteresis</a><a href="../8-14-using-single-supply-comparators/index.html">8.14 Using Single-Supply Comparators</a><a href="../8-15-window-comparator/index.html">8.15 Window Comparator</a><a href="../8-16-voltage-level-indicator/index.html">8.16 Voltage-Level Indicator</a><a href="../8-17-instrumentation-amplifiers/index.html">8.17 Instrumentation Amplifiers</a><a href="../8-18-applications/index.html">8.18 Applications</a></div></details><a class="tb-btn" data-nav="next" href="../../08-operational-amplifiers/8-5-positive-feedback/index.html" title="8.5 Positive Feedback">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:41.6%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 8 · Operational Amplifiers</a></p>
+  <h1><span class="hn">8.4</span> Negative Feedback</h1>
+  <p class="sec-meta">Book pages 639–644</p>
+</div>
+<article class="prose">
+<p>Negative feedback is a wiring technique where some of the output voltage is sent back to the inverting terminal. This voltage can be “sent” back through a resistor, capacitor, or complex circuit or simply can be sent back through a wire. So exactly what kind of formulas do you use now? Well, that depends on the feedback circuit, but in reality, there is nothing all that new to learn. In fact, there is really only one formula you need to know for negative-feedback circuits (you still have to use the rules, however). This formula looks a lot like our old friend <em>V</em><sub>out</sub> = <em>A</em><sub><em>o</em></sub>(<em>V</em><sub>+</sub> − <em>V</em><sub>−</sub>). There is, however, the <em>V</em><sub>−</sub> in the formula—this you must reconsider. <em>V</em><sub>−</sub> in the formula changes because now the output voltage from the op amp is “giving” extra voltage (positive or negative) back to the inverting terminal. What this means is that you must replace <em>V</em><sub>−</sub> with <em>fV</em><sub>out</sub>, where <em>f</em> is a fraction of the voltage “sent” back from <em>V</em><sub>out</sub>. That’s the trick!</p>
+<p>There are two basic kinds of negative feedback, voltage feedback and operational feedback, as shown in Fig. 8.9.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="627" height="287" style="width:327px" loading="lazy" alt="Figure 8.9"></a><figcaption><b>Figure 8.9</b>  </figcaption></figure>
+<p>Now, in practice, figuring out what the fraction <em>f</em> should be is not important. That is, you do not have to calculate it explicitly. The reason why we have introduced it in the open-loop voltage expression is to provide you with a bit of basic understanding as to how negative feedback works in theory. As it turns out, there is a simple trick for making op amp circuits with negative feedback easy to calculate. The trick is as follows: If you treat an op amp as an ideal device, you will notice that if you rearrange the open-loop voltage expression into <em>V</em><sub>out</sub>/<em>A</em><sub><em>o</em></sub> = (<em>V</em><sub>+</sub> − <em>V</em><sub>−</sub>), the left side of the equation goes to zero<em>—A</em><sub><em>o</em></sub> is infinite for an ideal op amp. What you get in the end is then simply <em>V</em><sub>+</sub> − <em>V</em><sub>−</sub> = 0. This result is incredibly important in terms of simplifying op amp circuits with negative feedback—so important that the result receives its own rule (the fourth and final rule).</p>
+<p><strong>Rule 4:</strong> Whenever an op amp senses a voltage difference between its inverting</p>
+<p>and noninverting inputs, it responds by feeding back as much current/voltage</p>
+<p>through the feedback network as is necessary to keep this difference equal to zero</p>
+<p>(<em>V</em><sub>+</sub> − <em>V</em><sub>−</sub> = 0). This rule only applies for negative feedback.</p>
+<p>The following sample problems are designed to show you how to apply rule 4 (and the other rules) to op amp circuit problems with negative feedback.</p>
+<h4>Negative Feedback Example Problems</h4>
+<h4>BUFFER (UNITY GAIN AMPLIFIER)</h4>
+<p>Solve for the gain (<em>V</em><sub>out</sub>/<em>V</em><sub>in</sub>) of the circuit below.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1063" height="581" style="width:554px" loading="lazy" alt="Figure 8.10"></a><figcaption><b>Figure 8.10</b>  </figcaption></figure>
+<h4>INVERTING AMPLIFIER</h4>
+<p>Solve for the gain (<em>V</em><sub>out</sub>/<em>V</em><sub>in</sub>) of the circuit below.</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1063" height="959" style="width:554px" loading="lazy" alt="Figure 8.11"></a><figcaption><b>Figure 8.11</b>  </figcaption></figure>
+<h4>NONINVERTING AMPLIFER</h4>
+<p>Solve for the gain (<em>V</em><sub>out</sub>/<em>V</em><sub>in</sub>) of the circuit below.</p>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1057" height="631" style="width:551px" loading="lazy" alt="Figure 8.12"></a><figcaption><b>Figure 8.12</b>  </figcaption></figure>
+<h4>SUMMING AMPLIFIER</h4>
+<p>Solve for <em>V</em><sub>out</sub> in terms of <em>V</em><sub>1</sub> and <em>V</em><sub>2</sub>.</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="1065" height="975" style="width:555px" loading="lazy" alt="Figure 8.13"></a><figcaption><b>Figure 8.13</b>  </figcaption></figure>
+<h4>DIFFERENCE AMPLIFIER</h4>
+<p>Determine <em>V</em><sub>out</sub>.</p>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1062" height="579" style="width:554px" loading="lazy" alt="Figure 8.14"></a><figcaption><b>Figure 8.14</b>  </figcaption></figure>
+<h4>INTEGRATOR</h4>
+<p>Solve for <em>V</em><sub>out</sub> in terms of <em>V</em><sub>in</sub>.</p>
+<figure class="fig"><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="1063" height="954" style="width:554px" loading="lazy" alt="Figure 8.15"></a><figcaption><b>Figure 8.15</b>  </figcaption></figure>
+<h4>DIFFERENTIATOR</h4>
+<p>Solve for <em>V</em><sub>out</sub> in terms of <em>V</em><sub>in</sub>.</p>
+<figure class="fig"><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="1330" height="713" style="width:693px" loading="lazy" alt="Figure 8.16"></a><figcaption><b>Figure 8.16</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f009.webp" target="_blank" rel="noopener"><img src="img/f009.webp" width="1063" height="230" style="width:554px" loading="lazy" alt="Figure"></a></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../08-operational-amplifiers/8-3-theory/index.html"><span class="dir">← Previous</span><span class="t">8.3 Theory</span><span class="ch">Chapter 8 · Operational Amplifiers</span></a><a class="nx" data-nav="next" href="../../08-operational-amplifiers/8-5-positive-feedback/index.html"><span class="dir">Next →</span><span class="t">8.5 Positive Feedback</span><span class="ch">Chapter 8 · Operational Amplifiers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

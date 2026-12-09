@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15.9 A Final Word on Identifying Stepper Motors — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 15 · Motors · 15.9 A Final Word on Identifying Stepper Motors">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 15 · 15.9</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../15-motors/15-8-controlling-the-driver-with-a-translator/index.html" title="15.8 Controlling the Driver with a Translator">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 15 · Motors</div><a href="../intro/index.html">Introduction</a><a href="../15-1-dc-continuous-motors/index.html">15.1 DC Continuous Motors</a><a href="../15-2-speed-control-of-dc-motors/index.html">15.2 Speed Control of DC Motors</a><a href="../15-3-directional-control-of-dc-motors/index.html">15.3 Directional Control of DC Motors</a><a href="../15-4-rc-servos/index.html">15.4 RC Servos</a><a href="../15-5-stepper-motors/index.html">15.5 Stepper Motors</a><a href="../15-6-kinds-of-stepper-motors/index.html">15.6 Kinds of Stepper Motors</a><a href="../15-7-driving-stepper-motors/index.html">15.7 Driving Stepper Motors</a><a href="../15-8-controlling-the-driver-with-a-translator/index.html">15.8 Controlling the Driver with a Translator</a><a href="../15-9-a-final-word-on-identifying-stepper-motors/index.html" aria-current=page>15.9 A Final Word on Identifying Stepper Motors</a></div></details><a class="tb-btn" data-nav="next" href="../../16-audio-electronics/intro/index.html" title="Chapter 16: Audio Electronics">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:83.2%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 15 · Motors</a></p>
+  <h1><span class="hn">15.9</span> A Final Word on Identifying Stepper Motors</h1>
+  <p class="sec-meta">Book pages 945–946</p>
+</div>
+<article class="prose">
+<p>When it comes to identifying the characteristics of an unknown stepper, the following suggestions should help. The vast majority of the steppers on the market today are unipolar, bipolar, or universal types. Based on this, you can guess that if your stepper has four leads, it is most likely a bipolar stepper. If the stepper has five leads, then the motor is most likely a unipolar with common center taps. If the stepper has six leads, it is probably a unipolar with separate center taps. A motor with eight leads would most likely be a universal stepper. (If you think your motor might be a variable-reluctance stepper, try spinning the shaft. If the shaft spins freely, the motor is most likely a variable-reluctance stepper. A coglike resistance indicates that the stepper is a permanent-magnet type.)</p>
+<p>Once you have determined what kind of stepper you have, the next step is to determine which leads are which. A simple way to figure this out is to test the resistance between various leads with an ohmmeter.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1009" height="650" style="width:526px" loading="lazy" alt="Figure 15.14"></a><figcaption><b>Figure 15.14</b>  </figcaption></figure>
+<p>Decoding the leads of a bipolar stepper is easy. Simply use an ohmmeter to determine which wire pair yields a low resistance value. A low resistance indicates that the two wires are ends of the same winding. If the two wires are not part of the same winding, the resistance will be infinite. A universal stepper can be decoded using a similar approach. Decoding a six-wire unipolar stepper requires isolating two three-wire pairs. From there, you figure out which wire is the common center tap by noticing which measured pair among the isolated three wires gives a unit <em>R</em> worth of resistance and which pair gives a unit of 2<em>R</em> worth of resistance (see Fig. 15.14). Now, decoding a five-wire unipolar (with common center tap) is a bit more tricky than the others because of the common, but hidden, center tap. To help decode this stepper, you can use the diagram and table shown in Fig. 15.14. (The dots within the table represent where the ohmmeter’s two probes are placed within the diagram.) With the table you isolate <em>e</em> (common tap wire) by noting when the ohmmeter gives a resistance of <em>R</em> units. Next, you determine which of the two wires in your hand is actually <em>e </em>by testing one of the two with the rest of the wires. If you always get <em>R</em>, then you are holding <em>e</em>, but if you get 2<em>R</em>, you are not holding <em>e</em>. Once the<em> e </em>wire is determined, any more ohmmeter deducing does not work—at least in theory—because you will always get 2<em>R</em>. The best bet now is to connect the motor to the driver circuitry and see if the stepper steps. If it does not step, fiddle around with the wires until it does.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../15-motors/15-8-controlling-the-driver-with-a-translator/index.html"><span class="dir">← Previous</span><span class="t">15.8 Controlling the Driver with a Translator</span><span class="ch">Chapter 15 · Motors</span></a><a class="nx" data-nav="next" href="../../16-audio-electronics/intro/index.html"><span class="dir">Next →</span><span class="t">Chapter 16: Audio Electronics</span><span class="ch">Chapter 16 · Audio Electronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

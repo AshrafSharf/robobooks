@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17.2 Breakout Boards and Modules — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 17 · Modular Electronics · 17.2 Breakout Boards and Modules">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 17 · 17.2</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../17-modular-electronics/17-1-there-s-an-ic-for-it/index.html" title="17.1 There’s an IC for It">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 17 · Modular Electronics</div><a href="../intro/index.html">Introduction</a><a href="../17-1-there-s-an-ic-for-it/index.html">17.1 There’s an IC for It</a><a href="../17-2-breakout-boards-and-modules/index.html" aria-current=page>17.2 Breakout Boards and Modules</a><a href="../17-3-plug-and-play-prototyping/index.html">17.3 Plug-and-Play Prototyping</a><a href="../17-4-open-source-hardware/index.html">17.4 Open Source Hardware</a></div></details><a class="tb-btn" data-nav="next" href="../../17-modular-electronics/17-3-plug-and-play-prototyping/index.html" title="17.3 Plug-and-Play Prototyping">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:91.1%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 17 · Modular Electronics</a></p>
+  <h1><span class="hn">17.2</span> Breakout Boards and Modules</h1>
+  <p class="sec-meta">Book pages 963–968</p>
+</div>
+<article class="prose">
+<p>You do not always need to start your design from scratch. Many ready-made modules and breakout boards are available to inventors to incorporate into their designs.</p>
+<p>The difference between a breakout board and a module is often a little blurred. The intention of a breakout board is that it simply “breaks out” the difficult-to-access pins of a surface-mounted device (SMD) IC into 0.1-in connections that are much easier to use. However, breakout boards often add a few extra components like a decoupling capacitor, voltage regulator, or level conversion. So the point at which a breakout board becomes a module is a bit arbitrary.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 17.1</b> ICs for Electronics Projects</figcaption><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1218" height="1284" style="width:635px" loading="lazy" alt="Table 17.1 ICs for Electronics Projects"></a></figure>
+<p>Whatever you chose to call them, breakout boards and modules can be very useful in prototyping when you want to get something working to prove a concept using prebuilt modules, and then advance to a final design without the module.</p>
+<p>There are many sensor modules (see Table 17.2), and some of these are covered in more detail in Chap. 6. Table 17.2 lists some of the more interesting modules that we have come across.</p>
+<h3><span class="hn">17.2.1</span> Radio Frequency Modules</h3>
+<p>Radio frequency (RF) electronics is a specialized part of electronics that is a discipline in its own right. At high frequencies, PCB layout becomes critical, and design is not as straightforward as with more typical analog and digital design. For this reason, you will often find ready-to-use RF modules that can either be soldered onto your own PCB as part of a bigger design or plugged into socket headers.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 17.2</b> Some Modules and Breakout Boards</figcaption><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1324" height="1812" style="width:690px" loading="lazy" alt="Table 17.2 Some Modules and Breakout Boards"></a></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 17.2</b> Some Modules and Breakout Boards (Continued )</figcaption><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1181" height="572" style="width:616px" loading="lazy" alt="Table 17.2 Some Modules and Breakout Boards (Continued )"></a></figure>
+<p>Figure 17.1 shows a variety of RF modules:</p>
+<ul><li>A 433-MHz receiver and transmitter pair (A)</li><li>A TEA5767 FM receiver board (B)</li><li>A Bluetooth modem, which is actually one module on top of another, with the</li></ul>
+<p>larger one providing level conversion (C)</p>
+<ul><li>An XRF wireless serial module that fits a standard XBee socket (D)</li></ul>
+<p>These represent just a small subset of the wide range of RF modules available to the inventor (see Table 17.2 for a more complete list).</p>
+<h4>433-MHz and 315-MHz Modules</h4>
+<p>The 433-MHz and 315-MHz modules (Fig. 17.1A) are very low cost. They find their way into all sorts of consumer electronics requiring remote control, such as wireless door bells, remote car unlocking, smart meters, and remote-control toys.</p>
+<h4>RF modules</h4>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1057" height="370" style="width:551px" loading="lazy" alt="Figure 17.1"></a><figcaption><b>Figure 17.1</b>  </figcaption></figure>
+<p>The data rates are generally low (8 kb/s is usually the top end, and 2 kb/s is quite common), but power consumption is also low. Their maximum range is normally about 100 yards, but can be much less indoors.</p>
+<p>These modules are usually separate transmitters and receivers, rather than a combined transceiver, and so they are generally used in situations where data is flowing in only one direction.</p>
+<h4>Bluetooth Modules</h4>
+<p>Bluetooth modules provide a great means of interfacing your electronics to a mobile phone. The module in Fig. 17.1C is actually a basic 3.3-V Bluetooth module designed to be surface mounted onto another board. In this case, it is mounted on a level changing board that allows the module to operate at 5-V TTL serial levels, but 3.3-V modules like this often find themselves incorporated into products. Again, economies of scale mean that these modules can be bought for just a few dollars if you look around.</p>
+<h4>XBee Modules</h4>
+<p>XBee is a proprietary standard of Digi International, but the sockets have been adopted for a range of radio link modules from many manufacturers. These modules, such as the XRF module from Ciseco Plc (see Fig. 17.2), act as a transparent serial interface between two devices. For example, one of the devices might be an Arduino with an XBee socket shield with an XRF module installed communicating with a low-power remote sensor with an XBee socket and another XRF module, as shown on the left in Fig. 17.2.</p>
+<h4>XRF radio module and wireless temperature sensor module</h4>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="890" height="310" style="width:464px" loading="lazy" alt="Figure 17.2"></a><figcaption><b>Figure 17.2</b>  </figcaption></figure>
+<h4>GSM/GPRS Modem Modules</h4>
+<p>The GSM/GPRS modem modules are essentially cellular phone modules that provide most of the features of a cellular phone, including sending Short Message Service (SMS) text messages and Global System for Mobile Communications (GSM)/General Packet Radio Service (GPRS) data. Serial commands are sent to the module from a microcontroller to control its operation.</p>
+<h3><span class="hn">17.2.2</span> Audio Modules</h3>
+<p>Although audio electronics is not as difficult as RF electronics, you still need to be careful to avoid earth loops and the dreaded 60-Hz hum that all too easily finds its way on to the signal path given half a chance.</p>
+<h4>Audio power amp module</h4>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="690" height="467" style="width:360px" loading="lazy" alt="Figure 17.3"></a><figcaption><b>Figure 17.3</b>  </figcaption></figure>
+<p>You will find a good selection of audio amplifier modules such as the class D amplifier based on the XMA2012, which is a 2 × 3 W power amp IC (see Fig. 17.3).</p>
+<p>This kind of module is very convenient, as it comes with screw terminals for power and speakers and a socket for audio input. Economies of scale make the cost of such modules low.</p>
+<p>As well as power amp modules, you will also find audio modules for pre-amps, MP3 players, MIDI interfaces, and tone controls.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../17-modular-electronics/17-1-there-s-an-ic-for-it/index.html"><span class="dir">← Previous</span><span class="t">17.1 There’s an IC for It</span><span class="ch">Chapter 17 · Modular Electronics</span></a><a class="nx" data-nav="next" href="../../17-modular-electronics/17-3-plug-and-play-prototyping/index.html"><span class="dir">Next →</span><span class="t">17.3 Plug-and-Play Prototyping</span><span class="ch">Chapter 17 · Modular Electronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

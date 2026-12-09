@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14.6 Drawing Your FPGA Logic Design — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · 14.6 Drawing Your FPGA Logic Design">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · 14.6</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../14-programmable-logic/14-5-downloads/index.html" title="14.5 Downloads">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html">Introduction</a><a href="../14-1-programmable-logic/index.html">14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html">14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html" aria-current=page>14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html">14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html">14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html">14.9 Modular Design</a><a href="../14-10-simulation/index.html">14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-7-verilog/index.html" title="14.7 Verilog">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:75.7%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1><span class="hn">14.6</span> Drawing Your FPGA Logic Design</h1>
+  <p class="sec-meta">Book pages 903–914</p>
+</div>
+<article class="prose">
+<p>The ISE design tool gives you two ways of programming your FPGA. One is to draw a familiar logic diagram and the second is to use the Verilog hardware description language (HDL). We will start with the schematic approach, although seasoned FPGA designers nearly always use Verilog or its rival VHDL.</p>
+<p>For this first example, we will go into quite a lot of detail on using the ISE tool to get you up and running.</p>
+<h3><span class="hn">14.6.1</span> Example 1: A Data Selector</h3>
+<p>The first example that we will make is the data selector that you first met in Chap. 12 (Fig. 12.32). The schematic for this is repeated in Fig. 14.6.</p>
+<p>The three inputs (A, B, and “data select”) for this circuit will be hooked up to three of the push buttons on the Elbert V2 and the output will be connected to one of the LEDs so that we can see the circuit actually in use.</p>
+<h4>Step 1: Create a New Project</h4>
+<p>The first step is to fire up ISE and then select File-&gt;New Project from the menu. This will open the New Project Wizard shown in Fig. 14.7.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="689" height="1189" style="width:360px" loading="lazy" alt="Figure 14.6 · 14.7"></a><figcaption><b>Figure 14.6 · 14.7</b> A simple data selector. The New Project Wizard in ISE. </figcaption></figure>
+<p>Enter “data_selector” in the Name field. In the Location field navigate to the folder where you want to keep your ISE designs. The Working Directory field will automatically update to match this directory, so you don’t need to change the Working Directory field.</p>
+<p>Change the “Top-level source type” drop-down to “Schematic” and then click “Next.”</p>
+<p>This will take you to the Project Settings shown in Fig. 14.8.</p>
+<p>Change the settings so that they match Fig. 14.8 and then click “Next” again. The Wizard will then show you a summary of the new project and you can then click “Finish.”</p>
+<p>This will create for you the new, but empty project shown in Fig. 14.9.</p>
+<p>The screen is divided into four main areas:</p>
+<p>In the top left you have the Project View. This is where you can find the various files that go to make up a project. It is organized as a tree structure. Initially there are two entries in this area. There is the entry that says “data_selector” and the second entry that has a seemingly random name (xc3s50a-4tq144). The latter will eventually contain two files, the schematic drawing that we are about to create and an implementation constraints file that defines how the inputs and outputs in the schematic connect to the actual switches and LEDs on the Elbert V2.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="689" height="617" style="width:360px" loading="lazy" alt="Figure 14.8"></a><figcaption><b>Figure 14.8</b> The New Project Wizard—Project Settings. </figcaption></figure>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="923" height="797" style="width:481px" loading="lazy" alt="Figure 14.9"></a><figcaption><b>Figure 14.9</b> A new project. </figcaption></figure>
+<p>You can also double-click on “xc3s50a-4tq144” to open the project properties. So, if you made a mistake setting the project properties using the New Project Wizard, you can always correct it by double-clicking on this entry.</p>
+<p>To the left, beneath the Project View is the Design View. This will eventually list useful actions that we can apply to our design including generating the binary file for programming the Elbert V2.</p>
+<p>The wide area at the bottom of the window is the console. This is where error messages will appear.</p>
+<p>The large area to the right of the window is the editor area. When it comes to drawing the schematic, this is where you will do it.</p>
+<h4>Step 2: Create a New Schematic Source</h4>
+<p>To create a new schematic, right click on data_selector in the Project View and select the option “New Source.” This will open the New Source Wizard (Fig. 14.10).</p>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="690" height="502" style="width:360px" loading="lazy" alt="Figure 14.10"></a><figcaption><b>Figure 14.10</b> The New Source Wizard. </figcaption></figure>
+<p>Select a Source Type of “Schematic” and enter “data_selector” in the File name field and then click “Next.” A summary screen will appear, to which you can respond by clicking “Finish.” This will result in a blank canvas being prepared for us in which we can draw the schematic.</p>
+<p>This is shown in Fig. 14.11, labelling the parts that you are going to need.</p>
+<p>The icon menu bar running vertically to the left of the editor area controls the mode of the window and also what appears on the left-hand side of the window:</p>
+<p>• The top icon (an arrow) puts the window into select mode. You will need to click</p>
+<p>on this before you can drag circuit symbols about or change their properties. • Click on the “Add wire” mode when you are connecting the gates and other circuit</p>
+<p>symbols together. • IO markers are used to indicate the boundary between the schematic you are</p>
+<p>designing and the actual pins of the FPGA IC. This mode lets you add these symbols. • Add logic symbols. This is the mode selected in Fig. 14.11. The left hand panel then</p>
+<p>divides into a top half that shows categories of circuit symbol and a bottom half</p>
+<p>that has a list of the component symbols in that category.</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="923" height="797" style="width:481px" loading="lazy" alt="Figure 14.11"></a><figcaption><b>Figure 14.11</b> The schematic editor. </figcaption></figure>
+<h4>Step 3: Add the Logic Symbols</h4>
+<p>Put the screen into “Add logic symbols” mode. You are going to need to add two two-input AND gates, a two-input OR gate and two invertors.</p>
+<p>Click on the category “Logic” the select “and2” (2 input AND). Then click twice in the editor area to drop the two and gates. Then select “or2” and drop an OR gate in roughly the right location to the right of the AND gates, and final add in the two invertors (“inv”) below and to the left of the AND gates.</p>
+<p>Zoom in a bit (Toolbar at the top of the window) and the editor area should look something like Fig. 14.12.</p>
+<h4>Step 4: Connect the Gates</h4>
+<p>Click on the “Add wire” icon and then connect the gates together in the arrangement of Fig. 14.6. To make a connection, click the mouse on one of the square connection points and drag out to the connection point or line that you want to connect to. The software will automatically put bends in the line for you. If you need to more things to tidy the diagram up then you can change to “Select” mode and drag the symbols and wires about.</p>
+<p>The end result should be Fig. 14.13.</p>
+<h4>Step 5: Add the IO Markers</h4>
+<p>Click on the “Add IO Markers” icon and then add markers to all the inputs and the output by dragging the mouse out from the wire in question. Notice how the software figures out that the output is an output.</p>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1023" height="733" style="width:534px" loading="lazy" alt="Figure 14.12"></a><figcaption><b>Figure 14.12</b> The logic gates in position. </figcaption></figure>
+<figure class="fig"><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="1023" height="732" style="width:534px" loading="lazy" alt="Figure 14.13"></a><figcaption><b>Figure 14.13</b> Connecting the symbols with wires. </figcaption></figure>
+<p>Initially, the connections are all given names like XLXN_1, etc. To change these names to more meaningful names, change to “Select” mode, right-click on an IO connector and chose the menu option “Rename Port.” Change the port names so that they agree with Fig. 14.14.</p>
+<figure class="fig"><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="1023" height="732" style="width:534px" loading="lazy" alt="Figure 14.14"></a><figcaption><b>Figure 14.14</b> The completed schematic. </figcaption></figure>
+<p>Notice that we have called the output Q. This is because the word “OUT” is reserved for use by ISE, so you cannot call any of your connections “OUT” or you will get an error when you try and build the project.</p>
+<p>The schematic is now complete, and now would be a good time to do “File-&gt;Save” to save the schematic design to file.</p>
+<h4>Step 6: Create an Implementation Constrains File</h4>
+<p>Now you need to get back to the original Project View to be able to create a new source file. Click on the little “Xs” in the top right corners of the various views that will have become layered on top of the Project View. You may also have to click the “Design” tab at the bottom of the Design View.</p>
+<p>Right-click on “data_selector” and again select “New Source” to open the New Source Wizard. This time, select “Implementation Constraints File” and enter the file name “data_selector_elbert” as shown in Fig. 14.15. Click “Next” and finish the wizard.</p>
+<p>This will open an empty text editor window where you need to type the following text:</p>
+<pre class="code"><code># User Constraint File for data selector
+# implementation on Elbert V2
+
+# Push buttons
+NET “A” LOC = P80;   # SW1
+NET “B” LOC = P79;   # SW2
+NET “SEL” LOC = P78; # SW3</code></pre>
+<figure class="fig"><a href="img/f009.webp" target="_blank" rel="noopener"><img src="img/f009.webp" width="690" height="501" style="width:360px" loading="lazy" alt="Figure 14.15"></a><figcaption><b>Figure 14.15</b> Creating an Implementation Constraints File. </figcaption></figure>
+<pre class="code"><code># Internal pull-ups need to be enabled
+NET “A” PULLUP;
+NET “B” PULLUP;
+NET “SEL” PULLUP;
+
+# LED
+NET “Q” LOC = P46;  # LED8</code></pre>
+<p>The lines that begin with a # are comment lines. That is, like the lines of program code starting with // in Arduino C take no part in the functioning of the program, the lines starting with # are not part of the configuration information, they are just to make it easier to see what is going on.</p>
+<p>In the section that starts with “# Push Buttons” you can see the link between the IO Connector names on the schematic and the FPGA GPIO pins that are connected to the switches. So, SW1 is connected to P80, etc.</p>
+<figure class="fig"><a href="img/f010.webp" target="_blank" rel="noopener"><img src="img/f010.webp" width="823" height="527" style="width:429px" loading="lazy" alt="Figure 14.16"></a><figcaption><b>Figure 14.16</b> The switch and LED pin allocations for the Elbert V2. </figcaption></figure>
+<figure class="fig"><a href="img/f011.webp" target="_blank" rel="noopener"><img src="img/f011.webp" width="1331" height="1840" style="width:694px" loading="lazy" alt="Figure 14.17 · 14.18"></a><figcaption><b>Figure 14.17 · 14.18</b> Generating the program- Programming the Elbert V2. ming file.</figcaption></figure>
+<h4>Viewing the Technology Schematic and Floorplan</h4>
+<p>Although it is perfectly ok to just trust ISE to do all the work of laying out and connecting up the FPGA for us, it is fun, if not particularly useful to peek under the hood and see what exactly it did.</p>
+<p>You can see some of this information using other tools that are accessible from the Project view.</p>
+<p>If you expand the Synthesize XST line in the Processes, you will see an option “View Technology Schematic.” If you run this, you will get to see the schematic generated by ISE that includes additional IO buffers (Fig. 14.19).</p>
+<figure class="fig"><a href="img/f012.webp" target="_blank" rel="noopener"><img src="img/f012.webp" width="1023" height="805" style="width:534px" loading="lazy" alt="Figure 14.19"></a><figcaption><b>Figure 14.19</b> The automatically generated schematic. </figcaption></figure>
+<p>You can actually see which parts of the FPGA silicon were used for your design if you select the menu option Tools-&gt;Planahead-&gt;Floorplan Area (Fig. 14.20).</p>
+<h3><span class="hn">14.6.2</span> Example 2: A 4-bit Ripple Counter</h3>
+<p>In the second example using the schematic approach, we move beyond simple combinational logic to a ripple counter, again taken from Chap. 12, where you will find it in Fig. 12.75. This is repeated here as Fig. 14.21 for convenience.</p>
+<p>As you did with the selector, start by creating a new project. Give it the name “ripple_counter.” You should find that when you run the New Project Wizard, this time, it remembers all the project settings from the last project.</p>
+<p>Create a new Schematic source (“ripple_counter”) and draw the schematic.</p>
+<figure class="fig"><a href="img/f013.webp" target="_blank" rel="noopener"><img src="img/f013.webp" width="666" height="690" style="width:347px" loading="lazy" alt="Figure 14.20"></a><figcaption><b>Figure 14.20</b> The FPGA floorplan. </figcaption></figure>
+<figure class="fig"><a href="img/f014.webp" target="_blank" rel="noopener"><img src="img/f014.webp" width="789" height="495" style="width:412px" loading="lazy" alt="Figure 14.21"></a><figcaption><b>Figure 14.21</b> A 4-stage counter. </figcaption></figure>
+<p>It can be hard to find the right symbols, so you will probably need to drop a selection of symbols onto the canvas before you find the right ones. Delete the ones you don’t want by selecting then and then pressing the delete key. The symbol we used for each JK Flipflop was found in the category Flip_Flop and called fjkc. Add some IO Markers for CLK, CLR and Q0 to Q3. You will also need to add four VCC symbols (“General” category) to pull the J and K pins high. The end result of this should look like Fig. 14.22.</p>
+<figure class="fig"><a href="img/f015.webp" target="_blank" rel="noopener"><img src="img/f015.webp" width="1023" height="305" style="width:534px" loading="lazy" alt="Figure 14.22"></a><figcaption><b>Figure 14.22</b> The ISE schematic. </figcaption></figure>
+<p>You also need to create an implementation constraints file and place the following contents in it.</p>
+<pre class="code"><code># User Constraint File for 4-bit ripple counter
+# implementation on Elbert V2
+
+NET “CLK” CLOCK_DEDICATED_ROUTE = FALSE;
+
+# Push button switch 1 is connected to pin 80
+NET “CLK” LOC = P80;   # SW1
+NET “CLR” LOC = P79;   # SW2
+
+# Internal pull-ups need to be enabled
+NET “CLK” PULLUP;
+NET “CLR” PULLUP;
+
+# LEDs
+NET “Q0” LOC = P55;   # LED1
+NET “Q1” LOC = P54;   # LED2
+NET “Q2” LOC = P51;   # LED3
+NET “Q3” LOC = P50;   # LED4</code></pre>
+<p>The new first like specifies that although the CLK is a clock pin it does not need the specialized clock connectivity lines that the FPGA can provide, since we are just going to be driving the clock using the push buttons.</p>
+<p>Generate the Programming file and then deploy it onto the Elbert V2 using the Configuration tool.</p>
+<p>When you come to test the project using the button, you will need to keep SW2 depressed, as this is the CLR (clear button) and the input from the switch is inverted.</p>
+<p>You will also notice that there is a fair bit of key bouncing from the push switches and the LEDs may skip past some of the binary numbers.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../14-programmable-logic/14-5-downloads/index.html"><span class="dir">← Previous</span><span class="t">14.5 Downloads</span><span class="ch">Chapter 14 · Programmable Logic</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-7-verilog/index.html"><span class="dir">Next →</span><span class="t">14.7 Verilog</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

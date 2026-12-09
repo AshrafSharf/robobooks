@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.2 Basic Filters — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 9 · Filters · 9.2 Basic Filters">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 9 · 9.2</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../09-filters/9-1-things-to-know-before-you-start-designing-filters/index.html" title="9.1 Things to Know Before You Start Designing Filters">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 9 · Filters</div><a href="../intro/index.html">Introduction</a><a href="../9-1-things-to-know-before-you-start-designing-filters/index.html">9.1 Things to Know Before You Start Designing Filters</a><a href="../9-2-basic-filters/index.html" aria-current=page>9.2 Basic Filters</a><a href="../9-3-passive-low-pass-filter-design/index.html">9.3 Passive Low-Pass Filter Design</a><a href="../9-4-a-note-on-filter-types/index.html">9.4 A Note on Filter Types</a><a href="../9-5-passive-high-pass-filter-design/index.html">9.5 Passive High-Pass Filter Design</a><a href="../9-6-passive-bandpass-filter-design/index.html">9.6 Passive Bandpass Filter Design</a><a href="../9-7-passive-notch-filter-design/index.html">9.7 Passive Notch Filter Design</a><a href="../9-8-active-filter-design/index.html">9.8 Active Filter Design</a><a href="../9-9-integrated-filter-circuits/index.html">9.9 Integrated Filter Circuits</a></div></details><a class="tb-btn" data-nav="next" href="../../09-filters/9-3-passive-low-pass-filter-design/index.html" title="9.3 Passive Low-Pass Filter Design">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:50.0%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 9 · Filters</a></p>
+  <h1><span class="hn">9.2</span> Basic Filters</h1>
+  <p class="sec-meta">Book pages 665–666</p>
+</div>
+<article class="prose">
+<p>In Chap. 2 you discovered that by using the reactive properties of capacitors and inductors, along with the resonant behavior of <em>LC</em> series and parallel networks, you could create simple low-pass, high-pass, bandpass, and notch filters. Here’s a quick look at the basic filters covered in Chap. 2:</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1320" height="464" style="width:688px" loading="lazy" alt="Figure 9.3"></a><figcaption><b>Figure 9.3</b>  </figcaption></figure>
+<p>Now, all the filters shown in this figure have a common limiting characteristic, namely, a shallow 6-dB per octave falloff response beyond the −3-dB point(s). (You can prove this to yourself by going back to Chap. 2 and fiddling with the equations.) In certain noncritical applications, a 6-dB per octave falloff works fine, especially in cases where the signals you want to remove are set well beyond the −3-dB point. However, in situations where greater frequency selectivity is needed (e.g., steeper falloffs and flatter passbands), 6-dB per octave filters will not work. What is needed is a new way to design filters.</p>
+<h4>Making Filters with Sharper Falloff and Flatter Passband Responses</h4>
+<p>One approach used for getting a sharper falloff would be to combine a number of 6-dB per octave filters together. Each new section would act to filter the output of the preceding section. However, connecting one filter with another for the purpose of increasing the “dB per octave” slope is not as easy as it seems and in fact becomes impractical in certain instances (e.g., narrow-band bandpass filter design). For example, you have to contend with transient responses, phase-shift problems, signal degradation, winding capacitances, internal resistances, magnetic noise pickup, etc. Things can get nasty.</p>
+<p>To keep things practical, what we will do is skip the hard-core filter theory (which can indeed get very nasty) and simply apply some design tricks that use basic response graphs and filter design tables. To truly understand the finer points of filter theory is by no means trivial. If you want in-depth coverage of filter theory, refer to a filter design handbook. (A comprehensive handbook written by Zverck covers almost everything you would want to know about filters.)</p>
+<p>Let’s begin by jumping straight into some practical filter design examples that require varying degrees of falloff response beyond 6 dB per octave. As you go through these examples, important new concepts will surface. First, we will discuss passive filters and then move on to active filters.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../09-filters/9-1-things-to-know-before-you-start-designing-filters/index.html"><span class="dir">← Previous</span><span class="t">9.1 Things to Know Before You Start Designing Filters</span><span class="ch">Chapter 9 · Filters</span></a><a class="nx" data-nav="next" href="../../09-filters/9-3-passive-low-pass-filter-design/index.html"><span class="dir">Next →</span><span class="t">9.3 Passive Low-Pass Filter Design</span><span class="ch">Chapter 9 · Filters</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16.8 Speakers — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 16 · Audio Electronics · 16.8 Speakers">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 16 · 16.8</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../16-audio-electronics/16-7-a-note-on-impedance-matching/index.html" title="16.7 A Note on Impedance Matching">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 16 · Audio Electronics</div><a href="../intro/index.html">Introduction</a><a href="../16-1-a-little-lecture-on-sound/index.html">16.1 A Little Lecture on Sound</a><a href="../16-2-microphones/index.html">16.2 Microphones</a><a href="../16-3-microphone-specifications/index.html">16.3 Microphone Specifications</a><a href="../16-4-audio-amplifiers/index.html">16.4 Audio Amplifiers</a><a href="../16-5-preamplifiers/index.html">16.5 Preamplifiers</a><a href="../16-6-mixer-circuits/index.html">16.6 Mixer Circuits</a><a href="../16-7-a-note-on-impedance-matching/index.html">16.7 A Note on Impedance Matching</a><a href="../16-8-speakers/index.html" aria-current=page>16.8 Speakers</a><a href="../16-9-crossover-networks/index.html">16.9 Crossover Networks</a><a href="../16-10-simple-ics-used-to-drive-speakers/index.html">16.10 Simple ICs Used to Drive Speakers</a><a href="../16-11-audible-signal-devices/index.html">16.11 Audible-Signal Devices</a><a href="../16-12-miscellaneous-audio-circuits/index.html">16.12 Miscellaneous Audio Circuits</a></div></details><a class="tb-btn" data-nav="next" href="../../16-audio-electronics/16-9-crossover-networks/index.html" title="16.9 Crossover Networks">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:87.6%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 16 · Audio Electronics</a></p>
+  <h1><span class="hn">16.8</span> Speakers</h1>
+  <p class="sec-meta">Book pages 956–957</p>
+</div>
+<article class="prose">
+<p>Speakers convert electrical signals into audible signals. The most popular speaker used today is the dynamic speaker. The dynamic speaker operates on the same basic principle as a dynamic microphone. When a fluctuating current is applied through a moving coil (voice coil) that surrounds a magnet (or that is surrounded by a magnet), the coil is forced back and forth. A large paper cone attached to the coil responds to the back-and-forth motion by “drumming off” sound waves.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1317" height="434" style="width:687px" loading="lazy" alt="Figure 16.12"></a><figcaption><b>Figure 16.12</b>  </figcaption></figure>
+<p>Every speaker is given a <em>nominal impedance Z</em> that represents the average impedance across its leads. (In reality, a speaker’s impedance varies slightly with frequency, above and below the nominal level.) In terms of applications, you can treat the speaker like a simple resistive load of impedance <em>Z</em>. For example, if you attach an 8-Ω speaker to an amplifier’s output, the amplifier will treat the speaker as an 8-Ω load. The amount of current drawn from the amplifier will be <em>I</em> = <em>V</em><sub>out</sub>/<em>Z</em><sub>speaker</sub>. However, if you replace the 8-Ω speaker with a 4-Ω speaker, the current drawn from the amplifier will double.</p>
+<p>Driving two 8-Ω speakers in parallel is equivalent to driving a 4-Ω speaker. Driving two 4-Ω speakers in parallel is equivalent to driving a 2-Ω speaker. By using high-power resistors, it is possible to change the overall impedance sensed by the amplifier. For example, by placing a 4-Ω resistor in series with a 4-Ω speaker, you can create a load impedance of 8 Ω. However, using a series resistor to increase the impedance may hurt the sound quality. There are speaker-matching transformers that can change from 4 to 8 Ω, but a high-quality transformer like this can cost as much as a new speaker and can add slight frequency response and dynamic range errors.</p>
+<p>Another important characteristic of a speaker is its frequency response. The <em>fre</em><em>quency response</em> represents the range over which a speaker can effectively vibrate off audio signals. Speakers that are designed to respond to low frequencies (typically less than 200 Hz) are referred to as <em>woofers</em>. <em>Midrange speakers</em> are designed to handle frequencies typically between 500 and around 3000 Hz. A <em>tweeter</em> is a special type of speaker (typically dome or horn type) that can handle frequencies above midrange. Some speakers are designed as full-range units that are capable of reproducing frequencies from around 100 to 15,000 Hz. A full-range speaker’s sound quality tends to be inferior to a speaker system that incorporates a woofer, midrange, and tweeter speaker all together.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../16-audio-electronics/16-7-a-note-on-impedance-matching/index.html"><span class="dir">← Previous</span><span class="t">16.7 A Note on Impedance Matching</span><span class="ch">Chapter 16 · Audio Electronics</span></a><a class="nx" data-nav="next" href="../../16-audio-electronics/16-9-crossover-networks/index.html"><span class="dir">Next →</span><span class="t">16.9 Crossover Networks</span><span class="ch">Chapter 16 · Audio Electronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

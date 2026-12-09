@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14.7 Verilog — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · 14.7 Verilog">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · 14.7</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../14-programmable-logic/14-6-drawing-your-fpga-logic-design/index.html" title="14.6 Drawing Your FPGA Logic Design">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html">Introduction</a><a href="../14-1-programmable-logic/index.html">14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html">14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html">14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html" aria-current=page>14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html">14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html">14.9 Modular Design</a><a href="../14-10-simulation/index.html">14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-8-describing-your-fpga-design-in-verilog/index.html" title="14.8 Describing Your FPGA Design in Verilog">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:76.2%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1><span class="hn">14.7</span> Verilog</h1>
+  <p class="sec-meta">Book pages 914–915</p>
+</div>
+<article class="prose">
+<p>Verilog is a hardware description language. Along with its rival language VHDL, it is what is most commonly used to program an FPGA.</p>
+<p>You probably found that programming a FPGA using schematic is familiar and easy to understand, so why would you want to learn a complicated programming language to do the same thing? Well, the answer is that actually as designs become more and more complex, it can be easier to represent a design using a programming language than to draw it.</p>
+<p>While it is feasible to use the schematic approach when designing some simple logic that could fit on a CPLD, as complexity increases, the problem of drawing all those gates and connecting them up gets impractical.</p>
+<p>Verilog looks like a programming language and indeed you will find “if” statements, code blocks and other software-like constructions.</p>
+<h3><span class="hn">14.7.1</span> Modules</h3>
+<p>Software programmers will recognise a Verilog module as being very like a class in object-oriented programming. It defines a collection of logic with public and private properties that can be instantiated a number of times in your design.</p>
+<p>For nonprogrammers, it is probably best to think of it as a sub-assembly of the design with defined connections to be able to wire it up to other modules.</p>
+<p>A simple design may be all contained in a single module, but when things start to get a little complex, the design will become a load of modules that are then interconnected.</p>
+<h3><span class="hn">14.7.2</span> Wires, Registers, and Busses</h3>
+<p>What would be variables in a conventional programming language are, in Verilog, wires (connecting one thing to another) or registers (that store state and are therefore more like a programming variable). These refer to a single binary digit. Often, you don’t want to work on a single bit and so you can group a number of bits into a bus and operate on the bus as a whole (sometimes also called a vector). This is rather like using a word of arbitrary length in a conventional programming language.</p>
+<h3><span class="hn">14.7.3</span> Parallel Execution</h3>
+<p>Because Verilog is describing hardware rather than software, there is an implicit parallelism in Verilog. If you have three counters in a design, all connected to different clocks, that is just fine. Each will do its own thing. It is not like using a microcontroller where there is a single thread of execution.</p>
+<h3><span class="hn">14.7.4</span> Number Format</h3>
+<p>A lot of the time, in Verilog, you will be dealing with a bus and it is convenient to assign values using numbers of any bit size in any radix. To accomplish this, Verilog uses a special number syntax. If you do not specify the number of bits and the radix, then the number is assumed to be decimal and unused bits are set to 0.</p>
+<p>The number format starts with the number of bits, then there is an apostrophe, followed by a radix indicator (b, binary; h, hex; d, decimal) and then the number constant.</p>
+<p>Here are some Verilog integer constants:</p>
+<p>• 4’b1011—4-digit binary constant • 8’hF2—8-bit hex constant</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../14-programmable-logic/14-6-drawing-your-fpga-logic-design/index.html"><span class="dir">← Previous</span><span class="t">14.6 Drawing Your FPGA Logic Design</span><span class="ch">Chapter 14 · Programmable Logic</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-8-describing-your-fpga-design-in-verilog/index.html"><span class="dir">Next →</span><span class="t">14.8 Describing Your FPGA Design in Verilog</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

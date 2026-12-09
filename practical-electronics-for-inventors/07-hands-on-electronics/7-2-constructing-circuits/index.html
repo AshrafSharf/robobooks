@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.2 Constructing Circuits — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 7 · Hands-on Electronics · 7.2 Constructing Circuits">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 7 · 7.2</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../07-hands-on-electronics/7-1-safety/index.html" title="7.1 Safety">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 7 · Hands-on Electronics</div><a href="../7-1-safety/index.html">7.1 Safety</a><a href="../7-2-constructing-circuits/index.html" aria-current=page>7.2 Constructing Circuits</a><a href="../7-3-multimeters/index.html">7.3 Multimeters</a><a href="../7-4-oscilloscopes/index.html">7.4 Oscilloscopes</a><a href="../7-5-the-electronics-laboratory/index.html">7.5 The Electronics Laboratory</a></div></details><a class="tb-btn" data-nav="next" href="../../07-hands-on-electronics/7-3-multimeters/index.html" title="7.3 Multimeters">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:37.6%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 7 · Hands-on Electronics</a></p>
+  <h1><span class="hn">7.2</span> Constructing Circuits</h1>
+  <p class="sec-meta">Book pages 556–571</p>
+</div>
+<article class="prose">
+<p>This section briefly discusses the steps involved in building a working circuit: drawing a circuit schematic, building a prototype, making a permanent circuit, finding a suitable enclosure for the circuit, and applying a sequence of troubleshooting steps to fix improperly functioning circuits.</p>
+<h3><span class="hn">7.2.1</span> Drawing a Circuit Schematic</h3>
+<p>The <em>circuit schematic</em>, or <em>circuit diagram</em>, is a blueprint of a circuit. For a schematic to be effective, it must include all the information necessary so that you or anyone else reading it can figure out what parts to buy, how to assemble the parts, and possibly what kind of output behavior to expect. The following are guidelines for making an easy-to-read, unambiguous schematic:</p>
+<ul><li>The standard convention used when drawing a schematic is to place inputs on the</li></ul>
+<p>left, outputs on the right, positive supply terminals on the top, and negative sup-</p>
+<p>ply or ground terminals on the bottom of the drawing.</p>
+<ul><li>Keep functional groups—such as amplifiers, input stages, filters, and so on—</li></ul>
+<p>separated within the schematic. This will make it easier to isolate problems during</p>
+<p>the testing phase.</p>
+<ul><li>Give all circuit components symbol designations (such as <em>R</em><sub>1</sub>, <em>C</em><sub>3</sub>, <em>Q</em><sub>1</sub>, and <em>IC4</em>), and</li></ul>
+<p>provide the exact size or type of component information (such as 100 k, 0.1 µF,</p>
+<p>2N2222, or 741). It is also important to include the power rating for certain devices,</p>
+<p>such as resistors, capacitors, relays, speakers, and so on.</p>
+<ul><li>Use abbreviations for large-valued components (for example, 100 kΩ instead</li></ul>
+<p>of 100,000 Ω, or 100 pF instead of 100 × 10<sup>−</sup><sup>12</sup> F). Common unit prefixes include</p>
+<p>p = 10<sup>−</sup><sup>12</sup>, n = 10<sup>−</sup><sup>9</sup>, µ = 10<sup>−</sup><sup>6</sup>, k = 10<sup>3</sup>, and M = 10<sup>6</sup>.</p>
+<ul><li>When labeling ICs, place lead designations (such as pin numbers) on the outside of</li></ul>
+<p>the device symbol, and place the name of the device on the inside.</p>
+<ul><li>In certain circuits where the exact shape of a waveform is of importance (such as</li></ul>
+<p>logic circuits and inverting circuits), it is helpful to place a picture of the expected</p>
+<p>waveforms at locations of interest on your circuit diagram. This will help isolate</p>
+<p>problems later during the testing phase.</p>
+<ul><li>Power-supply connections to op amps and digital ICs are usually assumed and</li></ul>
+<p>typically left out of the schematic. However, if you anticipate confusion later on,</p>
+<p>include these supply voltages in your drawing.</p>
+<ul><li>To indicate joined wires, place a dot at the junction point. Unjoined wires simply</li></ul>
+<p>cross (do not include a dot in such cases).</p>
+<ul><li>Include a title area near the bottom of the page that contains the circuit name,</li></ul>
+<p>the designer’s name, and the date. It is also useful to leave room for a list of</p>
+<p>revisions.</p>
+<p>Figure 7.1 shows a sample schematic.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1323" height="582" style="width:690px" loading="lazy" alt="Figure 7.1"></a><figcaption><b>Figure 7.1</b>  </figcaption></figure>
+<p>Once you have completed the circuit schematic, see if anything looks fishy. Are there missing connections or missing component values? Are component polarities indicated? Have you considered the power ratings of the components? Have you made connections as simple as possible? It is better to check things now; finding an error when you are soldering things together is much more annoying than erasing a few lines on a drawing.</p>
+<p>You can draw the schematic with a pencil on paper, and often this is good enough while you are developing the project, especially if it is a simple one. However, at some stage, you will probably want to draw the circuit using an electronic computeraided design (CAD) tool. The advantages of using a CAD tool are as follows:</p>
+<ul><li>When you modify your schematic, the diagram stays clear in a way that a sche-</li></ul>
+<p>matic with a lot of erasing doesn’t.</p>
+<ul><li>A good CAD system will apply electrical design rules to your schematic—at the</li></ul>
+<p>very least, warning you about unconnected leads.</p>
+<ul><li>A CAD system provides two views of a project: the schematic and the printed</li></ul>
+<p>circuit board (PCB) layout. You can usually automatically route and lay out a PCB</p>
+<p>from the schematic.</p>
+<ul><li>To be able to lay out a PCB, the CAD package needs to know about the geometry</li></ul>
+<p>of the component. A catalog of components is supplied that contains information</p>
+<p>about the component package and pin assignments. Manufacturers will often pro-</p>
+<p>vide component libraries for CAD packages.</p>
+<p>There are many electronic CAD packages, including some that are very expensive. One of the most popular is EAGLE CAD. A free version of this product is available that restricts use to relatively small PCBs and a maximum of two layers of copper. Options for CAD packages are listed in Sec. 7.5.22. Most require a reasonable investment in time to learn to use properly.</p>
+<p>If a full-blown CAD system is more than you need (or are prepared to learn), an alternative is to use a general-purpose drawing tool such as Microsoft Visio or OmniGraffle, both of which have libraries of electronics component symbols available.</p>
+<h3><span class="hn">7.2.2</span> A Note on Circuit Simulator Programs</h3>
+<p>Now, before you build a circuit, or even before you finish the schematic, you might consider using a circuit simulator program to test your idea to see if it works. Circuit simulator programs allow you to construct a computer model of your circuit and then test it (measure voltages, currents, wave patterns, logic states, and so on) without ever needing to touch a real component. A typical simulator program contains a library of analog and digital devices, both discrete and integrated in form. If you wish to model an oscillator circuit—one that is built from a few bipolar transistors, some resistors, a capacitor, and a dc power supply—all you do is select the parts from the library, set the values of these parts, and then arrange the parts to form an oscillator circuit.</p>
+<p>To test the circuit, simply choose one of the simulator’s test instruments, and then attach the test instrument’s probes to the desired test points within the circuit. For example, if you are interested in what the output waveform of the oscillator looks like, choose the simulator’s oscilloscope, and then attach the test leads and measure the output. The computer screen will then display a voltage versus time graph of the output. Some other instruments found in simulator programs include multimeters, logic analyzers, function generators, and bode plotters.</p>
+<p>Why make a computer simulation of a circuit before building a real one? For several reasons:</p>
+<ul><li>When you make a computer simulation, you do not need to worry about working</li></ul>
+<p>with faulty components.</p>
+<ul><li>There is no need to worry about destroying components with excessive current;</li></ul>
+<p>the computer program does not “care about the numbers.”</p>
+<ul><li>A simulator program does all the mathematical work for you. The simulator allows</li></ul>
+<p>you to fiddle around with component values until the circuit is working as desired.</p>
+<ul><li>Using a simulator program can make learning electronics an intuitive process and</li></ul>
+<p>saves time spent at the workbench.</p>
+<p>Some popular simulator programs include Electronics Workbench, CircuitMaker, and MicroSim/Pspice. Electronics Workbench and CircuitMaker are relatively easy to use, while Pspice is a bit more technical.</p>
+<h3><span class="hn">7.2.3</span> Making a Prototype of Your Circuit</h3>
+<p>Once you are satisfied with the schematic, the next step is to make a prototype of your circuit. The most common tool used during the prototype phase is a solderless modular breadboard. A breadboard acts as a temporary assembly board on which electrical parts such as resistors, transistors, and ICs are placed and joined together by wires or built-in conductive pathways hidden underneath the surface of the breadboard (see Fig. 7.2).</p>
+<p>Breadboards come with an array of small square sockets spaced about 0.100 in from center to center. When a wire or component lead is inserted into one of these sockets, a spring-like metal sleeve built into the socket acts to hold the wire or lead in place. Breadboard sockets are designed to accept 22-gauge wire but can expand to fit wire diameters between 0.015 and 0.032 in (0.38 and 0.81 mm). The upper and lower rows of sockets of a breadboard typically are reserved for power-supply connections, while the sockets between the central gap region are reserved for DIP ICs.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="812" height="427" style="width:423px" loading="lazy" alt="Figure 7.2"></a><figcaption><b>Figure 7.2</b>  </figcaption></figure>
+<p>See Sec. 7.5.17 for more on prototyping boards.</p>
+<h3><span class="hn">7.2.4</span> The Final Circuit</h3>
+<p>Once you are finished making a successful prototype, the next step is to construct a more permanent circuit. At this point, you must choose the type of mounting board on which to place your circuit. Your choices include a perforated board, a wire-wrap board, a pre-etched board, or a custom-etched PCB. Let’s take a closer look at each of these boards.</p>
+<h4>Perforated Board</h4>
+<p>A <em>perforated board</em> is an insulated board with an array of holes drilled into it (see Fig. 7.3). To join a lead from one electrical component to another, each of the components’ leads is placed through neighboring holes. The lead ends sticking out the back side of the board are then twisted together (and possibly soldered).</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1057" height="343" style="width:551px" loading="lazy" alt="Figure 7.3"></a><figcaption><b>Figure 7.3</b>  </figcaption></figure>
+<p>Constructing a circuit on a perforated board is easy. Few supplies are needed, and making connections does not require much skill. However, what you get in the end is a fairly bulky circuit that is liable to fall apart over time and may pick up noise inadvertently (jumper wires will act like little antennas). In general, perforated boards are used for constructing simple, noncritical types of circuits.</p>
+<h4>Wire-Wrap</h4>
+<p>Using a <em>wire-wrap board</em> is another way to assemble moderately complex circuits containing ICs. Every wire-wrap board is made up of an array of sockets, each of which has a corresponding pin-like extension sticking out of the opposite side of the board (see Fig. 7.4).</p>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1021" height="423" style="width:532px" loading="lazy" alt="Figure 7.4"></a><figcaption><b>Figure 7.4</b>  </figcaption></figure>
+<p>IC leads are inserted directly into the wire-wrap’s sockets, while discrete components, such as resistors, capacitors, and transistors, must be mounted on special platforms like blocks or single post-like pins (see Fig. 7.4b). Each of these platforms contains a number of nail-like heads on which discrete component leads are attached, either by coiling the leads around the nail head or by fastening the leads to the nail head with solder. The nail-like tips of the platforms are then inserted into the board’s sockets.</p>
+<p>To connect components together, the pins on the back side of the wire-wrap board are joined together with wires (typically 30-, 28-, or 26-gauge single-conductor wires). In order to fasten the joining wires to the pins, a special wire-wrap tool is used (see Fig. 7.5). This tool wraps the joining wire around the pin by means of a bit section that rotates around a hollow core. The wire is inserted into the bit, the hollow core is placed over the pin, and then the wire-wrap tool is twisted several times (usually around seven times) and removed.</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="790" height="273" style="width:412px" loading="lazy" alt="Figure 7.5"></a><figcaption><b>Figure 7.5</b>  </figcaption></figure>
+<p>In practice, to save time and avoid making mistakes, it is desirable to do all the wrapping in a single pass. To follow this approach, some bookkeeping is required. Notice in Fig. 7.4a that each socket/pin is given a row/column designation. For example, a pin located three rows down and two rows in from the left is given a C2 designation, and a pin that is located five rows down and seven rows in is given an E7 designation.</p>
+<p>To figure out how to arrange electrical components on the board, making a simple sketch of the wire-wrap board is helpful. On the sketch, draw in all the components, fixing each component lead to a specific row/column coordinate. Once the sketch is complete, simply grab your wire-wrap tool and start making wire connections between the pins, using the sketch as a guide.</p>
+<p>Wire-wrap boards are suitable platforms for circuits that contain a number of ICs, such as logic circuits. However, because the sockets of these boards are not designed for linear component leads (you must use platforms in such cases), it may be easier to use a pre-etched, or custom-etched PCB for building analog circuits.</p>
+<h4>Pre-etched Perforated Boards</h4>
+<p>A <em>pre-etched perforated board</em> is made of an insulating material that is coated with a pre-etched copper pattern and has a number of holes drilled into it. To join electrical components, simply place the leads of the components in the appropriate holes that are joined by a copper-etched strip, and then apply solder.</p>
+<p>Pre-etched boards come with a variety of different etched patterns. Figure 7.6 shows samples of the kinds of patterns available.</p>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="757" height="453" style="width:394px" loading="lazy" alt="Figure 7.6"></a><figcaption><b>Figure 7.6</b>  </figcaption></figure>
+<h4>Custom-Etched Boards (PCBs)</h4>
+<p>If you are looking to build a circuit with a professional appearance, designing a <em>custom-etched circuit board</em>, or <em>PCB</em>, is the ticket, and the next section describes how to do this.</p>
+<p>Designing custom-etched circuit boards takes a bit longer, but the time spent is often well worth the effort. There are times when making a custom-etched board is essential to ensure proper circuit operation, especially when dealing with circuits that contain components whose properties are greatly influenced by the length of the leads. For example, very high-speed logic circuits require the unique microstrip line geometries and precise placement of components to achieve fast rise times and at the same time avoid crosstalk among circuit elements. Sensitive low-level amplifier circuits also benefit from well-placed microstrip interconnections; the short and direct interconnections help eliminate noise pickup.</p>
+<h3><span class="hn">7.2.5</span> Making a PCB</h3>
+<p>To create the PCB layout, you can either draw the design by hand or use a CAD tool. Once you have the design, you have a number of choices for actually creating the board:</p>
+<ul><li>Using an etch-resistant pen</li><li>Printing the layout onto overhead projector (OHP) transparency film and using</li></ul>
+<p>photosensitive board</p>
+<ul><li>Using laser printer toner transfer</li><li>Using CAD and a desktop router to cut out the pattern on the copper-clad board</li><li>Sending the Gerber design files away to a PCB shop</li></ul>
+<p>Each of these approaches has pros and cons. The last option has started to become cost-effective, with prices as low as a dollar a board for a run of ten boards, and will produce professional-quality results. However, you do need to wait, sometimes for a week or two.</p>
+<p>We will look at each of these approaches in turn.</p>
+<h4>Etch-Resistant Pen</h4>
+<p>Custom etching involves using graphic and chemical techniques to convert a copper-covered board into a custom-etched one. By doing your own custom etching, you can construct highly reliable, tightly compact circuits that require few jumper wires (see Fig. 7.7).</p>
+<figure class="fig"><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="827" height="480" style="width:431px" loading="lazy" alt="Figure 7.7"></a><figcaption><b>Figure 7.7</b>  </figcaption></figure>
+<p>To design a custom-etched PCB, you first need an insulated board (usually <sup>1</sup>⁄16 in. thick and made from a fire-resistant epoxy-bonded fiberglass) that is completely covered on one or both sides with a very thin copper coating. Next, you must transform your circuit schematic into a PCB layout. This involves rearranging components in such ways as to make all conductive pathways short and direct. The layout should also eliminate any wire crossing, if possible.</p>
+<p>Once you feel that your hardwired sketch is complete, the next step is to transfer it onto the copper-coated board. Afterward, the trick is to etch out all the undesired copper-coated sections while leaving the conductive pathways intact.</p>
+<p>At this point, there are a number of different transferring/etching techniques from which you can choose. Perhaps the simplest technique involves using a PCB kit, which you can buy for a few bucks from a store such as RadioShack. A typical kit comes with a single or dual copper-coated board, a bottle of etching solvent, a permanent marker, a bottle of rubbing alcohol, and a drill bit.</p>
+<p>To make your custom-etched board, you first transfer your hardwired sketch onto the surface of the board with, say, a pencil. Next, you drill in the appropriate holes where component leads are to go. Now, with the etch-resistant pen, you trace over the pencil sketch, making sure to encircle the drilled-out holes. After that, you place the board in a tub of etching solvent (typically ferric chloride) and wait until the copper dissolves away from the sections of the board that are not coated with magic-marker ink (the ink does not dissolve in the solvent; it acts to protect the underlying copper). After the board is removed from the solvent bath, it is washed off with water, and the magic-marker ink is then removed with a rag doused in rubbing alcohol.</p>
+<p>Using a PCB kit is great for simple, single-run productions. PCB kits are easy to use, inexpensive, and require practically no special equipment other than what is provided in the kit itself. However, one problem with these kits is that you can construct only one circuit board at a time. Another problem with these kits is the limited precision you get by using a magic marker to create conductive pathways. If you are interested in making multiple copies of a circuit, and if you are looking for greater line precision, a more sophisticated technique that involves photochemical processes is required.</p>
+<h4>Photo-etching with OHP Transparency Film</h4>
+<p>Only the simplest of designs are really suited to hand-drawn PCB design. If you invest the time to learn a CAD system, it is unlikely that you will go back to the manual approach.</p>
+<p>A great advantage of having your PCB design in a CAD system is that you can print it. For this technique, you print it onto transparent film, of the type that used to be used on overhead projectors. This film is available in letter and A4 sizes and comes in two types: one for laser printers and one for inkjet printers. Don’t put the inkjet film into a laser printer (it is likely to melt onto the drum).</p>
+<p>Using EAGLE PCB, as shown in Fig. 7.8, you can see the schematic (a), the PCB with all the component positions and labels (b), and, finally, just the copper (c).</p>
+<p>The process followed here is to draw the schematic and then switch to the board view. Here, you drag the components onto the board, leaving airwires connecting the components according to the schematic. You can then load a set of design rules and click a button, and a PCB layout will be generated automatically. You will probably want to intervene, and rip up some of the wires and route them your own way, but generally, the automated layout isn’t a bad start.</p>
+<p>Once the design is printed onto the film, it is placed on top of presensitized copper-clad board. This board is PCB with a photosensitive layer that hardens when exposed to UV light. This is available from most hobby electronic stores. While short exposure to room lighting will do it no harm, you should keep it in a light-proof container. chemical. The large areas of copper are generally connected to GND and are termed a <em>ground plane</em>.</p>
+<figure class="fig"><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="1331" height="1839" style="width:694px" loading="lazy" alt="Figure 7.8 · 7.9"></a><figcaption><b>Figure 7.8 · 7.9</b> EAGLE PCB, schematic and copper layer. A photo-etching kit. </figcaption></figure>
+<h4>Laser Printer Toner Transfer</h4>
+<p>A variation on the transparency film option is to print the PCB layout onto special paper using a laser printer, and then use a domestic iron to transfer the toner onto the copper-clad board. In this case, the image must be printed reversed.</p>
+<p>With practice, good results can be achieved with this technique, which has the advantage of not requiring special tools. There are a number of Internet videos and tutorials describing this approach.</p>
+<h4>Creating a PCB with a Router</h4>
+<p>Low-cost desktop CNC routers offer a chemical-free method of producing PCBs by using normal copper-clad PCB, but then using a computer-controlled CNC router to cut away the unwanted copper (see Fig. 7.10).</p>
+<figure class="fig"><a href="img/f009.webp" target="_blank" rel="noopener"><img src="img/f009.webp" width="942" height="662" style="width:491px" loading="lazy" alt="Figure 7.10"></a><figcaption><b>Figure 7.10</b> A CNC router cutting a PCB. </figcaption></figure>
+<p>The process is similar to the photo-etching method. Once the PCB artwork is done, the copper layer is dispatched to the router as if it were a printer.</p>
+<h4>Using a PCB Service</h4>
+<p>It used to be that designing a PCB was a very specialized skill, and in some ways, it still is. For very complex projects heading toward quantity production, the services of a specialist PCB design company are worth considering.</p>
+<p>However, programs like EAGLE PCB will take a lot of the difficulty away, both by automating the track layout on the PCB and enforcing design rules such as minimum track widths, separations, and so on. This makes it entirely feasible to design your own PCBs and submit the finished design files to a PCB service. This service is likely to be almost entirely automated, so you will need to make sure your design is right before you send it, because these services will not check your design.</p>
+<p>A PCB service will produce a great-looking result. All of these services generally allow a two-layer board, which provides a top and bottom copper layer. What is great is that they also do the following:</p>
+<ul><li>Create the vias that link a track on one layer to one beneath it.</li><li>Provide a silk-screen layer that can label the components and mark their positions.</li><li>Provide a mask layer that covers all the copper not actually intended to be soldered.</li></ul>
+<p>Figure 7.11 shows a typical PCB produced by such a service. The cost for ten of these boards can be as low as $10 plus shipping.</p>
+<figure class="fig"><a href="img/f010.webp" target="_blank" rel="noopener"><img src="img/f010.webp" width="989" height="548" style="width:516px" loading="lazy" alt="Figure 7.11"></a><figcaption><b>Figure 7.11</b> A PCB created by a PCB services. </figcaption></figure>
+<p>The design files that you send to a PCB service are called Gerber files. Table 7.1 shows the files that you should submit. Each of the files has a different extension that indicates its contents. The computer-aided manufacturing (CAM) job feature of EAGLE CAD will produce these files for you automatically, using a CAM job file that you will find in the instructions on the PCB service’s web site.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 7.1</b> Gerber File Types for CAM</figcaption><a href="img/f011.webp" target="_blank" rel="noopener"><img src="img/f011.webp" width="700" height="402" style="width:365px" loading="lazy" alt="Table 7.1 Gerber File Types for CAM"></a></figure>
+<p>All that remains to do is to pay, create a zip file containing the files, and e-mail them to the PCB service. Your boards will come back in the post days or weeks later, depending on the service level you chose.</p>
+<p>Some PCB services will also accept EAGLE CAD .brd files and other CAD formats without requiring the generation of Gerber files.</p>
+<p>When schematics get even a little complicated, you rapidly find that trying to route everything on one layer of copper becomes impossible, and a two-layer board becomes necessary. The top and bottom layers can either connect where a component lead naturally passes through both layers or using vias that are holes in the board just to allow a trace to jump layers.</p>
+<p>New and better PCB deals come along all the time, so check the newsgroups to see what people are using. Two useful providers are Itead Studio (www.iteadstudio.com) and Elektor PCB Service (www.elektor.com).</p>
+<h4>A Note About Board Layout</h4>
+<p>When arranging components on a circuit board, ICs and resistors should be placed in rows and should all be pointing in the same direction. Also, make sure to leave about a 2 mm border around the circuit board to allow room for card lifters, guides, and standoffs.</p>
+<p>Bring power supply leads or other I/O leads to the edge of the board, connecting them through an edge connector, D-connector, barrier-strip connector, or single-binder posts fixed to the edge of the board. Avoid mounting heavy components on circuit boards to prevent damage in case of a fall.</p>
+<p>It is also a good idea to place polarity marking on the board next to devices such as diodes and electrolytic capacitors. Placing labels next to IC pins is also helpful. Consider labeling test points, trimmer functions (such as zero adjustment), inputs and outputs, indicator light functions, and power-supply terminals as well.</p>
+<h3><span class="hn">7.2.6</span> Special Pieces of Hardware Used in Circuit Construction</h3>
+<p>Three pieces of hardware are used frequently during the construction phase: prototyping boards with I/O interfacing gold-plated fingers, IC and transistor socket holders, and heat sinks.</p>
+<p>Prototyping boards with gold-plated fingers typically are inserted into a card cage along with a number of other boards. Each board is inserted through a plastic guide and into an edge connector. Separate boards can be linked by means of a flat multiple-conductor cable (see Fig. 7.12a). The nice thing about these boards is that you can easily remove them from a cage to work on them, without making a mess of things in the process. When designing multiple-board devices, it is wise to use a separate board for each functional group of a circuit (for example, amplifier sections, memory-chip sections, and so on). This will make it easy to find and fix problems later on.</p>
+<p>IC sockets are used in situations where there is a good chance that the device they house will need replacing (see Fig. 7.12b). It is tempting to use such holders everywhere within a circuit; however, placing too many IC sockets in a circuit board can lead to headaches later on. Often, the socket sections of these holders are poorly designed and may prove unreliable over time.</p>
+<figure class="fig"><a href="img/f012.webp" target="_blank" rel="noopener"><img src="img/f012.webp" width="755" height="572" style="width:394px" loading="lazy" alt="Figure 7.12"></a><figcaption><b>Figure 7.12</b>  </figcaption></figure>
+<p>Heat sinks are metal devices with large surface areas that are connected to heat-generating devices (such as power diodes and transistors) to help dissipate heat energy. A heat sink is usually connected to a component by means of a screw and washer fastener (see Fig. 7.12c). Silicon grease placed between the washer and heat sink is often used to enhance the thermal conductivity between the electrical component and heat sink.</p>
+<h3><span class="hn">7.2.7</span> Soldering</h3>
+<p>Solder is a tin-lead (these days, mostly without the lead) alloy used to join component leads together. Electrical solder often comes with a rosin flux mixed in, which is used to dissolve oxides that are present on the metal surfaces to be joined. Recent legislation in Europe (known as the Restriction of Hazardous Substances Directive, or RoHS) has outlawed the use of lead in consumer electronics. In the United States, there are tax incentives to reduce the use of lead. This has led (no pun intended) to the development of lead-free solders.</p>
+<p>Before solder can be applied with a soldering iron, all metal surfaces must be cleansed of oils, silicones, waxes, or grease. Use a solvent, steel wool, or fine sandpaper to remove undesirable residue.</p>
+<p>When soldering PCBs, use a low-wattage iron (25 to 40 W). To ensure good soldering connections, a thin, bright coating of molten solder should be present on the tip of the iron. With time, this coat becomes contaminated with oxides and should be renewed by wiping its surface with a sponge and then reapplying fresh solder. (Applying a fresh coat of solder to the tip of an iron is referred to as <em>tinning</em> an iron.)</p>
+<p>The trick to making good soldering connections is to first heat the two metal pieces to be joined. Do not melt the solder first; otherwise, you will not be able to control the placement of the molten solder. Solder likes to flow toward hot spots.</p>
+<p>Also when working on a circuit, make sure not to splatter solder on your board. If a small piece of solder lands between two separate conductive lines, you will end up shorting them. When you are finished soldering, inspect your work carefully for stray solder spatters and for a good sound joint.</p>
+<p>To protect sensitive components from the heat of the soldering iron’s tip, heat-sink components by gripping the component lead with a needle-nose pliers. Special heat-sink clips are also available for this purpose.</p>
+<p>See Sec. 7.5.16 for more on soldering equipment.</p>
+<h3><span class="hn">7.2.8</span> Desoldering</h3>
+<p>If you make a bad connection or need to replace a component, you must melt the solder and start over again. But simply melting the solder and then attempting to yank the part while the solder is still wet is not always easy. This is especially true when it comes to dealing with ICs.</p>
+<p>The trick to freeing a component from the solder’s hold is to first melt the solder and then remove the solder with an aspiration tool, or “sucker.” An aspiration tool typically resembles a turkey baster or a large syringe-like device. Another method that can be used to remove solder is to use a solder wick. This device resembles a braided copper wire and acts to draw solder away from a connection by means of capillary action.</p>
+<h3><span class="hn">7.2.9</span> Enclosing the Circuit</h3>
+<p>Circuits typically are enclosed in either an aluminum or plastic box. Aluminum enclosures are often used when designing high-voltage devices, whereas plastic containers typically are used for lower-voltage applications. If you design a high-voltage circuit housed in an aluminum box, make sure to ground the box to avoid getting shocked.</p>
+<figure class="fig"><a href="img/f013.webp" target="_blank" rel="noopener"><img src="img/f013.webp" width="801" height="379" style="width:418px" loading="lazy" alt="Figure 7.13"></a><figcaption><b>Figure 7.13</b>  </figcaption></figure>
+<p>Circuit boards that are placed within an aluminum box should be supported off the ground with standoffs. If the circuit is ac-powered, drill a hole through the back side of the box, and insert a strain relief that grips the cable and a grommet around the edges of the hole. Place frequently used switches, dials, and indicators on the front panel, and place seldom-used switches and fuses on the back panel.</p>
+<p>If you expect that your circuit will be generating a lot of heat (running more than 10 W or so), consider installing a blower fan. For circuits running on moderately low power, simple perforated holes placed on the top and bottom of the box will aid in conductive cooling.</p>
+<p>Place major heat-producing components, such as power resistors and transistors, toward the back of the box, connecting them through the back panel to heat sinks. Make sure to orient heat sinks with their fins in the vertical direction. Also, if you are building a multiple-board cage device, align all boards vertically to allow for efficient ventilation.</p>
+<p>Plastic boxes usually come with built-in standoffs on which to rest the circuit board. Typically, these boxes allow for extra room underneath the board for items such as batteries and speakers.</p>
+<h3><span class="hn">7.2.10</span> Useful Items to Keep Handy</h3>
+<p>The following items are worth having at your workbench:</p>
+<ul><li>Needle-nose pliers</li><li>Snippers</li><li>Solder</li><li>Soldering iron</li><li>Solder sucker</li><li>IC inserter</li><li>Lead bender</li><li>Solvent</li><li>Clip-on heat sinks</li><li>Circuit-board holder</li><li>Screws (flathead and roundhead)</li><li>Nuts</li><li>Flat and lock washers (4-40, 6-32, 10-24)</li><li>Binding posts</li><li>Grommets</li><li>Standoffs</li><li>Cable clamps</li><li>Line cord</li><li>Hookup wire</li><li>Shrink tubing in assorted sizes</li><li>Eyelets</li><li>Fuse holders</li></ul>
+<p>Sections 7.5.18 through 7.5.21 provide a more complete list.</p>
+<h3><span class="hn">7.2.11</span> Troubleshooting the Circuits You Build</h3>
+<p>If your circuit is malfunctioning, see if you have overlooked any suggestion in the troubleshooting flowchart in Fig. 7.14.</p>
+<figure class="fig"><a href="img/f014.webp" target="_blank" rel="noopener"><img src="img/f014.webp" width="1265" height="1365" style="width:660px" loading="lazy" alt="Figure 7.14"></a><figcaption><b>Figure 7.14</b>  </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../07-hands-on-electronics/7-1-safety/index.html"><span class="dir">← Previous</span><span class="t">7.1 Safety</span><span class="ch">Chapter 7 · Hands-on Electronics</span></a><a class="nx" data-nav="next" href="../../07-hands-on-electronics/7-3-multimeters/index.html"><span class="dir">Next →</span><span class="t">7.3 Multimeters</span><span class="ch">Chapter 7 · Hands-on Electronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

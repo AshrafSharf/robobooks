@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13.5 Interfacing with Microcontrollers — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 13 · Microcontrollers · 13.5 Interfacing with Microcontrollers">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 13 · 13.5</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../13-microcontrollers/13-4-arduino/index.html" title="13.4 Arduino">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 13 · Microcontrollers</div><a href="../intro/index.html">Introduction</a><a href="../13-1-basic-structure-of-a-microcontroller/index.html">13.1 Basic Structure of a Microcontroller</a><a href="../13-2-example-microcontrollers/index.html">13.2 Example Microcontrollers</a><a href="../13-3-evaluation-development-boards/index.html">13.3 Evaluation/Development Boards</a><a href="../13-4-arduino/index.html">13.4 Arduino</a><a href="../13-5-interfacing-with-microcontrollers/index.html" aria-current=page>13.5 Interfacing with Microcontrollers</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/intro/index.html" title="Chapter 14: Programmable Logic">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:72.3%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 13 · Microcontrollers</a></p>
+  <h1><span class="hn">13.5</span> Interfacing with Microcontrollers</h1>
+  <p class="sec-meta">Book pages 874–896</p>
+</div>
+<article class="prose">
+<p>Whether you are using an ATtiny, a PIC, or an Arduino, you can be fairly certain that you will need to connect some components to it. At the very least, there will probably be a switch or two.</p>
+<p>You can use three types of interfaces to your microcontroller:</p>
+<ul><li><em> Digital</em>: Switches as inputs, LEDs or similar as outputs</li><li><em> Analog</em>: Sensors of various types (see Chap. 6)</li><li><em> Serial</em>: A serial communications protocol of which there are four main types: TTL</li></ul>
+<p>serial, I<sup>2</sup>C, 1-Wire, and Serial Peripheral Interface (SPI).</p>
+<p>In the following sections, we will assume that your microcontroller has both ana-log and digital inputs, as well as digital and PWM outputs. It is also assumed that the microcontroller is operating at 5V. This may not always be the case, as many microcontrollers can be used at lower voltages, and 3.3 V is another common choice. If this is the case, you will need to adapt some of the schematics.</p>
+<h3><span class="hn">13.5.1</span> Switches</h3>
+<h4>Single Switches</h4>
+<p>Switches are easy to connect to a digital input (see Fig. 13.15). Note the use of pullup resistors that keep the pin high until it is closed. When the switch is of the normally closed variety, then that current will be drawn continually, so you may want to use a high value of resistor there—say, 10 kΩ. However, for a normally open switch, current will flow only when the switch is pressed, so 1 kΩ is fine.</p>
+<p>With the switch to GND, as shown in all the examples in Fig. 13.15, when the switch is closed, the digital input will go low. This means that the logic of a button being pressed is inverted, as shown in the following sample Arduino C code.</p>
+<pre class="code"><code>if (digitalRead(4) == LOW)
+{
+  // the key was pressed, do something
+}</code></pre>
+<h4>Connecting switches to a digital input</h4>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="666" height="412" style="width:347px" loading="lazy" alt="Figure 13.15"></a><figcaption><b>Figure 13.15</b>  </figcaption></figure>
+<p>It is also possible to swap over the switch and resistor, so that the resistor is now a pulldown resistor, and the switch being closed will result in a logical HIGH at the input.</p>
+<p>The choice of pullup resistor depends on how electrically noisy your environment is and how long the leads are from the microcontroller to the switch. Essentially, it is a compromise between immunity to noise and current consumption. Given that for a normally open switch, current will flow only when the button is pressed, 5 mA using a 1 kΩ resistor is not normally a problem. In fact, some would advocate a lower value, such as 270 Ω.</p>
+<p>Many microcontrollers include internal pullup resistors that can be turned on and off for a particular digital input. On an ATmega and ATtiny microcontroller, this resistor typically has a value of 20 k to 40 kΩ, so in a noisy environment or if the lead to the switch is long, an external pullup resistor may be better.</p>
+<h4>Multiple Switches to One Analog Input</h4>
+<p>If you have a lot of switches and do not want to tie up a load of digital inputs, then a common technique is to use an analog input and a number of resistors. The voltage at the analog input will then depend on the switches that are pressed (see Fig. 13.16).</p>
+<p>Figure 13.16 is taken from the schematic diagram for the Freetronics Arduino LCD shield, where it is used for the five switches of a joystick type arrangement of push buttons (thanks to Freetronics for permission to use this diagram). Note how the decimal values for 10-bit A to D for each button are given as a table.</p>
+<h4>Multiple switches and an analog input</h4>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="992" height="902" style="width:518px" loading="lazy" alt="Figure 13.16"></a><figcaption><b>Figure 13.16</b>  </figcaption></figure>
+<p>The analog reading will not normally be exactly the value required due to resistor tolerances and power supply voltage changes, so in the code that interprets this, you would normally specify a band that would indicate a certain button, rather than just one value.</p>
+<h4>Using a Matrix Keypad</h4>
+<p>Keypads use switches arranged in a matrix, as shown in Fig. 13.17. The 4 × 3 keypad shown in the figure has a key at the intersection of each row and column. To determine which keys are pressed, the microcontroller will take each of the output pins Q0 to Q2 high in turn, and see what value is presented at each of the inputs I0 to I3. Note that if the microprocessor does not support internal pullup resistors, then these pullup resistors would be required on each input.</p>
+<h4>A keypad matrix</h4>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="634" height="718" style="width:330px" loading="lazy" alt="Figure 13.17"></a><figcaption><b>Figure 13.17</b>  </figcaption></figure>
+<p>In practice, this is such a common component for microcontrollers that to write your own code for it would be needlessly reinventing the wheel. As an example, the following is the Arduino code for this that uses a library.</p>
+<pre class="code"><code>#include &lt;Keypad.h&gt;
+
+char keys[4][3] = {
+  {&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;},
+  {&#x27;4&#x27;,&#x27;5&#x27;,&#x27;6&#x27;},
+  {&#x27;7&#x27;,&#x27;8&#x27;,&#x27;9&#x27;},
+  {&#x27;*&#x27;,&#x27;0&#x27;,&#x27;#&#x27;}
+};
+
+byte rowPins[4] = {2, 7, 6, 4};
+byte colPins[3] = {3, 8, 5};
+
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, 4, 3);
+void setup()
+{
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  char key = keypad.getKey();
+  if (key != null)
+  {
+    Serial.println(key);
+  }
+}</code></pre>
+<p>This example code will send any key that is pressed out through the Arduino serial monitor.</p>
+<h4>Debouncing</h4>
+<p>Attach an oscilloscope to the output of any of the circuits in Fig. 13.15, and you are likely to see an output something like what is shown in Fig. 13.18 when the switch is closed. This is called <em>bouncing</em>.</p>
+<p>Switch bouncing can cause problems. Imagine the situation where pressing a button toggles an LED on and off. If there are an even number of bounces, then the LED will toggle on and then immediately off again, giving the impression that nothing happened.</p>
+<p>It is therefore a good idea to <em>debounce</em> any switches that are connected to a micro-controller input. Although it is perfectly possible to do this with hardware—say, with a monostable that ignores subsequent pulses from the switch after triggering—it reduces the component count if you do the debouncing in software.</p>
+<h4>Switch bouncing</h4>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1056" height="706" style="width:551px" loading="lazy" alt="Figure 13.18"></a><figcaption><b>Figure 13.18</b>  </figcaption></figure>
+<p>As with keyboard matrices, debouncing is a common problem that has been solved many times. The essence of software debouncing is the same as hardware debouncing, and that is to take action on the first transition and then ignore any subsequent transitions of the output until a safe debounce period has elapsed. Depending on what else the microcontroller has to do, this can be as simple as inserting a delay for the debounce period in the code that immediately follows the detection of the first transition. However, sometimes this is not possible, such as when the microcontroller has other responsibilities (like refreshing an LED display). In these cases, a common approach is to set a variable to the milliseconds tick after the first transition and make a condition of actioning the button press that sufficient debounce time has elapsed. The Arduino code for this is as follows.</p>
+<pre class="code"><code>constintdebouncePeriod = 100;
+long lastKeyPressTime = 0;
+
+void loop()
+{
+  long timeNow = millis();
+  if (digitalRead(5) == LOW &amp;&amp;lastKeyPressTime&gt;timeNow + debouncePeriod)
+  {
+    // button pressed and enough time elapsed since last press
+    // do what you need to do
+    lastKeyPressTime = timeNow;
+  }
+}</code></pre>
+<h3><span class="hn">13.5.2</span> Analog Inputs</h3>
+<p>Many of the sensors described in Chap. 6 provide an analog output to indicate the property that they are reading. For example, the TMP36 temperature sensor IC would typically be connected directly to an analog input of a microcontroller, as shown in Fig. 13.19.</p>
+<p>If you are measuring a voltage that is outside the range of the microcontroller’s analog input (say 0 to 10 V), then you can just use two resistors as a voltage divider to reduce the voltage appropriately. If there is a risk that the voltage may exceed the</p>
+<h4>Reading the voltage from a TMP36 sensor</h4>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="804" height="439" style="width:419px" loading="lazy" alt="Figure 13.19"></a><figcaption><b>Figure 13.19</b>  </figcaption></figure>
+<h4>ADC voltage reduction and input protection</h4>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="750" height="475" style="width:391px" loading="lazy" alt="Figure 13.20"></a><figcaption><b>Figure 13.20</b>  </figcaption></figure>
+<p>expected range, you can protect the microcontroller’s analog input by adding a zener diode (see Fig. 13.20).</p>
+<p>In practice, the zener diode will start to conduct before 5.1 V, to the detriment of the linearity of the readings, which is why the input range is labeled as 0 to 50 V, rather than 0 to 55 V. Remember the voltage divider is 1:11, not 1:10.</p>
+<p>If switching behavior is required, then this should be implemented in code rather than through hardware. This approach allows more flexibility, for instance, for adding hysteresis or changing the set temperature. The following Arduino C code illustrates a simple temperature-control algorithm with 4 (±2) degrees of hysteresis.</p>
+<pre class="code"><code>const float hysteresis = 2.0;
+const float setPoint = 20.0;
+float temp = readTemperature();
+if (temp &lt;setPoint - hysteresis)
+{
+  digitalWrite(heaterControlPin, HIGH);
+  }
+else if (temp &gt;setPoint + hysteresis)
+{
+  digitalWrite(heaterControlPin, LOW);
+}</code></pre>
+<p>This example assumes that there is a user-supplied function called read Temperature.</p>
+<p>For measuring resistance, sensors that are resistive, like LDRs and thermistors, will usually simply be used as one leg of a potential divider to produce a voltage that can be read. This is discussed in the relevant sensor sections in Chap. 6.</p>
+<h3><span class="hn">13.5.3</span> High-Power Digital Outputs</h3>
+<p>Most microcontrollers will reliably provide us with only around 20 mA of source or sink current as a direct digital output. If you want to drive a higher power load, such as a relay or a high-power LED, then you need to use a transistor.</p>
+<p>Note that Arduino will handle up to 40 mA per pin with a maximum per chip of 200 mA. These figures should be derated by 25 percent for a production product,</p>
+<h4>Handling high-power outputs with bipolar transistors</h4>
+<figure class="fig"><a href="img/f007.webp" target="_blank" rel="noopener"><img src="img/f007.webp" width="722" height="616" style="width:376px" loading="lazy" alt="Figure 13.21"></a><figcaption><b>Figure 13.21</b>  </figcaption></figure>
+<p>but Atmel says that the chip can comfortably cope with the absolute maximum current ratings, as these figures are already derated.</p>
+<p>Figure 13.21 shows how to accomplish this with bipolar transistors, and Fig. 13.22 shows how to use MOSFETs.</p>
+<p>MOSFETs have a number of advantages over bipolar transistors. One is that for most applications, they do not need a gate resistor. However, MOSFETs are a capacitative load, so the inrush current when the pin changes state can be very high, albeit for a very short duration. Microcontrollers will generally cope with this, but for ultimate adherence to design rules, use a gate resistor of around 1 kΩ.</p>
+<p>Another advantage of using MOSFETs as switches is their exceptionally low drain-source on resistance and high off resistance. This makes a small MOSFET</p>
+<h4>Handling high-power outputs with MOSFETs</h4>
+<figure class="fig"><a href="img/f008.webp" target="_blank" rel="noopener"><img src="img/f008.webp" width="696" height="634" style="width:363px" loading="lazy" alt="Figure 13.22"></a><figcaption><b>Figure 13.22</b>  </figcaption></figure>
+<p>capable of controlling quite big loads. However, you should check the gate threshold voltage to make sure that it is not above the logic level. For instance, an N-channel MOSFET with a gate threshold voltage of 6 V is not going to turn on when the gate goes to just 5 V. This is more of a problem with high-power MOSFETs. When using high-power MOSFETs, look for those described as “logic-level” MOSFETs, meaning that they have a gate threshold significantly less than 5 V.</p>
+<h4>Relays and Other Inductive Loads</h4>
+<p>With the exception of some reed relays, very few relays will switch with a current less than 50 mA, and therefore you will nearly always need to use a transistor as just described. You also need to remember to use a reverse-biased diode across the relay’s coil, to prevent voltage spikes damaging the transistor during switching. Figure 13.23 shows this arrangement.</p>
+<h4>Controlling a relay or dc motor from a digital output</h4>
+<figure class="fig"><a href="img/f009.webp" target="_blank" rel="noopener"><img src="img/f009.webp" width="690" height="496" style="width:360px" loading="lazy" alt="Figure 13.23"></a><figcaption><b>Figure 13.23</b>  </figcaption></figure>
+<h4>Pulse-Width Modulation</h4>
+<p>The schematic shown in Fig. 13.23 is also suitable for controlling inductive loads like dc motors. If the digital output is driven as PWM, then this circuit can also be used to control the power going to the motor, and hence its speed (see Fig. 13.24).</p>
+<p>The waveforms on the right in Fig. 13.24 show how you can control the motor speed by adjusting the duty-cycle (proportion of time the power is on). The pseudo-code on the right shows how this is accomplished. Note that some microcontrollers also have dedicated hardware support to simplify the process of generating PWM signals.</p>
+<p>If your microcontroller has fairly robust output drivers, then there is probably little point in using the 74HC07 buffer.</p>
+<h4>Directional Motor Control</h4>
+<p>Directional control of motors can be achieved using an H-bridge, as shown in Fig. 13.25.</p>
+<p>Most useful for controlling motor currents of less than a couple of amps are IC H-bridges such as the TB6612FNG, which combine all the transistors into</p>
+<h4>Controlling a dc motor</h4>
+<figure class="fig"><a href="img/f010.webp" target="_blank" rel="noopener"><img src="img/f010.webp" width="1306" height="589" style="width:681px" loading="lazy" alt="Figure 13.24"></a><figcaption><b>Figure 13.24</b>  </figcaption></figure>
+<h4>Bidirectional motor control</h4>
+<figure class="fig"><a href="img/f011.webp" target="_blank" rel="noopener"><img src="img/f011.webp" width="690" height="574" style="width:360px" loading="lazy" alt="Figure 13.25"></a><figcaption><b>Figure 13.25</b>  </figcaption></figure>
+<p>one package. They often also have features such as thermal shutdown, to protect against overloading.</p>
+<h4>Servo Motor Control</h4>
+<p>We have already touched on controlling servo motors in our robot example project. Since the servo uses a control signal, this can be provided directly from a digital output (see Fig. 13.26).</p>
+<h4>Stepper Motor Control</h4>
+<p>A stepper motor has a number of coils that must be energized in the correct sequence to move the rotor. The arrangement shown in Fig. 13.27 can be used to accomplish this.</p>
+<h4>Controlling a servo</h4>
+<figure class="fig"><a href="img/f012.webp" target="_blank" rel="noopener"><img src="img/f012.webp" width="657" height="619" style="width:342px" loading="lazy" alt="Figure 13.26"></a><figcaption><b>Figure 13.26</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f013.webp" target="_blank" rel="noopener"><img src="img/f013.webp" width="1320" height="587" style="width:688px" loading="lazy" alt="Figure 13.27"></a><figcaption><b>Figure 13.27</b>  </figcaption></figure>
+<p>See Chap. 15 for more information about motors.</p>
+<h3><span class="hn">13.5.4</span> Sound Interfaces</h3>
+<p>Figure 13.28 shows a schematic for detecting sound. The second comparator stage is optional, and the output of the first stage could be fed directly into an analog input, allowing the sound to be sampled. Most microcontroller ADCs are not terribly fast, but even so, they should be able to sample at above 10 kHz, allowing some primitive digital signal processing.</p>
+<p>When it comes to generating sound, being digital devices, few activities come more naturally to a microcontroller than generating a squarewave. All it needs to do</p>
+<h4>Detecting sound</h4>
+<figure class="fig"><a href="img/f014.webp" target="_blank" rel="noopener"><img src="img/f014.webp" width="625" height="457" style="width:326px" loading="lazy" alt="Figure 13.28"></a><figcaption><b>Figure 13.28</b>  </figcaption></figure>
+<p>is set a pin high, wait, set it low, then wait again, and keep repeating those steps. As demonstrated earlier in the chapter, both the Arduino library and the BASIC Stamp provide commands to do this directly. If you are using a piezo speaker, this can be driven directly from a digital output. If you are using a electromagnetic loudspeaker, then this will be beyond the drive capabilities of an output pin, and you will need to amplify the signal. For a range of audio amplifier circuits, refer to Chap. 16. But given that a squarewave sounds pretty harsh, then high-quality amplification is unnecessary, and a circuit like the one shown in Fig. 13.21, where the load is a loudspeaker, will work just fine. Make sure you do the math to check that the transistor can cope with the collector current, as most loudspeakers are 8 Ω.</p>
+<p>Generating a sine wave requires a bit of thought and effort. A first idea may be to use the PWM output of one of the pins to write out the waveform. However, the PWM switching frequency for most microcontrollers is at an audio frequency, so without a lot of care, the signal will sound as bad as a squarewave. A better way is to use a DAC, which has a number of digital inputs and produces an output voltage proportional to the digital input value. Fortunately, it is very easy to make a simple DAC—all you need are resistors.</p>
+<p>Figure 13.29 shows a DAC using an R-2R resistor network. It uses resistors of a value <em>R</em> and twice <em>R</em>, so <em>R</em> might be 5 KΩ and 2<em>R</em> 10 KΩ. Each of the digital inputs will be connected to an Arduino digital output. The four digits represent the 4 bits of a digital number, so this gives us 16 different analog outputs. Higher-resolution DACs can be made by using more stages. Alternatively, DAC ICs, which can be more convenient to use, are available.</p>
+<h3><span class="hn">13.5.5</span> Serial Interfaces</h3>
+<p>There are a number of different standards for serial interfaces to microcontrollers, which use different numbers of pins and approaches to communication. In this section, we will explore some of them and look at how they can be used to connect things to a microcontroller.</p>
+<p>When communicating with a peripheral, whichever serial interface it uses, there are a number of ways that the microcontroller might interact with the device. You may simply issue commands from the microcontroller, usually in the form of a 1-byte</p>
+<h4>A simple DAC</h4>
+<figure class="fig"><a href="img/f015.webp" target="_blank" rel="noopener"><img src="img/f015.webp" width="578" height="723" style="width:301px" loading="lazy" alt="Figure 13.29"></a><figcaption><b>Figure 13.29</b>  </figcaption></figure>
+<p>code that means something like “take a temperature reading,” or in the case of serial EEPROM, “store this data here.” The device then may respond with a result or value. Another common, but far less intuitive, approach is for the device to use registers, and some of the commands concerned with fetching and setting bits in the register that then control the electronics of the device. So, for instance, setting an I<sup>2</sup>C FM receiver IC to operate in stereo rather than mono involves setting the appropriate bit in a register using a general-purpose write-register command, rather than a command specific to setting the mode to mono or stereo.</p>
+<h4>1-Wire Bus</h4>
+<p>As the name implies, the 1-Wire serial bus uses just a single connection (apart from a common ground) to communicate. This standard was developed by Dallas Semiconductors and is used in a variety of sensors and other devices such as ADCs and EEPROM. It can operate at either 5 V or 3.3 V, so always check that a device you are connecting to your microcontroller operates at the same voltage. If it doesn’t, then damage may ensue.</p>
+<p>The DS18B20 temperature sensor uses the 1-Wire interface. This sensor was introduced in Chap. 6. In this chapter, we will look at how the sensor can be used in parasitic power mode, so that only two connections are needed from the microcontroller to the device. Furthermore, up to 255 devices can be connected to the same wire.</p>
+<p>Figure 13.30 shows a DS18B20 attached to a microcontroller. 1-Wire devices act as either a master or slave. The microcontroller will be the master, and the peripheral devices, such as sensors, the slave. The slave devices contain a capacitor that is charged from the bus when no data is being transferred and used to power the slave device while the bus is being used for data. When the DS18B20 is being used this way, its GND and Vdd connections are tied together. The communication is two-way,</p>
+<h4>DS18B20 in parasitic power mode</h4>
+<figure class="fig"><a href="img/f016.webp" target="_blank" rel="noopener"><img src="img/f016.webp" width="859" height="432" style="width:448px" loading="lazy" alt="Figure 13.30"></a><figcaption><b>Figure 13.30</b>  </figcaption></figure>
+<p>so the microcontroller will use the pin as both an input and an output, changing the pin’s direction while the program is running. Every slave device has a unique 64-bit identifier that is programmed into ROM during manufacture.</p>
+<p>Communication is always initiated by the master (microcontroller), which will put the data line into output mode and send a command as a sequence of pulses. The data line is pulled up to 5 V, so pulses are from 5 V to GND. A pulse of 60 µS signifies a 0, and 15 µS indicates a 1.</p>
+<p>When the microcontroller needs to issue a command, it first sends a reset pulse of at least 480 µS, followed by the command sequence that includes the identifier of the device. The available device IDs are found by a special search protocol where the master sends a command that requests devices with a particular bit in their ID to respond. If more than one responds, then it tries another bit, and in this way, efficiently identifies all the devices.</p>
+<p>Any microcontroller that you use with 1-Wire will have a library and example code for using the bus, so there is little point in looking at the low-level protocol. The following fragments of code illustrate how the Arduino OneWire library is used with a DS18B20.</p>
+<pre class="code"><code>#include &lt;OneWire.h&gt;
+
+OneWire  ds(10);   // DS18B20 on pin 10
+byte data[12];     // buffer for data
+byte addr[8];      // 64 bit device address
+
+void setup(void)
+{
+  Serial.begin(9600);
+  if (ds.search(addr))
+  {
+    Serial.println(&quot;Slave Found&quot;);
+  }
+  else
+  {
+    Serial.println(&quot;Slave Not Found&quot;);
+  }
+}</code></pre>
+<p>The first step is to include the OneWire library and define some byte arrays to hold the data and the device ID for the DS18B20. The setup function opens a serial port, so that the temperature readings can be sent to the Arduino serial monitor, and then searches for devices on the 1-Wire bus. There should only be one, and if it is found, then a suitable message is displayed.</p>
+<pre class="code"><code>void loop(void)
+{
+  Serial.println(getReading());
+  delay(1000);
+}</code></pre>
+<p>The main loop simply calls the function getReading, sends it to the Arduino serial monitor, and then pauses for a second.</p>
+<pre class="code"><code>float getReading()
+{
+  ds.reset();
+  ds.select(addr);
+  ds.write(0x44, true);   // command: start temp conversion,
+                          // true for parasitic power mode
+  delay(750);
+
+  ds.reset();
+  ds.select(addr);
+  ds.write(0xBE);         // command: Read Scratchpad
+
+  for (inti = 0; i&lt; 9; i++)
+  {
+    data[i] = ds.read();
+  }
+  return (((data[1] &lt;&lt; 8) + data[0]) * 0.0625);
+}</code></pre>
+<p>The getReading function is where most of the work goes on. It has two commands: one to start the temperature conversion and another to read the data resulting from the conversion.</p>
+<p>Each command is preceded by a reset. Note how the slave to be communicated with is set using ds.select(). We then read the response into the byte array called data. To actually decode the temperature, we need only the first 2 bytes of the data, which are combined into a 16-bit integer and multiplied by the scaling factor (defined in the DS18B20 data sheet) as 0.0625.</p>
+<p>Next, we have this line:</p>
+<pre class="code"><code>(((data[1] &lt;&lt; 8) + data[0]) * 0.0625);</code></pre>
+<p>This first shifts the byte contained in data[1] left by 8 bits, and then adds in the lower 8 bits contained in data[0]. This results in a 16-bit integer that must be multiplied by 0.0625 to produce a temperature in degrees Celsius (see the data sheet for the DS18B20).</p>
+<p>The resulting trace in the Arduino serial monitor should look something like Fig. 13.31.</p>
+<h4>Trace from DS18B20 test program</h4>
+<figure class="fig"><a href="img/f017.webp" target="_blank" rel="noopener"><img src="img/f017.webp" width="690" height="382" style="width:360px" loading="lazy" alt="Figure 13.31"></a><figcaption><b>Figure 13.31</b>  </figcaption></figure>
+<p>We have touched on only two of the DS18B20’s commands. For a full list of commands and more information about the protocol, look at the DS18B20 data sheet (http://datasheets.maxim-ic.com/en/ds/DS18B20.pdf).</p>
+<h4>I<sup>2</sup>C (TWI)</h4>
+<p>On the face of it, the I<sup>2</sup>C, also sometimes known as the Two-Wire Interface (TWI), serves much the same purpose as 1-Wire, although it has two wires rather than one for data. Like 1-Wire, it is a bus and can support multiple devices connected to the same two wires. It also can run at either 5 V or 3.3 V. However, it is faster than 1-Wire, with top speeds of up to 400 kbits/s.</p>
+<p>The two data lines of I<sup>2</sup>C are open-drain connections that operate as both inputs and outputs at the microcontroller. They must have pullup resistors in the same way as 1-Wire, but there is no equivalent to the 1-Wire parasitic mode, so remote sensors will generally require four wires in total: two for data and two for power.</p>
+<p>Figure 13.32 shows how two microcontrollers might communicate using I<sup>2</sup>C.</p>
+<h4>I<sup>2</sup>C microcontroller-to-microcontroller communication</h4>
+<figure class="fig"><a href="img/f018.webp" target="_blank" rel="noopener"><img src="img/f018.webp" width="939" height="431" style="width:490px" loading="lazy" alt="Figure 13.32"></a><figcaption><b>Figure 13.32</b>  </figcaption></figure>
+<p>I<sup>2</sup>C devices are either masters or slaves, and there can be more than one master device per bus. In fact, devices are allowed to change roles, although this is not usually done. It is common for microcontrollers to have an I<sup>2</sup>C interface and use it to exchange data between microcontrollers.</p>
+<p>The serial clock line (SCL) is a clock, and the serial data line (SDA) carries the data. The timing of these pins is shown in Fig. 13.33. The master supplies the SCL</p>
+<h4>Timing diagram for I<sup>2</sup>C</h4>
+<figure class="fig"><a href="img/f019.webp" target="_blank" rel="noopener"><img src="img/f019.webp" width="925" height="265" style="width:482px" loading="lazy" alt="Figure 13.33"></a><figcaption><b>Figure 13.33</b>  </figcaption></figure>
+<p>clock, and when there is data to be transmitted, the sender (master or slave) takes the SDA line out of tri-state and sends data as logic highs or lows in time with the clock signal. When transmission is complete, the clock can stop and the SDA pin be taken back to tri-state.</p>
+<p>Whether using I<sup>2</sup>C or 1-Wire, from a microcontroller, the code is likely to be similar, and a library is provided to hide the low-level timing of the protocol.</p>
+<p>The following example, in Arduino C, shows I<sup>2</sup>C in action to send data from one microcontroller to another. When using I<sup>2</sup>C to interface with a sensor or other I<sup>2</sup>C slave device, the process is similar, but the messages will generally be packed into byte arrays. For this kind of application, every device will be different, and the data sheet for the device should be studied to determine the format of the messages that it expects. These examples are adapted from the examples provided with the Arduino environment. Thanks to Nicholas Zambetti for making this code public domain.</p>
+<p>We start with the code for the transmitting microcontroller.</p>
+<pre class="code"><code>#include &lt;Wire.h&gt;
+
+void setup()
+{
+Wire.begin(); // join i2c bus
+}
+
+void loop()
+{
+  Wire.beginTransmission(4);  // transmit to device #4
+  Wire.write(&quot;Hello&quot;);        // friendly greeting
+  Wire.endTransmission();     // stop transmitting
+  delay(1000);
+}</code></pre>
+<p>The transmission is very simple. We just say which device on the bus we want to send to, and then send it the data. In this case, the data is a string, but the write method can also take a single byte or a byte array as arguments for the data to be sent.</p>
+<p>Receiving the data is a little more complex.</p>
+<pre class="code"><code>#include &lt;Wire.h&gt;
+
+void setup()
+{
+  Wire.begin(4);                // join i2c bus with address #4
+  Wire.onReceive(receiveEvent); // register event
+  Serial.begin(9600);           // start serial for output
+}
+
+void loop()
+{
+}
+
+void receiveEvent(inthowMany)
+{
+  while(Wire.available())
+  {
+    char c = Wire.read();    // read a byte as a char
+    Serial.print(c);         // print the character
+  }
+  Serial.print(&#x27;\n&#x27;);        // end of line
+}</code></pre>
+<p>In this case, the receiver is a slave device and must identify itself—in this case, using the number 4 as its argument to Wire.begin. It then registers a function receiveEvent, which should be invoked whenever there is incoming data for this device. This function simply loops over each byte of data in the message, displaying it on the Arduino serial monitor.</p>
+<h4>Serial Peripheral Interface</h4>
+<p>Yet another microcontroller bus standard is the SPI bus. This one uses four data lines and is faster than the previous buses that we have looked at (up to 80 Mbits/s).</p>
+<p>Figure 13.34 shows how a number of peripherals can be connected to the bus. Note that there can only be one master device.</p>
+<h4>SPI connections</h4>
+<figure class="fig"><a href="img/f020.webp" target="_blank" rel="noopener"><img src="img/f020.webp" width="434" height="419" style="width:226px" loading="lazy" alt="Figure 13.34"></a><figcaption><b>Figure 13.34</b>  </figcaption></figure>
+<p>The slave devices are not assigned addresses. Instead, the master (usually a micro-controller) must have a dedicated Slave Select (SS) line for each of the slave devices, just selecting the one it communicates with. The other extra line is required because separate lines are used for each direction of communication. The Master Out/Slave In (MOSI) line carries the data from the master to the slave device, and the Master In/Slave Out (MISO) line does the reverse.</p>
+<p>Many different data protocols have been layered over the physical serial interface, but the basic principal is the same as for the other buses that we have looked at. The approach to take is to find the SPI library for the microcontroller that you intend to use and read the data sheet for the device you wish to communicate with.</p>
+<p>The SPI specification does not define the bit order for sending data, so make sure that your code agrees with the device in this respect.</p>
+<p>SPI is also used as a means of ICSP on some microcontrollers, such as the ATmega and ATtiny families.</p>
+<h4>Serial</h4>
+<p>Many devices use yet another type of interface called just <em>serial</em>. This is a very old standard with its roots dating back to the days of teletypes. Some computers with serial ports can still be found. In the “good old days,” people used to attach modems to them for communicating over phone lines with other computers.</p>
+<p>The normal voltages used in the signals for serial ports conform to the standard RS-232 and use voltages that swing both positive and negative with respect to GND. This is not terribly convenient when using microcontrollers. For this reason, microcontrollers use the same communication protocol, but at logic levels. This is called TTL Serial, although more and more, it is being used by devices using 3.3 V rather than 5 V. See the next section for information about level conversion.</p>
+<p>Electrically, TTL Serial uses two data pins: Tx and Rx (Transmit and Receive). It is not a bus, and the connection is point to point, so there are no problems with addressing different devices.</p>
+<p>Another remnant from early computer history is the nomenclature around the bandwidth of serial connections. A serial connection must be set to the same baud rate at both ends of the connection. The baud rate is the number of bits per second, but that does include start, stop, and potentially parity bits, so the actual transmission of data is a little slower than the baud rate. To simplify matching up the baud rates at each end of the connection, a set of standard baud rates is used: 110, 300, 600, 1200, 2400, 4800, 9600, 14400, 19200, 38400, 57600, 115200, 128000, and 256000. Of these, 1200 is probably the slowest baud rate commonly in use, and many TTL serial devices will not go as high as 115200. 9600 is a very commonly used baud rate, and devices will often default to this rate, but be configurable to other rates.</p>
+<p>As well as the baud rate, other parameters that define a serial connection are the number of bits per word, the type of parity bit, and the number of start and stop bits. Almost universally, these are defined as 8, none, and 1, respectively, which is often abbreviated to 8N1.</p>
+<p>Bits are simply sent as high or low logic levels (see Fig. 13.35). As there is no separate clock signal, timing is critical, so after the start bit, the receiver will sample at the</p>
+<h4>TTL Serial</h4>
+<figure class="fig"><a href="img/f021.webp" target="_blank" rel="noopener"><img src="img/f021.webp" width="661" height="197" style="width:344px" loading="lazy" alt="Figure 13.35"></a><figcaption><b>Figure 13.35</b>  </figcaption></figure>
+<p>appropriate rate until it has read the 8 data bits and the 1 stop bit. The least significant bit of the data is sent first.</p>
+<p>Most microcontrollers will either have dedicated hardware for TTL Serial (a UART) or manufacturer-developed software libraries for serial.</p>
+<h3><span class="hn">13.5.6</span> Level Conversion</h3>
+<p>There is a recent trend for microcontrollers and other ICs to use 3.3 V or even 1.8 V rather than 5 V. Lower-voltage devices use less current and can be more convenient to power from batteries. The same is also true of modules that the microcontrollers need to communicate with. While some 3.3 V devices can tolerate 5 V, many cannot. This means that if you are communicating with them using one of the bus and serial interfaces discussed previously, you will need to make sure that you convert voltage levels appropriately.</p>
+<h4>SPI and TTL Serial Level Conversion</h4>
+<p>Converting levels on SPI and TTL Serial is quite easy, because they have separate lines for each direction of communication. Figure 13.36 shows how resistors can be used as simple voltage dividers.</p>
+<h4>TTL Serial 5 V to 3.3 V level conversion</h4>
+<figure class="fig"><a href="img/f022.webp" target="_blank" rel="noopener"><img src="img/f022.webp" width="904" height="408" style="width:472px" loading="lazy" alt="Figure 13.36"></a><figcaption><b>Figure 13.36</b>  </figcaption></figure>
+<p>The Tx output of the 3.3 V device can be connected directly to the Rx input of the 5 V microprocessor, because it will see any input over about 2.5 V as a logical high anyway. The voltage divider is required when the 5 V Tx output of the microprocessor must be reduced to prevent damage to the 3.3 V device.</p>
+<h4>I<sup>2</sup>C and 1-Wire Level Conversion</h4>
+<p>The problem is more complex when pins change modes, from being an input and being an output, as they do with I<sup>2</sup>C and 1-Wire. In both these cases, the best solution is to use a custom level-shifting IC such as the TXS0102, which can convert two levels (ideal for I<sup>2</sup>C). Figure 13.37 shows the TXS0102 used to convert levels for I<sup>2</sup>C. Alternative ICs that perform the same role are the MAX3372, PCA9509, and PCA9306.</p>
+<h3><span class="hn">13.5.7</span> LED Display Interfaces</h3>
+<p>LED displays made up of a number of LEDs encapsulated in a single package can be a challenge to control. Such displays will normally be controlled using a</p>
+<h4>TXS0102 level converter used for I<sup>2</sup>C</h4>
+<figure class="fig"><a href="img/f023.webp" target="_blank" rel="noopener"><img src="img/f023.webp" width="902" height="396" style="width:470px" loading="lazy" alt="Figure 13.37"></a><figcaption><b>Figure 13.37</b>  </figcaption></figure>
+<p>microcontroller, however, it is not necessary to use a microcontroller to pin each individual LED. Instead, multi-LED displays are organized as common anode or common cathode, with all the LED terminals of the anode or cathode connected together and brought out through one pin. Figure 13.38 shows how a common anode seven-segment display might be wired internally.</p>
+<h4>A common cathode seven-segment LED display</h4>
+<figure class="fig"><a href="img/f024.webp" target="_blank" rel="noopener"><img src="img/f024.webp" width="811" height="522" style="width:423px" loading="lazy" alt="Figure 13.38"></a><figcaption><b>Figure 13.38</b>  </figcaption></figure>
+<p>In a common cathode display like this, the common cathode would be connected to ground, and each segment anode driven by a microcontroller pin through a separate current-limiting resistor. Do not be tempted to use one resistor on the common pin and no resistors on the noncommon connections, as the current will be limited no matter how many LEDs are lit, and so the display would get dimmer as more LEDs were illuminated.</p>
+<h4>Multiplexing LED Displays</h4>
+<p>It is quite common for multiple displays to be contained in the same case. For example, Fig. 13.39 shows a three-digit seven-segment common cathode LED display. In this kind of display, each digit of the display is like the single-digit display</p>
+<h4>A three-digit common cathode seven-segment LED display</h4>
+<figure class="fig"><a href="img/f025.webp" target="_blank" rel="noopener"><img src="img/f025.webp" width="1053" height="507" style="width:549px" loading="lazy" alt="Figure 13.39"></a><figcaption><b>Figure 13.39</b>  </figcaption></figure>
+<p>of Fig. 13.39 and has its own common cathode. But, in addition, all the A segment anodes are connected together, as is each segment.</p>
+<p>The microcontroller, or LED driver IC, using the display will activate each common cathode in turn, turn on the appropriate segments for that digit, and then move on to the next digit. This refresh happens very quickly, so that the display appears to show different numbers on each digit. This is called <em>multiplexing</em>. The same approach can be used with LED matrices, where each column is activated in turn, and then the appropriate pins are set for the rows of that column.</p>
+<p>Note the use of transistors to control the common cathodes. This is simply to handle the current of potentially eight LEDs at once, which would be too much for most microcontrollers.</p>
+<h4>Charlieplexing</h4>
+<p>When looking to minimize the number of pins used to display a matrix of LEDs, an interesting technique called Charlieplexing can be used. (The name comes from the inventor Charlie Allen at Maxim.) This technique takes advantage of the feature of modern microcontroller I/O pins that allows them to be changed from outputs to high-impedance inputs while a program is executing. Figure 13.40 shows the arrangement for controlling six LEDs with three pins.</p>
+<h4>Charlieplexing LEDs</h4>
+<figure class="fig"><a href="img/f026.webp" target="_blank" rel="noopener"><img src="img/f026.webp" width="846" height="418" style="width:441px" loading="lazy" alt="Figure 13.40"></a><figcaption><b>Figure 13.40</b>  </figcaption></figure>
+<p>Charlieplexing is a dynamic activity, so rather like multiplexing, not all the LEDs that you want to be lit are lit at the same time, but they will appear lit as the display is refreshed faster than the eye can keep up. To do this, the pins will be high, low, or high impedance input, as shown in Table 13.9.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.9</b> Charlieplexing LED Addressing</figcaption><a href="img/f027.webp" target="_blank" rel="noopener"><img src="img/f027.webp" width="558" height="352" style="width:291px" loading="lazy" alt="Table 13.9 Charlieplexing LED Addressing"></a></figure>
+<p>The number of LEDs that can be controlled per microcontroller pin is given by the following formula:</p>
+<div class="eq"><img src="img/f028.webp" width="216" height="61" style="width:104px" loading="lazy" alt="LEDs = n2 – n"></div>
+<p>So, if we use 4 pins, we can have 16 – 4, or 12, LEDs, and 10 pins would give us a massive 90 LEDs. However, there are problems with scaling Charlieplexing up. One is due to the fact that the refresh rate needs to be fast enough to fool the eye, and a large number of pins will need a lot of sequence steps to energize all the LEDs that need energizing in a refresh cycle. This will also result in the LEDs becoming dim, as their duty cycle will be low. You can compensate for this to some extent by increasing the current through the LEDs, which will cope with fairly large peak currents for a small duration. This does lead to the problem that if the microcontroller freezes for some reason, the LEDs could burn out.</p>
+<h4>Controlling the Color of RGB LEDs</h4>
+<p>RGB LEDs are actually three LEDs in one package (one red, one green, and one blue). The package will often be common anode or common cathode. By controlling the power to each of the LEDs separately, it’s possible to set the overall color of the LED module to any color at any intensity.</p>
+<p>While you could change the intensity of each color channel by controlling the current to the LED in an analog fashion, it is far better to control it with a PWM signal. The duty cycle will control the brightness of the LED in a far more linear manner than controlling the current in an analog fashion.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../13-microcontrollers/13-4-arduino/index.html"><span class="dir">← Previous</span><span class="t">13.4 Arduino</span><span class="ch">Chapter 13 · Microcontrollers</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/intro/index.html"><span class="dir">Next →</span><span class="t">Chapter 14: Programmable Logic</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

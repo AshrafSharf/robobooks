@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.5 LC Oscillators (Sinusoidal Oscillators) — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 10 · Oscillators and Timers · 10.5 LC Oscillators (Sinusoidal Oscillators)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 10 · 10.5</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../10-oscillators-and-timers/10-4-wien-bridge-and-twin-t-oscillators/index.html" title="10.4 Wien-Bridge and Twin-T Oscillators">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 10 · Oscillators and Timers</div><a href="../intro/index.html">Introduction</a><a href="../10-1-rc-relaxation-oscillators/index.html">10.1 RC Relaxation Oscillators</a><a href="../10-2-the-555-timer-ic/index.html">10.2 The 555 Timer IC</a><a href="../10-3-voltage-controlled-oscillators/index.html">10.3 Voltage-Controlled Oscillators</a><a href="../10-4-wien-bridge-and-twin-t-oscillators/index.html">10.4 Wien-Bridge and Twin-T Oscillators</a><a href="../10-5-lc-oscillators-sinusoidal-oscillators/index.html" aria-current=page>10.5 LC Oscillators (Sinusoidal Oscillators)</a><a href="../10-6-crystal-oscillators/index.html">10.6 Crystal Oscillators</a><a href="../10-7-microcontroller-oscillators/index.html">10.7 Microcontroller Oscillators</a></div></details><a class="tb-btn" data-nav="next" href="../../10-oscillators-and-timers/10-6-crystal-oscillators/index.html" title="10.6 Crystal Oscillators">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:56.4%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 10 · Oscillators and Timers</a></p>
+  <h1><span class="hn">10.5</span> LC Oscillators (Sinusoidal Oscillators)</h1>
+  <p class="sec-meta">Book pages 693–696</p>
+</div>
+<article class="prose">
+<p>When it comes to generating high-frequency sinusoidal waves, commonly used in radiofrequency applications, the most common approach is to use an <em>LC</em> oscillator. The <em>RC</em> oscillators discussed so far have difficulty handling high frequencies, mainly because it is difficult to control the phase shifts of feedback signals sent to the amplifier input and because, at high frequencies, the capacitor and resistor values often become impractical to work with. <em>LC</em> oscillators, on the other hand, can use small inductances in conjunction with capacitance to create feedback oscillators that can reach frequencies up to around 500 MHz. However, it is important to note that at low frequencies (e.g., audio range), <em>LC</em> oscillators become highly unwieldy.</p>
+<p><em>LC</em> oscillators basically consist of an amplifier that incorporates positive feedback through a frequency-selective <em>LC</em> circuit (or tank). The <em>LC</em> tank acts to eliminate from the amplifier’s input any frequencies significantly different from its natural resonant frequency. The positive feedback, along with the tank’s resonant behavior, acts to promote sustained oscillation within the overall circuit. If this is a bit confusing, envision shock exciting a parallel <em>LC</em> tank circuit. This action will set the tank circuit into sinusoidal oscillation at the <em>LC</em>’s resonant frequency—the capacitor and inductor will “toss” the charge back and forth. However, these oscillations will die out naturally due to internal resistance and loading. To sustain the oscillation, the amplifier is used. The amplifier acts to supply additional energy to the tank circuit at just the right moment to sustain oscillations. Here is a simple example to illustrate the point.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1330" height="800" style="width:693px" loading="lazy" alt="Figure 10.16"></a><figcaption><b>Figure 10.16</b>  </figcaption></figure>
+<p>Now, in practice, <em>LC</em> oscillators usually do not incorporate op amps into their designs. At very high frequencies (e.g., RF range), op amps tend to become unreliable due to slew-rate and bandwidth limitations. When frequencies above around 100 kHz are needed, it is essential to use another kind of amplifier arrangement. For high-frequency applications, what is typically used is a transistor amplifier (e.g., bipolar or FET type). The switching speeds for transistors can be incredibly high—a 2000-MHz ceiling is not uncommon for special RF transistors. However, when using a transistor amplifier within an oscillator, there may be a slight problem to contend with—one that you did not have to deal with when you used the op amp. The problem stems from the fact that transistor-like amplifiers often take their outputs at a location where the output happens to be 180° out of phase with its input (see Chap. 4). However, for the feedback to sustain oscillations, the output must be in phase with the input. In certain <em>LC</em> oscillators this must be remedied by incorporating a special phase-shifting network between the output and input of the amplifier. Let’s take a look at a few popular <em>LC</em> oscillator circuits.</p>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1330" height="1829" style="width:693px" loading="lazy" alt="Figure 10.17 · 10.18"></a><figcaption><b>Figure 10.17 · 10.18</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="793" height="200" style="width:414px" loading="lazy" alt="Figure"></a></figure>
+<h4>Clapp Oscillator</h4>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="1060" height="765" style="width:553px" loading="lazy" alt="Figure 10.19"></a><figcaption><b>Figure 10.19</b>  </figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../10-oscillators-and-timers/10-4-wien-bridge-and-twin-t-oscillators/index.html"><span class="dir">← Previous</span><span class="t">10.4 Wien-Bridge and Twin-T Oscillators</span><span class="ch">Chapter 10 · Oscillators and Timers</span></a><a class="nx" data-nav="next" href="../../10-oscillators-and-timers/10-6-crystal-oscillators/index.html"><span class="dir">Next →</span><span class="t">10.6 Crystal Oscillators</span><span class="ch">Chapter 10 · Oscillators and Timers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

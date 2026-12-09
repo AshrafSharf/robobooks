@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.5 A Few Simple Power Supplies — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 11 · Voltage Regulators and Power Supplies · 11.5 A Few Simple Power Supplies">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 11 · 11.5</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../11-voltage-regulators-and-power-supplies/11-4-rectifier-packages/index.html" title="11.4 Rectifier Packages">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 11 · Voltage Regulators and Power Supplies</div><a href="../intro/index.html">Introduction</a><a href="../11-1-voltage-regulator-ics/index.html">11.1 Voltage-Regulator ICs</a><a href="../11-2-a-quick-look-at-a-few-regulator-applications/index.html">11.2 A Quick Look at a Few Regulator Applications</a><a href="../11-3-the-transformer/index.html">11.3 The Transformer</a><a href="../11-4-rectifier-packages/index.html">11.4 Rectifier Packages</a><a href="../11-5-a-few-simple-power-supplies/index.html" aria-current=page>11.5 A Few Simple Power Supplies</a><a href="../11-6-technical-points-about-ripple-reduction/index.html">11.6 Technical Points about Ripple Reduction</a><a href="../11-7-loose-ends/index.html">11.7 Loose Ends</a><a href="../11-8-switching-regulator-supplies-switchers/index.html">11.8 Switching Regulator Supplies (Switchers)</a><a href="../11-9-switch-mode-power-supplies-smps/index.html">11.9 Switch-Mode Power Supplies (SMPS)</a><a href="../11-10-kinds-of-commercial-power-supply-packages/index.html">11.10 Kinds of Commercial Power Supply Packages</a><a href="../11-11-power-supply-construction/index.html">11.11 Power Supply Construction</a></div></details><a class="tb-btn" data-nav="next" href="../../11-voltage-regulators-and-power-supplies/11-6-technical-points-about-ripple-reduction/index.html" title="11.6 Technical Points about Ripple Reduction">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:60.4%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 11 · Voltage Regulators and Power Supplies</a></p>
+  <h1><span class="hn">11.5</span> A Few Simple Power Supplies</h1>
+  <p class="sec-meta">Book pages 704–707</p>
+</div>
+<article class="prose">
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1330" height="768" style="width:693px" loading="lazy" alt="Figure 11.9"></a><figcaption><b>Figure 11.9</b>  </figcaption></figure>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="1330" height="1813" style="width:693px" loading="lazy" alt="Figure 11.10"></a><figcaption><b>Figure 11.10</b> a  This dual- polarity linear power supply will provide any positive or negative voltage between 1.2 and </figcaption></figure>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1329" height="1619" style="width:693px" loading="lazy" alt="Figure 11.10 · 11.10"></a><figcaption><b>Figure 11.10 · 11.10</b> b Here, a 7815 positive voltage regulator and a 7915 negative voltage regulator are used to construct a c  Here’s a fixed +/-12 V made by using a center- tap 18- VAC transformer, a full- wave rectifier, and 7812 and <em>C</em><sub>5</sub> and <em>C</em><sub>6</sub> improve the regulators’ ripple rejection from 65 dB to 80 dB by preventing ripple voltage from being amplified  at the output of the regulator. <em>C</em><sub>7</sub> and <em>C</em><sub>8</sub> electrolytic capacitors stiffen the output voltage and reduce output impedance. <em>C</em><sub>9</sub> and <em>C</em><sub>10</sub> are small bypass capacitors to filter any high-frequency noise present at the output. All bypass capacitors should  have low impedance (e.g., polyester, polypropylene, polystyrene, or Mylar film capacitors are okay). A 48-VAC CT (24-0-24)  transformer is about the practical upper limit of commonly available models. This limit is set by the maximum input   voltage of the regulators, and also by the bulk filter capacitors that are rated at 35 VDC.</figcaption></figure>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="758" height="414" style="width:395px" loading="lazy" alt="Figure 11.11"></a><figcaption><b>Figure 11.11</b>  This figure shows a simple way to add an external dc power supply input to a battery-powered  device. With no external power (external dc  adapter plug not connected), the shorting jack  acts to switch power to the battery. However,  when external dc power is applied via a dc  adapter plug, the shorting jack switches power  from the battery to the dc adapter connects.</figcaption></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../11-voltage-regulators-and-power-supplies/11-4-rectifier-packages/index.html"><span class="dir">← Previous</span><span class="t">11.4 Rectifier Packages</span><span class="ch">Chapter 11 · Voltage Regulators and Power Supplies</span></a><a class="nx" data-nav="next" href="../../11-voltage-regulators-and-power-supplies/11-6-technical-points-about-ripple-reduction/index.html"><span class="dir">Next →</span><span class="t">11.6 Technical Points about Ripple Reduction</span><span class="ch">Chapter 11 · Voltage Regulators and Power Supplies</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

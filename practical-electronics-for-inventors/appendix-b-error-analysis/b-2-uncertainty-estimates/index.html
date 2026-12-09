@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B.2 Uncertainty Estimates — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Appendix B · Error Analysis · B.2 Uncertainty Estimates">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Appendix B · B.2</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../appendix-b-error-analysis/b-1-absolute-error-relative-error-and-percent-error/index.html" title="B.1 Absolute Error, Relative Error, and Percent Error">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Appendix B · Error Analysis</div><a href="../intro/index.html">Introduction</a><a href="../b-1-absolute-error-relative-error-and-percent-error/index.html">B.1 Absolute Error, Relative Error, and Percent Error</a><a href="../b-2-uncertainty-estimates/index.html" aria-current=page>B.2 Uncertainty Estimates</a></div></details><a class="tb-btn" data-nav="next" href="../../appendix-c-useful-facts-and-formulas/c-1-greek-alphabet/index.html" title="C.1 Greek Alphabet">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:95.5%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Appendix B · Error Analysis</a></p>
+  <h1><span class="hn">B.2</span> Uncertainty Estimates</h1>
+  <p class="sec-meta">Book pages 980–982</p>
+</div>
+<article class="prose">
+<p>When dealing with equations with many independent variables, like the following RC charge response equation</p>
+<div class="eq"><img src="img/f001.webp" width="189" height="101" style="width:91px" loading="lazy" alt="V − = C / t RC I R e"></div>
+<p>the uncertainty or error in the final result (e.g., current) will depend on the individual uncertainties (e.g., uncertainties in resistance, capacitance, voltage, and time). The propagation of errors can be explained by first analyzing simple arithmetic cases:</p>
+<p>1. If the desired result is the <em>sum</em> or <em>difference</em> of two measurements, the absolute</p>
+<p>uncertainties add:</p>
+<p>Let ∆<em>x</em> and ∆<em>y</em> be the errors in <em>x</em> and <em>y</em>, respectively. For the <em>sum</em>, we have:</p>
+<div class="eq"><img src="img/f002.webp" width="282" height="62" style="width:135px" loading="lazy" alt="z = x + ∆x + y + ∆y"></div>
+<p>and a relative error of</p>
+<div class="eq"><img src="img/f003.webp" width="263" height="63" style="width:126px" loading="lazy" alt="(∆x + ∆y)/(x + y)"></div>
+<p>Since the signs of ∆<em>x</em> and ∆<em>y</em> can be opposite, adding the absolute values gives a pes-</p>
+<p>simistic estimate of the uncertainty. If errors have a Gaussian distribution and are</p>
+<p>independent, they combine in quadrature (square root of the sum of the squares):</p>
+<div class="eq"><img src="img/f004.webp" width="256" height="69" style="width:122px" loading="lazy" alt="∆ + ∆ ∆= 2 2 z x y"></div>
+<p>For the <em>difference</em> of two measurements, we obtain a relative error of:</p>
+<div class="eq"><img src="img/f005.webp" width="263" height="62" style="width:126px" loading="lazy" alt="(∆x + ∆y)/(x − y)"></div>
+<p>which becomes very large if <em>x</em> is nearly equal to <em>y</em>. This is an important point to</p>
+<p>note; you must avoid designing experiments where two large quantities are mea-</p>
+<p>sured and their difference obtained.</p>
+<p>2. If the desired result involves <em>multiplying</em> or <em>dividing</em> measured quantities, then the</p>
+<p>relative uncertainty of the result is the sum of the relative errors in each of the mea-</p>
+<p>sured quantities. The most pessimistic case corresponds to adding the absolute</p>
+<p>value of each term, since the ∆<em>x</em><sub><em>i</em></sub> and ∆<em>x</em><sub><em>i</em></sub> can be of either sign:</p>
+<div class="eq"><img src="img/f006.webp" width="414" height="115" style="width:198px" loading="lazy" alt="∑ ∑ ∆ ∆ y x + = × i i ∆ z z x y i i i i"></div>
+<p>Again, if the measurement errors are independent and have a Gaussian distribu-</p>
+<p>tion, the relative errors will add in quadrature:</p>
+<div class="eq"><img src="img/f007.webp" width="525" height="140" style="width:252px" loading="lazy" alt="2 2 ∑ ∑ ∆ ∆ y x + = × i i ∆ z z x y i i i i"></div>
+<p>3. If the desired result is a <em>power</em> of the measured quantity, the relative error in the</p>
+<p>result is the relative error in the measured quantity multiplied by the power. For</p>
+<p>example, the uncertainty in</p>
+<div class="eq"><img src="img/f008.webp" width="223" height="228" style="width:107px" loading="lazy" alt="z = xn ∆ x = × ∆ z z n x"></div>
+<p>is:</p>
+<p>4. For anything more complex, the following equation gives the general method for</p>
+<p>finding uncertainty in measurements. For example, if <em>R</em> = <em>f</em>(<em>x, y, z</em>) is the functional</p>
+<p>relationship between three measurements <em>x, y, z,</em> then</p>
+<div class="eq"><img src="img/f009.webp" width="404" height="108" style="width:193px" loading="lazy" alt="= ∂ + ∂ + ∂ f f f dR x dx y dy z dz ∂ ∂ ∂"></div>
+<p>gives the uncertainty in <em>R</em> when the uncertainties <em>dx, dy,</em> and <em>dz</em> are known.</p>
+<p>Usually, you don’t have to go to this extreme—you can usually get by with the rules for adding, subtracting, multiplying, dividing, and rising to the power. To make life easy on you, a cheat sheet is provided here.</p>
+<div class="eq"><img src="img/f010.webp" width="1260" height="737" style="width:605px" loading="lazy" alt="FORMULAS TO CALCULATE UNCORRELATED ERRORS If A = A ± a, B = B ± b, and C = C ± c, where A, B, C are the measured values of the quantities A, B, C, and a, b, c are the respective errors, then the calcu"></div>
+<p><em><strong>Example 1:</strong></em> The voltages across two series resistors are measured using two different voltmeters. One digital meter reads 6.24 V ± 0.01 V across the first resistor; a less precise analog meter measures 14.3 V ± 0.2 V. What is the total voltage across the pair, including uncertainty in the result?</p>
+<p><em><strong>Answer:</strong></em> We simply add voltages and use Eq. 1 to determine the resultant uncertainty:</p>
+<div class="eq"><img src="img/f011.webp" width="932" height="67" style="width:447px" loading="lazy" alt="+ ± + = ± + = 2 2 6.24 V 14.3 V (0.01 V) (0.2 V) 20.5 V 0.2 V V V 1 2"></div>
+<p><em><strong>Example 2:</strong></em> The current through a 180-Ω, 5 percent resistor is 1.256 A ± 0.005 A. Determine the voltage across the resistor with uncertainty included.</p>
+<p><em><strong>Answer:</strong></em> First convert the tolerance to absolute error (or uncertainty):</p>
+<div class="eq"><img src="img/f012.webp" width="604" height="101" style="width:290px" loading="lazy" alt="Tolerance 5% = Ω= ± Ω ∆ = 100% (180 ) 9 R R 100%"></div>
+<p>Since the equation for voltage is Ohm’s law, <em>V</em> = <em>I </em>×<em> R</em>, we use Eq. 4:</p>
+<div class="eq"><img src="img/f013.webp" width="1241" height="129" style="width:595px" loading="lazy" alt="2 2 Ω 0 005 . A 9 Ω± = × = × × Ω + = ± 1 256 . A 180 ( . 1 256 A 180 ) 226 11 V V I R Ω 1 .256 A 180"></div>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../appendix-b-error-analysis/b-1-absolute-error-relative-error-and-percent-error/index.html"><span class="dir">← Previous</span><span class="t">B.1 Absolute Error, Relative Error, and Percent Error</span><span class="ch">Appendix B · Error Analysis</span></a><a class="nx" data-nav="next" href="../../appendix-c-useful-facts-and-formulas/c-1-greek-alphabet/index.html"><span class="dir">Next →</span><span class="t">C.1 Greek Alphabet</span><span class="ch">Appendix C · Useful Facts and Formulas</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.5 Photodiodes — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 5 · Optoelectronics · 5.5 Photodiodes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 5 · 5.5</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../05-optoelectronics/5-4-photoresistors/index.html" title="5.4 Photoresistors">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 5 · Optoelectronics</div><a href="../intro/index.html">Introduction</a><a href="../5-1-a-little-lecture-on-photons/index.html">5.1 A Little Lecture on Photons</a><a href="../5-2-lamps/index.html">5.2 Lamps</a><a href="../5-3-light-emitting-diodes/index.html">5.3 Light-Emitting Diodes</a><a href="../5-4-photoresistors/index.html">5.4 Photoresistors</a><a href="../5-5-photodiodes/index.html" aria-current=page>5.5 Photodiodes</a><a href="../5-6-solar-cells/index.html">5.6 Solar Cells</a><a href="../5-7-phototransistors/index.html">5.7 Phototransistors</a><a href="../5-8-photothyristors/index.html">5.8 Photothyristors</a><a href="../5-9-optoisolators/index.html">5.9 Optoisolators</a><a href="../5-10-optical-fiber/index.html">5.10 Optical Fiber</a></div></details><a class="tb-btn" data-nav="next" href="../../05-optoelectronics/5-6-solar-cells/index.html" title="5.6 Solar Cells">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:30.2%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 5 · Optoelectronics</a></p>
+  <h1><span class="hn">5.5</span> Photodiodes</h1>
+  <p class="sec-meta">Book pages 514–516</p>
+</div>
+<article class="prose">
+<p>Photodiodes are two-lead devices that convert light energy (photon energy) directly into electric current. If the anode and cathode leads of a photodiode are joined together by a wire and then the photodiode is placed in the dark, no current will flow through the wire. However, when the photodiode is illuminated, it suddenly becomes a small current source that pumps conventional current from the anode through the wire and into the cathode. Figure 5.16 depicts the symbol for a photo diode.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="379" height="136" style="width:197px" loading="lazy" alt="Figure 5.16"></a><figcaption><b>Figure 5.16</b>  </figcaption></figure>
+<p>Photodiodes are used most commonly to detect fast pulses of near-infrared light used in wireless communications. They are often found in light-meter circuits (e.g., camera light meters, intrusion alarms, etc.) because they have very linear light/current responses.</p>
+<h3><span class="hn">5.5.1</span> How a Photodiode Works</h3>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="796" height="591" style="width:415px" loading="lazy" alt="Figure 5.17"></a><figcaption><b>Figure 5.17</b>  </figcaption></figure>
+<p>A photodiode is built by sandwiching a very thin <em>n</em>- type semiconductor together with a thicker <em>p</em>- type semiconductor. (The <em>n</em> side has an abundance of electrons; the <em>p</em> side has an abundance of holes.) The <em>n</em> side of the combination is considered the cathode, while the <em>p</em> side is considered the anode. Now, if you shine light on this de vice, a number of photons will pass through the <em>n</em>- semiconductor and into the <em>p</em>- semiconductor. Some of the photons that make it into the <em>p</em> side will then collide with bound electrons within the <em>p</em>- semiconductor, ejecting them and creating holes in the process. If these collisions are close enough to the <em>pn</em> interface, the ejected electrons will then cross the junction. What you get in the end is extra electrons on the <em>n</em> side and extra holes on the <em>p</em> side. This segregation of positive and negative charges leads to a potential difference being formed across the <em>p-n</em> junction. Now if you connect a wire from the cathode (<em>n</em> side) to the anode (<em>p</em> side), electrons will flow through the wire, from the electron-abundant cathode end to the hole-abundant anode end (or if you like, a conventional positive current will flow from the anode to cathode). A commercial photodiode typically places the <em>p-n</em> semiconductor in a plastic or metal case that contains a window. The window may contain a magnifying lens and a filter.</p>
+<h3><span class="hn">5.5.2</span> Basic Operations</h3>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1330" height="709" style="width:693px" loading="lazy" alt="Figure 5.18"></a><figcaption><b>Figure 5.18</b>  </figcaption></figure>
+<h3><span class="hn">5.5.3</span> Kinds of Photodiodes</h3>
+<p>Photodiodes come in all shapes and sizes. Some come with built-in lenses, some come with optical filters, some are designed for high-speed responses, some have large surface areas for high sensitivity, and some have small surface areas. When the surface area of a photodiode increases, the response time tends to slow down. Table 5.2 presents a sample portion of a specifications table for a photodiode.</p>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="839" height="299" style="width:438px" loading="lazy" alt="Figure 5.19"></a><figcaption><b>Figure 5.19</b>  </figcaption></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 5.2</b> Part of a Specifications Table for a Photodiode</figcaption><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="1252" height="216" style="width:653px" loading="lazy" alt="Table 5.2 Part of a Specifications Table for a Photodiode"></a></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../05-optoelectronics/5-4-photoresistors/index.html"><span class="dir">← Previous</span><span class="t">5.4 Photoresistors</span><span class="ch">Chapter 5 · Optoelectronics</span></a><a class="nx" data-nav="next" href="../../05-optoelectronics/5-6-solar-cells/index.html"><span class="dir">Next →</span><span class="t">5.6 Solar Cells</span><span class="ch">Chapter 5 · Optoelectronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

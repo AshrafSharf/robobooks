@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.6 Integrated Circuits — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 4 · Semiconductors · 4.6 Integrated Circuits">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 4 · 4.6</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../04-semiconductors/4-5-transient-voltage-suppressors/index.html" title="4.5 Transient Voltage Suppressors">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 4 · Semiconductors</div><a href="../4-1-semiconductor-technology/index.html">4.1 Semiconductor Technology</a><a href="../4-2-diodes/index.html">4.2 Diodes</a><a href="../4-3-transistors/index.html">4.3 Transistors</a><a href="../4-4-thyristors/index.html">4.4 Thyristors</a><a href="../4-5-transient-voltage-suppressors/index.html">4.5 Transient Voltage Suppressors</a><a href="../4-6-integrated-circuits/index.html" aria-current=page>4.6 Integrated Circuits</a></div></details><a class="tb-btn" data-nav="next" href="../../05-optoelectronics/intro/index.html" title="Chapter 5: Optoelectronics">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:27.2%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 4 · Semiconductors</a></p>
+  <h1><span class="hn">4.6</span> Integrated Circuits</h1>
+  <p class="sec-meta">Book pages 491–494</p>
+</div>
+<article class="prose">
+<p>An integrated circuit (IC) is a miniaturized circuit that contains a number of resistors, capacitors, diodes, and transistors stuffed together on a single chip of silicon no bigger than your fingernail. The number of resistors, capacitors, diodes, and transistors within an IC may vary from just a few to millions.</p>
+<p>The trick to cramming everything into such a small package is to make all the components out of tiny <em>n</em>-type and <em>p</em>-type silicon structures that are embedded into the silicon chip during the production phase. To connect the little transistors, resistors, capacitors, and diodes together, aluminum plating is applied along the surface of the chip. Figure 4.137 shows a magnified cross-sectional view of an IC showing how the various components are embedded and linked together.</p>
+<div class="eq"><img src="img/f002.webp" width="774" height="55" style="width:371px" loading="lazy" alt="ICs come in analog, digital, or analog/digital form:"></div>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1086" height="459" style="width:566px" loading="lazy" alt="Figure 4.137"></a><figcaption><b>Figure 4.137</b> The structure of an IC </figcaption></figure>
+<p>• Analog (or linear) ICs produce, amplify, or respond to varying voltages. Some</p>
+<p>common analog ICs include voltage regulators, operational amplifiers, compara-</p>
+<p>tors, timers, and oscillators. • Digital (or logic) ICs respond to or produce signals having only high and low volt-</p>
+<p>age states. Common digital ICs include logic gates (such as AND, OR, or NOR),</p>
+<p>microcontrollers, memories, binary counters, shift registers, multiplexers, encoders,</p>
+<p>and decoders. • Analog/digital ICs share properties common with both analog and digital ICs.</p>
+<p>Analog/digital ICs may take a number of different forms. For example, the IC</p>
+<p>may be designed primarily as an analog timer but may contain a digital counter.</p>
+<p>Alternatively, the IC may be designed to read in digital information and then use</p>
+<p>this information to produce a linear output that can be used to drive, say, a stepper</p>
+<p>motor or LED display.</p>
+<p>ICs are so pervasive that you are likely to use them in any project that you will undertake. You will find them used in many of the chapters that follow.</p>
+<h3><span class="hn">4.6.1</span> IC Packages</h3>
+<p>ICs come in many and various packages (see Fig. 4.138). The determining factors for the package type are the number of pins and the power dissipation. For example, a high-power voltage regulator IC may have three pins and look just like a high-power transistor.</p>
+<p>However, the majority of ICs have many more pins and are arranged in a dual in-line (DIL) package (see Fig. 4.138) of 8, 14, 16, 20, 24, or 40 pins. There are also surface-mount versions of the DIL packages, as well as packages arranged as a square with pins on all sides. Some of the surface-mount packages have extremely small spacing between pins—sometimes as small as 0.5 mm, which is two pins every millimeter and not really intended for hand soldering.</p>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1057" height="615" style="width:551px" loading="lazy" alt="Figure 4.138"></a><figcaption><b>Figure 4.138</b> IC packages </figcaption></figure>
+<p>Some of the most common packages are listed in Table 4.11.</p>
+<div class="eq"><img src="img/f004.webp" width="1141" height="55" style="width:547px" loading="lazy" alt="You will often find that the same ICs are available in multiple packages, mak-"></div>
+<p>ing it possible to prototype in something easy to solder like DIL or SO, and then switch to a smaller package for the final product.</p>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 4.11</b> </figcaption><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="1277" height="352" style="width:666px" loading="lazy" alt="Table 4.11"></a></figure>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../04-semiconductors/4-5-transient-voltage-suppressors/index.html"><span class="dir">← Previous</span><span class="t">4.5 Transient Voltage Suppressors</span><span class="ch">Chapter 4 · Semiconductors</span></a><a class="nx" data-nav="next" href="../../05-optoelectronics/intro/index.html"><span class="dir">Next →</span><span class="t">Chapter 5: Optoelectronics</span><span class="ch">Chapter 5 · Optoelectronics</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

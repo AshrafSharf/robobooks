@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programmable Logic — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · Programmable Logic">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · Programmable Logic</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../13-microcontrollers/13-5-interfacing-with-microcontrollers/index.html" title="13.5 Interfacing with Microcontrollers">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html" aria-current=page>Introduction</a><a href="../14-1-programmable-logic/index.html">14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html">14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html">14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html">14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html">14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html">14.9 Modular Design</a><a href="../14-10-simulation/index.html">14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-1-programmable-logic/index.html" title="14.1 Programmable Logic">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:72.8%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1>Programmable Logic</h1>
+  <p class="sec-meta">Book page 897</p>
+</div>
+<article class="prose">
+<p>Designs that use the combinational and sequential logic described in Chap. 12 can be built using lots of separate ICs. Maybe you have a design that requires a 10-stage counter divider and binary-to-decimal decoder plus a NAND gate or two. While you can still buy the chips to make such a circuit, this would never be done for a commercial product. The chip count for the logic part of all but the most complex designs is rapidly heading toward one. This one chip might be a microcontroller as described in Chap. 13, but this essentially moves the design problem from hardware design to software programming. Programming is a discipline with different roots to electronics and is fraught with problems of maintaining code and managing complexity. Software solutions can also be slow, as the software effectively has to ape what the equivalent logic circuit would be doing.</p>
+<p>When using a microcontroller, you write code to be run on the device as the device is in use. An alternative approach (programmable logic) is to use a field-programmable gate array (FPGA) or for smaller projects a complex programmable logic device (CPLD).</p>
+<p>Using an FPGA or CPLD involves creating a combinational or sequential logic design, either by actually drawing out the gates, counter, shift registers, etc., into a CAD system, or describing the logic design using a hardware definition language (HDL). This description of the logic, either pictorial or textual, is then used to configure general-purpose logic cells in the chip to the hardware that you want. It’s like creating your own custom chip containing just the logic that you need.</p>
+<p>Programmable logic has a reputation for being difficult and inaccessible to the nonprofessional. While the technology of reconfigurable hardware takes some getting used to, the manufacturers of programmable logic devices have become less proprietary in their approach in recent years and even offer free to use design software for the inventor. In this chapter, you will learn how to get started with programmable logic, in particular using the Xilinx software tool ISE Studio and the Verilog hardware description language.</p>
+<p>Since the best way to learn is to actually try things out, this chapter will use the Elbert 2 FPGA development board from Numato Labs (http://numato.com/elbertv2-spartan-3a-fpga-development-board.html).</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../13-microcontrollers/13-5-interfacing-with-microcontrollers/index.html"><span class="dir">← Previous</span><span class="t">13.5 Interfacing with Microcontrollers</span><span class="ch">Chapter 13 · Microcontrollers</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-1-programmable-logic/index.html"><span class="dir">Next →</span><span class="t">14.1 Programmable Logic</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

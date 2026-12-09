@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14.2 FPGAs — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 14 · Programmable Logic · 14.2 FPGAs">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 14 · 14.2</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../14-programmable-logic/14-1-programmable-logic/index.html" title="14.1 Programmable Logic">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 14 · Programmable Logic</div><a href="../intro/index.html">Introduction</a><a href="../14-1-programmable-logic/index.html">14.1 Programmable Logic</a><a href="../14-2-fpgas/index.html" aria-current=page>14.2 FPGAs</a><a href="../14-3-ise-and-the-elbert-v2/index.html">14.3 ISE and the Elbert V2</a><a href="../14-4-the-elbert-2-board/index.html">14.4 The Elbert 2 Board</a><a href="../14-5-downloads/index.html">14.5 Downloads</a><a href="../14-6-drawing-your-fpga-logic-design/index.html">14.6 Drawing Your FPGA Logic Design</a><a href="../14-7-verilog/index.html">14.7 Verilog</a><a href="../14-8-describing-your-fpga-design-in-verilog/index.html">14.8 Describing Your FPGA Design in Verilog</a><a href="../14-9-modular-design/index.html">14.9 Modular Design</a><a href="../14-10-simulation/index.html">14.10 Simulation</a><a href="../14-11-vhdl/index.html">14.11 VHDL</a></div></details><a class="tb-btn" data-nav="next" href="../../14-programmable-logic/14-3-ise-and-the-elbert-v2/index.html" title="14.3 ISE and the Elbert V2">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:73.8%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 14 · Programmable Logic</a></p>
+  <h1><span class="hn">14.2</span> FPGAs</h1>
+  <p class="sec-meta">Book pages 899–900</p>
+</div>
+<article class="prose">
+<p>The main difference between FPGAs and CPLDs is that FPGAs do not use logic cells in a sum of products arrangement, but rather the cells use a lookup table (LUT). The lookup table will have a number of inputs say six inputs and a single output. You can think of this as a 64 × 1 bit ROM, with the inputs being the address lines of the ROM and the output being the bit stored at that address. The contents of these LUTs, combined with other routing information, are what give the FPGA its logic.</p>
+<p>LUTs are often not exactly arranged as a single six-input unit, but may comprise two five-input units, the sixth input being a select input that selects between the two LUTs. This allows extra flexibility when it comes to how the design software connects everything together.</p>
+<p>The LUT will often be combined with extra components like a flip-flop to make an individual logic block.</p>
+<p>Figure 14.3 shows a logical view of how this is all arranged.</p>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="923" height="698" style="width:481px" loading="lazy" alt="Figure 14.3"></a><figcaption><b>Figure 14.3</b> The logical structure of an FPGA. </figcaption></figure>
+<p>General-purpose IO (GPIO) pins on the FPGA chip are connected to special-purpose IO (input/output) blocks that provide buffered microcontroller-like inputs and outputs that can typically source or sink a few tens of milliamps.</p>
+<p>The vast bulk of the functional units in the FPGA will be logic blocks and a typical modern FPGA may have from 200,000 to several million of these blocks. There may also be a fixed RAM block for use when the FPGA is to be configured as a processor. Taking this to its extreme you find high-end SoC (systems on a chip) FPGAs that include fixed high-performance processor cores and memory on a chip that also includes configurable logic cells. FPGAs are also often used to prototype an ASIC for very large production runs.</p>
+<p>Routing between such vast numbers of logic blocks is pretty tricky, but fortunately for us, we don’t have to do it, that’s what the design software is for.</p>
+<p>The information in the LUTs and the routing matrix (that defines the interconnections) is volatile. When you lose power, all that information disappears and the FPGA reverts to its original state. To configure the FPGA the configuration is usually stored outside of the FPGA in EEPROM. The FPGA will generally have a fixed hardware loading interface built in to it that will pull in the configuration as the FPGA starts up. This typically takes less than 200 ms.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../14-programmable-logic/14-1-programmable-logic/index.html"><span class="dir">← Previous</span><span class="t">14.1 Programmable Logic</span><span class="ch">Chapter 14 · Programmable Logic</span></a><a class="nx" data-nav="next" href="../../14-programmable-logic/14-3-ise-and-the-elbert-v2/index.html"><span class="dir">Next →</span><span class="t">14.3 ISE and the Elbert V2</span><span class="ch">Chapter 14 · Programmable Logic</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>

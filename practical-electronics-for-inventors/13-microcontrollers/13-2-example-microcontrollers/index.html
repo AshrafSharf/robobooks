@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13.2 Example Microcontrollers — Practical Electronics for Inventors</title>
+<meta name="description" content="Practical Electronics for Inventors · Chapter 13 · Microcontrollers · 13.2 Example Microcontrollers">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<link rel="stylesheet" href="../../../assets/book.css">
+<link rel="stylesheet" href="../../../assets/arduino.css">
+<link rel="stylesheet" href="../../../assets/scherz.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="crumb"><span class="c1"><a href="../../../index.html">Library</a> · <a href="../../index.html">Practical Electronics for Inventors</a></span><span class="c2">Chapter 13 · 13.2</span></div>
+  <a class="tb-btn" data-nav="prev" href="../../13-microcontrollers/13-1-basic-structure-of-a-microcontroller/index.html" title="13.1 Basic Structure of a Microcontroller">←</a><details class="drawer"><summary class="tb-btn" title="Sections in this chapter">☰</summary><div class="drawer-panel"><div class="dh">Chapter 13 · Microcontrollers</div><a href="../intro/index.html">Introduction</a><a href="../13-1-basic-structure-of-a-microcontroller/index.html">13.1 Basic Structure of a Microcontroller</a><a href="../13-2-example-microcontrollers/index.html" aria-current=page>13.2 Example Microcontrollers</a><a href="../13-3-evaluation-development-boards/index.html">13.3 Evaluation/Development Boards</a><a href="../13-4-arduino/index.html">13.4 Arduino</a><a href="../13-5-interfacing-with-microcontrollers/index.html">13.5 Interfacing with Microcontrollers</a></div></details><a class="tb-btn" data-nav="next" href="../../13-microcontrollers/13-3-evaluation-development-boards/index.html" title="13.3 Evaluation/Development Boards">→</a><button class="tb-btn" data-theme-toggle title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+</div><div class="progress"><span style="width:70.8%"></span></div></header>
+<main class="wrap">
+<div class="sec-head">
+  <p class="eyebrow"><a href="../index.html">Chapter 13 · Microcontrollers</a></p>
+  <h1><span class="hn">13.2</span> Example Microcontrollers</h1>
+  <p class="sec-meta">Book pages 844–863</p>
+</div>
+<article class="prose">
+<p>There are many different families of microcontrollers. Two of the most popular are made by the manufacturers Atmel and Microchip. In this section, we will take a close look at microcontrollers from these two manufacturers.</p>
+<h3><span class="hn">13.2.1</span> The ATtiny85 Microcontroller</h3>
+<p>The Atmel ATtiny85 microcontroller is an 8-pin IC available in both surface-mount and through-hole DIL packages. The device is designed to operate with a minimum of external components. Figure 13.2 shows what is inside one of these little packages.</p>
+<h4>ATtiny block diagram</h4>
+<figure class="fig"><a href="img/f001.webp" target="_blank" rel="noopener"><img src="img/f001.webp" width="1025" height="1294" style="width:534px" loading="lazy" alt="Figure 13.2"></a><figcaption><b>Figure 13.2</b>  </figcaption></figure>
+<p>The ATtiny 85 has three different types of memory:</p>
+<ul><li>8 kB of flash memory in which the program instructions are stored.</li><li>256 bytes of SRAM, which is used to contain data during execution of instructions.</li><li>512 bytes of EEPROM that is used to store nonvolatile data that needs to be</li></ul>
+<p>retained after a loss of power.</p>
+<p>The watchdog timer allows the microcontroller to be put into a sleep mode, in which it consumes negligible power. The watchdog timer will wake up the microcontroller after a certain amount of time has passed.</p>
+<p>The device can either use the inaccurate internal oscillator or two of the pins that would otherwise be used for inputs or outputs can be sacrificed to use an external crystal oscillator.</p>
+<p>Two timers can be used to generate internal interrupts; that is, to trigger some code to be executed periodically. External interrupts that are triggered by a change in the level at a pin are also possible.</p>
+<p>All of the I/O pins can also be used with the internal ADC.</p>
+<p>The ATtiny also has a Universal Serial Interface, which can communicate with a number of different types of serial buses including USB, Inter-Integrated Circuit (I<sup>2</sup>C), and serial. There is more about these serial protocols in Sec. 13.5.</p>
+<h4>Minimizing External Components</h4>
+<p>Figure 13.3 illustrates just how few components you need to make something with an ATtiny. The potentiometer is connected to a pin that will be used as an analog input, which could, for example, be used to control the rate at which the LED flashes.</p>
+<h4>ATtiny85 LED flasher</h4>
+<figure class="fig"><a href="img/f002.webp" target="_blank" rel="noopener"><img src="img/f002.webp" width="681" height="337" style="width:355px" loading="lazy" alt="Figure 13.3"></a><figcaption><b>Figure 13.3</b>  </figcaption></figure>
+<p>The resistor R1 could be replaced by a direct connection from the RESET pin to VCC, but by using a resistor here, it becomes possible to have the RESET pin low force a reset—something that is necessary during programming.</p>
+<p>The chip will operate from a supply voltage of between 2.7 V and 5.5 V at a clock frequency of 10 MHz or below, making it suitable for running from a 3 V lithium cell or a pair of AA batteries. The clock frequency can be set during programming, and it can also be changed from program code while the ATtiny is actually running. The main reason for controlling the clock frequency is to reduce the power consumption. At 1 MHz, the power can be reduced to just 300 µA and in power-down mode, waiting for an interrupt from the watchdog timer, power consumption is just 0.1 µA.</p>
+<p>You may be wondering why we used a microcontroller to create something that we could have made with a 555 timer. Well, why not? The microcontroller is more expensive than a 555 timer, but only around a dollar, and also we can use slightly fewer components with a microcontroller. We also have a great deal more flexibility. Using this same hardware, we could do clever tricks such as turning the LED completely off if the potentiometer is at its most counterclockwise position. And there are three other unused I/O pins that we could do something with.</p>
+<p>The catch is that to use a microcontroller, you need to program. But, if you are serious about developing something that will eventually become a product, chances are it will have a microcontroller in it.</p>
+<h4>Programming the ATtiny with AVR Studio</h4>
+<p>Atmel, the makers of the ATtiny, supply an integrated development environment (IDE) called AVR Studio (see Fig. 13.4) that takes away some of the pain of microprocessor programming.</p>
+<h4>AVR Studio with a Blink program</h4>
+<figure class="fig"><a href="img/f003.webp" target="_blank" rel="noopener"><img src="img/f003.webp" width="1057" height="1000" style="width:551px" loading="lazy" alt="Figure 13.4"></a><figcaption><b>Figure 13.4</b>  </figcaption></figure>
+<p>The ATtiny is usually programmed in C, which offers a good compromise between performance and readability. We define <em>readability</em> as the property of a program that allows it to be understood by someone other than the person who wrote it.</p>
+<p>The standard AVR Studio way of doing things is powerful and flexible, but the C that you need to write is at a fairly low level, and not nearly as accessible as the BASIC Stamp language.</p>
+<h4>Programming the ATtiny with Arduino</h4>
+<p>Many people use the Arduino library to simplify the writing of code. This library includes all sorts of utility functions, rather like the commands found in the BASIC Stamp language. The Arduino library was developed from a project called Wiring, which is a useful library for AVR microcontrollers. It is used mostly with the Arduino development boards (see Sec. 13.4). However, the Arduino IDE (different from AVR Studio) can also be used to write the programs for most processors in the AVR 8-bit range, including the ATtiny85.</p>
+<p>Figure 13.5 shows the program that would control the hardware of Fig. 13.4 within the Arduino IDE.</p>
+<h4>The Arduino IDE used with ATtiny</h4>
+<figure class="fig"><a href="img/f004.webp" target="_blank" rel="noopener"><img src="img/f004.webp" width="690" height="776" style="width:360px" loading="lazy" alt="Figure 13.5"></a><figcaption><b>Figure 13.5</b>  </figcaption></figure>
+<p>The Arduino IDE is open source and runs on Mac, Linux, and Windows systems. You need to install some extra configuration and library files to make the Arduino IDE work with the ATtiny microcontrollers. These instructions were developed at MIT. and details for installing and downloading can be found at http://hlt.media .mit.edu/?p=1695.</p>
+<p>The advantages of using an ATtiny microcontroller here rather than a full Arduino board are reduced cost (an ATtiny costs $1 or less) and lower power consumption. We will meet the Arduino in Sec. 13.4.</p>
+<p>Whether you are programming the microcontroller with AVR Studio or Arduino, you will need USB programmer hardware that is connected to a USB port of your computer. The programmers use a technique called in-circuit system programming (ICSP), which uses a six pin header connected to pins on the ATtiny. This is one of the reasons that you use a resistor to tie up the RESET pin, as it is one of the pins used by the programmer. It is quite common to design this header into the PCB for the circuit, during development, allowing changes to be easily made to the firmware.</p>
+<h4>Other ATtiny Microcontrollers</h4>
+<p>If you find that you need more I/O pins, or you can make do with less memory and save cost, you may want to consider one of the other microcontrollers in the ATtiny range. The Atmel website contains comparison tables for all its microcontrollers at http://www.atmel.com/products/microcontrollers/avr/tinyAVR.aspx?tab=parameters.</p>
+<h3><span class="hn">13.2.2</span> The PIC16Cx Microcontrollers</h3>
+<p>Having briefly explored the ATtiny85 microcontroller, we turn our attention to some rival devices from Microchip. Like the ATtiny range, these microcontrollers are 8-bit.</p>
+<p>Figure 13.6 shows Microchip’s PIC16Cx range of microcontrollers. As you can see in the internal architecture diagram, both microcontrollers house on-chip CPU, EPROM, RAM, and I/O circuitry. The architecture is based on a register file concept that uses separate buses and memories for programs and data (Harvard architecture). This allows execution to occur in parallel. As an instruction is being “pre-fetched,” the current instruction is executing on the data bus.</p>
+<figure class="fig"><a href="img/f005.webp" target="_blank" rel="noopener"><img src="img/f005.webp" width="1324" height="867" style="width:690px" loading="lazy" alt="Figure 13.6"></a><figcaption><b>Figure 13.6</b>  </figcaption></figure>
+<p>The PIC16C56’s program memory (EPROM) has space for 1024 words, while the PIC16C57 has space for 2048 words. An 8-bit-wide ALU contains one temporary working register, and performs arithmetic and Boolean functions between data held in the working register and any file register. The ALU and register file are composed of up to 80 addressable 8-bit registers, and the I/O ports are connected via the 8-bit-wide data bus. Thirty-two bytes of RAM are directly addressable, while the access to the remaining bytes work through bank switching.</p>
+<p>In order for bit movement to occur (clock generation), the PIC controllers require a crystal or ceramic resonator connected to pins OSC1 and OSC2. The PIC microcontrollers reach a performance of 5 million instructions per second (5 MIPS) at a clock frequency of 20 MHz. A watchdog timer is also included, which is a free-running on-chip RC oscillator that works without external components. It continues running when the clock has stopped, making it possible to generate a reset independent of whether the controller is working or sleeping.</p>
+<p>These chips also come with a number of I/O pins that can be linked to external devices such as light sensors, speakers, LEDs, or other logic circuits. The PIC16C56 comes with 12 I/O pins that are divided into three ports: port A (RA3–RA0), port B (RB7–RB0), and port C (RC7–RC0). The PIC16C57 comes with eight more I/O pins than the PIC16C56.</p>
+<h4>Programming the PIC Microcontroller</h4>
+<p>Microcontrollers use a set of machine-code instructions (1’s and 0’s) to perform various tasks such as adding, comparing, sampling, and outputting data via I/O ports. These machine-code instructions are typically programmed into onboard ROM (EPROM, EEPROM, or flash) via a programming unit linked to a PC. The actual programming, however, isn’t written out in machine code. It is written in a high-level language within an editor program running on the PC. The high-level language used may be a popular language such as C or a specially tailored language that the manufacturer has created to optimize all the features present within its microcontrollers. For ultimate performance, the user can revert to assembly language, which could also reduce memory usage and program size but at the expense of readability of the code.</p>
+<p>Using a manual and software you get from the manufacturer, you learn to write statements that tell the microcontroller what to do. You type the statements in an editor program, and then use the compile/run option to check for syntax errors. Once you think the program is ready, you save it and run a compiler program to translate it into machine language. If there is an error in your program, the compiler may refuse to perform the conversion. In this case, you must return to the text editor and fix the bugs before moving on.</p>
+<p>Once the bugs are eliminated and the program is compiled successfully, a third piece of software is used to load the program into the microcontroller. This may require physically removing the microcontroller from the circuit and placing it into a special programmer unit linked to the host PC or may use ICSP, as described in the previous section.</p>
+<p>Another way to do things involves using an interpreter instead of a compiler. An <em>interpreter</em> is a high-level language translator that resides within the microcontroller’s ROM, rather than in the host PC. This often means that an external ROM (EPROM, EEPROM, or flash) is needed to store the actual program. The interpreter receives the high-level language code from the PC and, on the spot, interprets the code and places the translated code (machine code) into the external ROM, where it can be used by the microcontroller.</p>
+<p>The interpreter approach may seem like a waste of memory, since the interpreter consumes valuable on-chip memory space. Also, using an interpreter significantly slows things down—a result of needing to retrieve program instructions from external memory. However, using an interpreter provides a very important advantage. By having the interpreter onboard to translate on the spot, an immediate, interactive relationship between the host program and microcontroller is created. This allows you to build your program, immediately try out small pieces of code, test the code by downloading the chunks into the microcontroller, and then see if the specific chunks of code work. The host programs used to create the source code often come with debugging features that let you test to see where possible programming or hard-wiring errors may result by displaying the results (such as the logic state at a given I/O pin) on the computer screen while the program is executing within the micro-controller. This allows you to perfect specific tasks within the program, such as a sound-generation routine, a stepper motor control routine, and so forth.</p>
+<p>A halfway house between using interpreted code (BASIC Stamp, which we’ll look at next) and compiled machine code (AVR Studio) is to use a microcontroller with a boot loader installed into its EEPROM (Arduino). In this approach, a small boot loader program is installed once into the flash memory of the microcontroller. The boot loader then runs after every reset of the microcontroller and quickly checks for incoming programming commands on the serial port. If it finds them, it reads the serial data into the flash memory of the device so that it can then be run. This removes the need for special programming hardware.</p>
+<h4>Programming the PIC with BASIC Stamp</h4>
+<p>The BASIC Stamp is essentially a microcontroller with interpreter software built in. These devices also come with additional support circuitry, such as an EEPROM, voltage regulator, ceramic oscillator, and so on. BASIC Stamps are ideal for beginners because they are easy to program, quite powerful, and relatively cheap—a whole startup package costs around $80 or so. These devices are also very popular among inventors and hobbyists, and you’ll find a lot of helpful literature, application notes, and fully tested projects on the Internet.</p>
+<p>The original Stamp was introduced in 1993 by Parallax, Inc. It got its name from the fact that it resembled a postage stamp. The early version of the BASIC Stamp was the REV D. Later improvements led to the BASIC Stamp I (BSI) and then BASIC Stamp II (BSII).</p>
+<p>Both the BSI and BSII have a specially tailored BASIC interpreter firmware built into the microcontroller’s EPROM. For both Stamps, a PIC microcontroller is used. The actual program that is to be run is stored in an onboard EEPROM. When the battery is connected, the Stamps run the BASIC program in memory. Stamps can be reprogrammed at any time by temporarily connecting them to a PC running a simple host program. The new program is typed in, a key is hit, and the program is loaded into the Stamp. I/O pins can be connected with other digital devices such as sense switches, LED displays, LCDs, servos, and stepper motors.</p>
+<p>Here, we’ll focus on the BSII. To get started with the BSII, you will need program-ming software, programming cable, the manual, the BASIC Stamp module, and an appropriate carrier board (optional). These all come in the BSII startup kit, at a lower cost than purchasing each part separately.</p>
+<p>For more information about the BASIC Stamp family, visit http://www.parallax .com/tabid/436/Default.aspx. <strong>Note:</strong> To fully understand all the finer details needed to program BASIC Stamps, it is necessary to read through the user’s manual. However, reading the user’s manual alone tends not to be the best learning strategy, as it is easy to lose your place within all the technical terms, especially if you are a beginner. A good source to learn more about BASIC Stamps is the book <em>Programming and Customizing the Basic Stamp </em> <em>Computer</em> by Scott Edwards (McGraw-Hill, 2001). This book is geared toward beginners and is easy reading.</p>
+<h4>BASIC STAMP II</h4>
+<p>BSII is a module that comes in a 24-pin DIL package (see Fig. 13.7). The brain of the BSII is the PIC16C57 microcontroller that is permanently programmed with a PBASIC2 instruction set within its internal one-time programmable EPROM (OTP-EPROM). When programming the BSII, you tell the PIC16C57 to store symbols, called <em>tokens</em>, in external EEPROM memory. When the program runs, the PIC16C57 retrieves tokens from memory, interprets them as PBASIC2 instructions, and carries out those instructions. The PIC16C57 can execute its internal program at a rate of 5 MIPS. However, each PBASIC2 instruction takes up many machine instructions, so the PBASIC2 executes more slowly, around 3 to 4 MIPS.</p>
+<p>The BSII comes with 16 I/O pins (P0–P15) that are available for general use by your programs. These pins can be interfaced with all modern 5-V logic, from TTL through CMOS (technically, they have characteristics like the 74HCT logic series). The direction of a pin—either input or output—is set during the programming phase. When a pin is set as an output pin, the BSII can send signals to other devices, like LEDs and servos. When a pin is set as an input pin, it can receive signals from external devices, such as switches and photosensors. Each I/O pin can source 20 mA and sink 25 mA. Pins P0–P7 and pins P8–P15, as groups, can each source a total of 40 and sink 50 mA per group.</p>
+<figure class="fig"><a href="img/f006.webp" target="_blank" rel="noopener"><img src="img/f006.webp" width="1324" height="914" style="width:690px" loading="lazy" alt="Figure 13.7"></a><figcaption><b>Figure 13.7</b>  </figcaption></figure>
+<h4>2048-BYTE EEPROM</h4>
+<p>The BSII’s PIC’s internal OTP-EPROM is permanently programmed at the factory with Parallax’s firmware, which turns this memory into a PBASIC2 interpreter chip. Because they are interpreters, the Stamp PICs have the entire PBASIC language permanently programmed into their internal program memory. This memory cannot be used to store your PBASIC2 program. Instead, the main program must be stored in the EEPROM, which retains data without power and can be reprogrammed easily. At runtime, the PBASIC2 program created on the host computer is loaded into the BSII’s EEPROM starting at the highest address (2047) and working downward. Most programs do not use the entire EEPROM, which means that PBASIC2 lets you store data in the unused lower portion of the EEPROM. Since programs are stored from the top of the memory downward, data is stored in the bottom of the memory working upward. If there is an overlap, the Stamp host software will detect this problem and display an error message.</p>
+<h4>RESET CIRCUIT</h4>
+<p>The BSII comes with a reset circuit. When power is first connected to the Stamp, or if it falters due to a weak battery, the power supply voltage can fall below the required 5 V. During such brownouts, the PIC is in a voltage-deprived state and will have the tendency to behave erratically. For this reason, a reset chip is incorporated into the design, forcing the PIC to reset to the beginning of the program and hold until the supply voltage is within acceptable limits.</p>
+<h4>POWER SUPPLY</h4>
+<p>To avoid supplying the BSII with unregulated supply power, a 5-V regulator is incorporated into the BSII. This regulator accepts a voltage range from slightly over 5 V up to 15 V and regulates it to a steady 5 V. It provides up to 50 mA. The regulated 5 V is available at output <em>V</em><sub><em>DD</em></sub>, where it can be used to power other parts of your circuits, as long as no more than 50 mA is required.</p>
+<h4>CONNECTING BSII TO A HOST PC</h4>
+<p>To program a Stamp requires connecting it to a PC that runs host software to allow you to write, edit, download, and debug PBASIC2 programs. The PC communicates with the BSII through an RS-232 (COM port) interface consisting of pins <em>S</em><sub>IN</sub>, <em>S</em><sub>OUT</sub>, and <em>ATM</em> (serial in, serial out, and attention, respectively).</p>
+<p>During programming, the BSII host program pulses <em>ATM</em> high to reset the PIC and then transmits a signal to the PIC through <em>S</em><sub>IN</sub> indicating that it wants to download a new program. PC-to-BSII connector hookup is shown in Fig. 13.7. This connection allows the PC to reset the BSII for programming, download programs, and receive debug data from the BSII. The additional pair of connections, pin 6 and 7 of the DB9 socket, lets the BSII host software identify the port to which the BSII is connected.</p>
+<p>Usually, when programming a BSII, you use a special BSII carrier board, which comes with a prototyping area, I/O header, BSII-IC socket, 9-V battery clips, and an RS-232 serial port connector, as shown in Fig. 13.7. These boards, along with programming cable and software, can be purchased as startup packages.</p>
+<h4>THE PBASIC LANGUAGE</h4>
+<p>Even though the BASIC Stamp has BASIC in its name, it cannot be programmed in Visual BASIC. It does not have a graphical user interface, a hard drive, or a lot of RAM. The BASIC Stamp must be programmed only with Parallel’s BASIC, PBASIC, which has been specifically designed to exploit all the BASIC Stamp’s capabilities.</p>
+<p>PBASIC is a hybrid form of the BASIC programming language, with which many people are familiar. PBASIC is called a <em>hybrid</em> because, while it contains some simplified forms of normal BASIC control constructs, it also has special commands to efficiently control I/O pins. PBASIC is an easy language to master and includes familiar instructions such as GOTO, FOR . . . NEXT, and IF . . . THEN. It also contains Stamp-specific instructions, such as PULSOUT, DEBUG, and BUTTON, which will be discussed shortly.</p>
+<p>The actual program to be downloaded into the Stamp is first written using BSII editor software running on a Microsoft Windows PC, or on a Linux or Mac system running Windows using virtualization software. After you write the code for your application, you simply connect the Stamp to a serial port or USB-to-serial adapter connected to your computer, provide power to the Stamp, and download the code into the Stamp. As soon as the program has been downloaded successfully, it begins executing its new program from the first line of code.</p>
+<p>The size of the program that can be stored in a Stamp is limited. For the BSII, 2048 bytes worth of program space are available, which is enough for around 500 to 600 lines of PBASIC code. The amount of program memory for the Stamps cannot be expanded, since the interpreter chip (PIC) expects the memory to be specific and fixed in size. However, in terms of data memory, expansion is possible. You can interface EEPROM or other memory devices to the Stamp’s I/O pins to gain more data storage area. This requires that you supply the appropriate code within your PBASIC program to make communication between the Stamp and external memory device you choose possible. Additional data memory is often available with Stamp-powered applications that monitor and record data (such as from an environmental field instrument).</p>
+<p>The PBASIC language, like other high-level computer languages, involves defining variables and constants and using address labels, mathematical and binary operators, and various instructions (including branching, looping, numerics, digital I/O, serial I/O, analog I/O, sound I/O, EEPROM access, time, power control, and so on). Here’s a quick rundown of the elements of the PBASIC2 language.</p>
+<p><em>Comments</em>: Comments can be added within the program to describe what you’re</p>
+<p>doing. They begin with an apostrophe (’) and continue to the end of the line.</p>
+<p><em>Variables</em>: These are locations in memory that your program can use to store and</p>
+<p>recall values. These variables have limited range. Before a variable can be used</p>
+<p>in a PBASIC2 program, it must be declared. The common way used to declare</p>
+<p>variables is to use a directive VAR:</p>
+<pre class="code"><code>symbolvar  size</code></pre>
+<p>where the symbol can be any name that starts with a letter; can contain a mixture of</p>
+<p>letters, numbers, and underscore; and must not be the same as PBASIC keywords</p>
+<p>or labels used in the program. The size establishes the number of bits of storage</p>
+<p>the variable is to contain. PBASIC2 provides four sizes: bit (1 bit), nib (4 bits), byte</p>
+<p>(8 bits), and word (16 bits). Here are some examples of variable declarations:</p>
+<pre class="code"><code>&#x27;Declare variables.
+sense_invar bit     &#x27;Value can be 0 or 1.
+speedvar nib    &#x27;Value in range 0 to 15.
+lengthvar byte    &#x27;Value in range 0 to 255.
+nvar word   &#x27;Value in range 0 to 65535.</code></pre>
+<p><em>Constants</em>: Constants are unchanging values that are assigned at the beginning of</p>
+<p>the program and may be used in place of the numbers they represent within the</p>
+<p>program. Defining constants can be accomplished by using the CON directive:</p>
+<pre class="code"><code>beeps         con  5        &#x27;number of beeps</code></pre>
+<p>By default, PBASIC2 assumes that numbers are in decimal (base 10). However, it is</p>
+<p>possible to use binary and hexadecimal numbers by defining them with prefixes.</p>
+<p>For example, when the prefix % is placed in front of a binary number (for example,</p>
+<p>%0111 0111), the number is treated as a binary number, not a decimal number.</p>
+<p>To define a hexadecimal number, the prefix $ is used (as in $EF). Also, PBASIC2</p>
+<p>will automatically convert quoted text into the corresponding ASCII codes. For</p>
+<p>example, defining a constant as A will be interpreted as the ASCII code for <em>A</em> (65).</p>
+<p><em>Address labels</em>: The editor uses address labels to refer to addresses (locations) within</p>
+<p>the program. This is different from other versions of BASIC, which use line num-</p>
+<p>bers. In general, an address label name can be any combination of letters, num-</p>
+<p>bers, and underscores. However, the first character in the label name cannot be</p>
+<p>a number, and the label name must not be the same as a reserved word, such as</p>
+<p>a PBASIC instruction or variable. The program can be told to go to the address</p>
+<p>label and follow whatever instructions are listed after. Address labels are indi-</p>
+<p>cated with a terminating colon (for example, loop:).</p>
+<p><em>Mathematical operators</em>: PBASIC2 uses two types of operators: unary and binary.</p>
+<p>Unary operators take precedence over binary operators. Also, unary operations</p>
+<p>are always performed first. For example, in the expression 10 – SQR 16, the BSII</p>
+<p>first takes the square root of 16 and then subtracts it from 10. The unary operators</p>
+<p>are as follows:</p>
+<div class="eq"><img src="img/f007.webp" width="624" height="355" style="width:299px" loading="lazy" alt="ABS Returns absolute value SQR Returns square root of value 2n-power decoder DCD NCD Priority encoder of a 16-bit value SIN Returns 2’s complement sine COS Returns 2’s complement cosine"></div>
+<p>The binary operators are as follows:</p>
+<div class="eq"><img src="img/f008.webp" width="310" height="121" style="width:149px" loading="lazy" alt="+ Addition − Subtraction"></div>
+<div class="eq"><img src="img/f009.webp" width="721" height="836" style="width:346px" loading="lazy" alt="/ Division // Remainder of division * Multiplication ** High 16 bits of multiplication */ Multiplies by 8-bit whole and 8-bit part MIN Limits a value to specified low MAX Limits a value to specified h"></div>
+<p>Table 13.1 shows the PBASIC instructions used by BSII.</p>
+<h4>DEBUGGING</h4>
+<p>To debug PBASIC programs, the BASIC Stamp editor comes with two handy features: syntax checking and a DEBUG command.</p>
+<p>Syntax checking alerts you to any syntactical error and is automatically performed on your code the moment you try to download to the BASIC Stamp. Any syntax errors will cause the download process to abort and will cause the editor to display an error message, pointing out the error in the source code.</p>
+<p>The DEBUG command, unlike syntax checking, is an instruction that is written into the program to find logical errors—ones that the Stamp does not find, but ones that the designer had not intended. DEBUG operates similar to the PRINT command in the BASIC language and can be used to print the current status of specific variables within your PBASIC program as it is executed within the BASIC Stamp. If your PBASIC code includes a DEBUG command, the editor opens a special window at the end of the download process to display the result for you.</p>
+<h4>Making a Robot Using BSII</h4>
+<p>To demonstrate how easy it is to make interesting gadgets using BSII, let’s take a look at a robot application. In this application, the main objective is to prevent the robot from running into objects. The robot aimlessly moves around, and when it comes close to an object, the robot stops and then backs up and moves off in another direction. In this example, the robot is constructed as follows:</p>
+<ul><li>A BSII acts as the robot’s brain.</li><li>Two servos connected to wheels act as its legs.</li><li>A pair of infrared transmitters and sensors acts as its eyes.</li><li>A piezoelectric speaker acts as its voice.</li></ul>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.1</b> PBASIC Instructions</figcaption><a href="img/f010.webp" target="_blank" rel="noopener"><img src="img/f010.webp" width="1324" height="1801" style="width:690px" loading="lazy" alt="Table 13.1 PBASIC Instructions"></a></figure>
+<figure class="fig table-fig"><figcaption class="tcap"><b>Table 13.1</b> PBASIC Instructions (Continued)</figcaption><a href="img/f011.webp" target="_blank" rel="noopener"><img src="img/f011.webp" width="1314" height="1773" style="width:685px" loading="lazy" alt="Table 13.1 PBASIC Instructions (Continued)"></a></figure>
+<figure class="fig"><a href="img/f012.webp" target="_blank" rel="noopener"><img src="img/f012.webp" width="1324" height="847" style="width:690px" loading="lazy" alt="Figure 13.8"></a><figcaption><b>Figure 13.8</b>  </figcaption></figure>
+<p>Figure 13.8 shows the completed robot, along with the various individual components.</p>
+<h4>THE SERVOS</h4>
+<p>The directional movement of the robot is controlled by right and left servo motors that have been modified so as to provide a full 360 degrees worth of rotation (modifying a servo is discussed in Chap. 15). To control a servo requires generating pulses ranging from 1000 to 2000 µs in width at intervals of approximately 20 ms. With one of the servos used in our example, when the pulse width sent to the servo’s control line is set to 1500 µs, the servo is centered—it doesn’t move. However, if the pulse width is shortened to, say, 1300 µs, the modified servo rotates clockwise. Conversely, if the pulse width is lengthened to, say, 1700 µs, the modified servo rotates counterclockwise.</p>
+<p>The actual control pulses used to drive one of the servos in the robot are generated by the BSII using the PULSOUT <em>pin, time1</em> and the PAUSE <em>time2</em> instructions. The <em>pin</em> represents the specific BSII pin that is linked to a servo’s control line, and <em>time1</em> represents how long the pin will be pulsed high. Note that for the PULSOUT instruction, the decimal placed in the <em>time1</em> slot actually represents half the time, in microseconds (s), that the pin is pulsed high. For example, PULSOUT 1, 1000 means that the BSII will pulse pin 1 high for 2000 µs, or 2 ms. For the PAUSE instruction, the decimal placed in the <em>time2</em> slot represents a pause in milliseconds. For example, PAUSE 20, represents a 20-ms pause. Figure 13.9 shows sample BSII code used to generate desired output waveforms to control a servo.</p>
+<pre class="code"><code> BS2 code           Comments
+pulsout 1, 750     &#x27;pulse width of 1500us on pin 1</code></pre>
+<figure class="fig"><a href="img/f013.webp" target="_blank" rel="noopener"><img src="img/f013.webp" width="490" height="396" style="width:255px" loading="lazy" alt="Figure 13.9"></a><figcaption><b>Figure 13.9</b>  </figcaption></figure>
+<pre class="code"><code>pause 20           &#x27;pause for 20 ms
+pulsout 1, 650     &#x27;pulse width of 1300us on pin 1
+pause 20           &#x27;pause for 20 ms
+pulsout 1, 850     &#x27;pulse width of 1700us on pin 1
+pause 20           &#x27;pause for 20 ms</code></pre>
+<p>The pulse widths need to be repeated for them to have a practical effect on the motors. It may be worth expanding this fragment to show loops of a second or more for each of the pulse widths.</p>
+<p>Note that this sequence of pulses must be repeated every 20 ms or so for the servo to maintain its position.</p>
+<h4>IR TRANSMITTERS AND RECEIVERS</h4>
+<p>The robot’s object-detection system consists of a right and left set of infrared (IR) LED transmitters and IR detector modules. The IR LEDs are flashed via a 555 timer at a high frequency, which in this example happens to be 38 kHz, 50 percent duty cycle. This frequency is used to avoid interference from other household sources of IR light, primarily incandescent lights, and to match the IR sensor shown in the figure. (Many types of IR LED transmitters and sensors could be used in this robot, and they may work best using a different frequency.) It is also possible to generate these pulses using the BASIC Stamp, but we have chosen to use external hardware to keep the program simple.</p>
+<p>The IR photons emitted by the LED rebound off objects in the path of the robot and reflect back to the IR detector module. When a detector module receives photons, the I/O pin of the BSII connected to the module goes low. Note that the BSII can execute only around 4000 instructions per second, while the number of pulses generated by the detector module is 38,000. In this case, the actual number of pulses received by the BSII will be less—around 10 or 20.</p>
+<h4>PIEZOELECTRIC SPEAKER</h4>
+<p>A piezoelectric speaker is linked to one of the BSII I/O terminals and is used to generate different sounds when the robot is moving forward or backing up. To provide the piezoelectric speaker with a sinusoidal waveform to generate sound, the FREQOUT <em>pin, time, frequency</em> instruction is used. The instruction FREQOUT 7, 1000, 440 creates a 440-Hz sinusoidal frequency on pin 7 that lasts for 1000 ms.</p>
+<h4>THE PROGRAM</h4>
+<p>The following is a program used to control the robot. It is first created using the PBASIC2 host software, and then downloaded into the BSII during runtime.</p>
+<pre class="code"><code>&#x27;Program for object- avoiding robot
+&#x27;Define variables and constants
+&#x27;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - -
+nvar word     &#x27;n acts as a variable that changes.
+right_IRvar in5      &#x27;Sets pin 5 as an input for right IR detector.
+left_IRvar in6      &#x27;Sets pin 6 as an input for left IR detector.
+right_servo  con 0        &#x27;Assigns 0 which will be used to identify right servo.
+left_servo   con 1        &#x27;Assigns 1 to identify left servo.
+IR_out       con 3        &#x27;Assigns 3 to identify IR output.
+delay        con 10       &#x27;A constant that will be used in the program.
+speed        con 100      &#x27;Used to set servo speed.
+turn_speed   con 50       &#x27;Used to set turn speed of robot.
+&#x27;Main program
+&#x27;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+highIR_out                                  &#x27;Sets pin 3 &quot;high&quot;
+pause 50                                     &#x27;Pauses for 50 milliseconds
+sense:                                       &#x27;Label used to specify IR- sense routine.
+ifleft_IR = 0 and right_IR = 0 then backup  &#x27;Object in front, jump to back_up routine.
+ifleft_IR = 0 then turn_right               &#x27;Object on left side, jump to turn_right routine.
+ifright_IR = 0 then turn_left               &#x27;Object on right, jump to &quot;turn_left&quot; routine.
+&#x27;Sound Routines
+&#x27;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+forward_sound:                      &#x27;Label
+freqout 7,1000, 440                 &#x27;Generate 1000ms, 440 Hz tone on pin 7
+back_sound:                         &#x27;Label
+freqout 7,1000,880                  &#x27;Generate 1000ms, 880 Hz tone on pin 7
+&#x27;Motion routines
+&#x27;- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+forward:                            &#x27;Label used to specify forward routine.
+gosubforward_sound                  &#x27;Tells program to jump to forward sound subroutine.
+debug &quot;forward&quot;                     &#x27;Tells stamp to display the word &quot;forward&quot; on debug window.
+pause 50                            &#x27;Pause for 50ms.
+for n = 1 to delay*2                &#x27;For…Next loop that starts × = 1 and repeats until × = 20.
+pulsoutleft_servo, 750- speed        &#x27;Make left servo spin to make robot move forward.
+pulsoutright_servo, 750+speed       &#x27;Make right servo spin to make robot move forward.
+pause 20                            &#x27;Pauses for 20ms, path of servo control.
+next                                &#x27;End of For…Next loop.
+goto sense                          &#x27;Once forward routine is finished go back to sense routine.
+backup:                             &#x27;Label used to specify back- up routine.
+gosubbackup_sound                   &#x27;Tells program to jump to back- up sound subroutine.
+debug &quot;backward&quot;                    &#x27;Displays &quot;backward&quot; on the debug window.
+pause 50                            &#x27;Pause for 50ms to ensure
+for n = 1 to delay*3                &#x27;For…Next loop that starts × = 1 and repeats until × = 60
+pulsoutleft_servo, 750+speed       &#x27;Makes left servo spin to make robot move backward.
+pulsoutright_servo, 750- speed      &#x27;Makes right servo spin to make robot move backward.
+pause 20                            &#x27;Pauses for 20ms, part of servo control.
+next                                &#x27;End of For…Next loop.
+turn_left:                          &#x27;Label used to specify turn- left routine.
+debug &quot;left&quot;                        &#x27;Displays &quot;left&quot; on the debug window.
+pause 50                            &#x27;Pause for 50ms.
+for × = 1 to delay*1                &#x27;For…Next loop that starts × = 1 and repeats until × = 10.
+pulsoutleft_servo, 750- turn_speed  &#x27;Makes left servo spin to make robot turn left.
+pulsoutright_servo, 750- turn_speed &#x27;Makes right servo spin to make robot turn left.
+pause 20                            &#x27;Pause for 20ms, part of servo control.
+next                                &#x27;End of For…Next loop.
+goto sense                          &#x27;Once left- turn routine is finished, jump back to sense.
+turn_right:                         &#x27;Label used to specify turn-right routine.
+debug &quot;right&quot;                       &#x27;Displays &quot;right&quot; on debug window.
+pause 50                            &#x27;Pause for 50 ms.
+for x = 1 to delay*1                &#x27;For…Next loop.
+pulsoutleft_servo, 750+turn_speed  &#x27;Makes left servo spin to make robot turn right.
+pulsoutright_servo, 750+turn_speed &#x27;Makes right servo spin to make robot turn right.
+pause 20                            &#x27;Pause for 20 ms, part of servo control.
+next                                &#x27;End of For…Next loop
+goto sense                          &#x27;Once right- turn is finished, jump back to sense.</code></pre>
+<p class="ex"><strong>Note:</strong> Due to production tolerances, the motors may not stop rotating when pulsing at 1500 µs, so a small “fudge factor” may need to be added to or subtracted from the PULSOUT values.</p>
+<h4>Thinking about Mass Production</h4>
+<p>Recall that the major components of the BASIC Stamp circuit are the PIC (houses the CPU and ROM for storing PBASIC interpreter), external EEPROM (stores the program), and the resonator. In large-scale runs, it would be nice to get rid of the external memory and remove the interpreter program, and simply download a compiled PBASIC code directly into the PIC. This would save space and money. As it turns out, the BASIC Stamp editor software includes a feature to program PBASIC code directly into a PIC microcontroller using Parallax’s PIC16Cxx programmer.</p>
+<p>The major benefit of starting out with the Stamp is that you can easily fine-tune your code, test chunks, and immediately see if it works, which is important when creating prototypes. When prototyping with a PIC, checking for errors is much harder because you must compile everything at once—you can’t test out chunks of code.</p>
+<h3><span class="hn">13.2.3</span> 32-Bit Microcontrollers</h3>
+<p>The microcontrollers that we have explored in the previous sections use an 8-bit data bus with a clock frequency in the tens of megahertz and a few kilobytes of storage. Anyone familiar with the microprocessor-based home computers of the 1980s and 1990s would recognize the specifications. In comparison to a modern smart-phone with a 32-bit processor, clock frequencies in the gigahertz, and hundreds of megabytes of RAM, these microcontrollers offer lamentable performance. However, the important thing here is what they are being used for. The adage of “not using a sledgehammer to crack a nut” was never more appropriate.</p>
+<p>Atmel, Microchip, and most of the other microcontroller manufacturers all produce high-performance microcontrollers that use a 32-bit data bus and have more memory and processing performance than most desktop computers had ten years ago. These are useful for some high-performance applications. If you find that you need this kind of performance, then it is worth considering using one from a manufacturer whose 8-bit devices you are already familiar with, as they generally use the same or similar software tools and can be programmed in much the same way. They just cost a lot more and work a lot faster.</p>
+<h3><span class="hn">13.2.4</span> Digital Signal Processing</h3>
+<p>If you have a microcontroller that has an ADC input and a DAC output, you can digitize an audio signal (let’s say music), process the data in some way, and then send it back out through the DAC. You might create a graphics equalizer or a dynamic voice changer that raises the pitch of your voice by an octave. This is called <em>digital signal processing</em> (DSP).</p>
+<p>While you can do simple low-quality DSP with a standard 8-bit microcontroller, the ADCs are often too slow and the algorithms such as Fourier transforms that you apply to the audio signal must work in real time, and therefore benefit greatly from a fast CPU.</p>
+<p>Microchip (among others) has variants of its standard microcontroller lines specifically designed for DSP. The dsPIC from Microchip is one such device that is frequently used in low-cost DSP applications. It has a 16-bit internal data bus, a 40 MHz clock, and 2kB of RAM.</p>
+<p class="ex"><strong>Note:</strong> DSP is a complex area, and there are many good books devoted to this topic. <em>Understanding Digital Signal Processing</em> by Richard G. Lyons (Pearson, 1996) is one such book.</p>
+</article>
+<nav class="pager"><a class="" data-nav="prev" href="../../13-microcontrollers/13-1-basic-structure-of-a-microcontroller/index.html"><span class="dir">← Previous</span><span class="t">13.1 Basic Structure of a Microcontroller</span><span class="ch">Chapter 13 · Microcontrollers</span></a><a class="nx" data-nav="next" href="../../13-microcontrollers/13-3-evaluation-development-boards/index.html"><span class="dir">Next →</span><span class="t">13.3 Evaluation/Development Boards</span><span class="ch">Chapter 13 · Microcontrollers</span></a></nav>
+</main><footer class="site">Practical Electronics for Inventors, 4th ed. · Paul Scherz &amp; Simon Monk · © 2016 McGraw-Hill Education. HTML edition generated from the PDF for study use.</footer><script src="../../../assets/book.js"></script>
+</body>
+</html>
